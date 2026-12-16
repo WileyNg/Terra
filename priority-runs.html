@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority wind runs — Terra for Rhino</title>
+<meta name="description" content="Priority wind runs for Terra: £10 a run, its own 32-core machine, finer grids, bigger areas, 16 wind directions. Pricing, refunds, terms and privacy.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23DBC28A'/%3E%3Cpath d='M5 22c4-6 7-2 11-7s8-6 11 1' fill='none' stroke='%232B2F36' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F7F4EE; --card:#FFFFFF; --well:#F0ECE4; --ink:#2B2F36; --ink-soft:#555B64; --ink-mute:#6B717A;
+  --honey:#DBC28A; --honey-deep:#B89A55; --honey-text:#7A5C14; --honey-tint:#F3EAD4; --edge:#ECE6DA; --sky:#CFE6EA;
+  --sheet:880px; --radius:22px; --font:"Manrope",system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--honey-deep);outline-offset:3px;border-radius:8px}
+.sheet{max-width:var(--sheet);margin:0 auto;padding:0 20px}
+.top{padding:20px 0 0}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand__mark{width:34px;height:34px;border-radius:11px;background:var(--honey);display:flex;align-items:center;justify-content:center}
+.hero{padding:48px 0 28px}
+.eyebrow{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--honey-text);margin-bottom:8px}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.03em;font-weight:800;line-height:1.05}
+.lead{font-size:19px;color:var(--ink-soft);margin-top:14px;max-width:640px}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.price b{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.price span{color:var(--ink-soft);font-weight:600}
+.card{background:var(--card);border-radius:var(--radius);padding:clamp(20px,3.5vw,32px);box-shadow:0 2px 0 var(--edge);margin:0 0 18px}
+.card h2{font-size:24px;letter-spacing:-.02em;font-weight:800;margin-bottom:12px}
+.card p+p,.card p+ul,.card ul+p{margin-top:10px}
+ul{margin:0;padding-left:20px}
+li+li{margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-weight:700;color:var(--ink-soft)}
+td:first-child{font-weight:700;width:34%}
+.note{background:var(--honey-tint);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15px}
+.muted{color:var(--ink-soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.toc a{text-decoration:none;background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 2px 10px rgba(30,40,55,.06)}
+.toc a:hover{background:var(--honey-tint)}
+footer{padding:28px 0 48px;color:var(--ink-mute);font-size:14px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <a class="brand" href="index.html" aria-label="Terra home">
+      <span class="brand__mark"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22c4-6 7-2 11-7s8-6 11 1" fill="none" stroke="#2B2F36" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      Terra
+    </a>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Wind analysis</p>
+    <h1>Priority wind runs</h1>
+    <p class="lead">The Detailed Preview in Terra's wind analysis is free and waits its turn on Terra's wind server. A priority run gets a machine of its own, starts straight away, and can be finer and bigger.</p>
+    <div class="price"><b>£10</b><span>per run, VAT included where it applies</span></div>
+  </header>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#what">What you get</a>
+    <a href="#how">How it works</a>
+    <a href="#refunds">Refunds</a>
+    <a href="#terms">Terms of sale</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+
+  <section class="card" id="what">
+    <h2>What you get</h2>
+    <table>
+      <tr><th></th><th>Free Detailed Preview</th><th>Priority run</th></tr>
+      <tr><td>When it starts</td><td>In turn, after the runs ahead of it</td><td>Now, on its own 32-core machine</td></tr>
+      <tr><td>Finest grid</td><td>A fifth of the standard grid, 1 m at the finest</td><td>Down to 0.5 m, up to a 4 million cell mesh</td></tr>
+      <tr><td>Study area</td><td>A circle of up to 1 km radius</td><td>A circle of up to 2 km radius</td></tr>
+      <tr><td>Buildings around it</td><td>A ring of half the radius</td><td>Out to twice the radius</td></tr>
+      <tr><td>Wind directions</td><td>8</td><td>16</td></tr>
+      <tr><td>Results kept on the server</td><td>3 days</td><td>30 days</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px">Results come back into Rhino as each direction finishes, with the wind comfort map, the wind rose and the report, the same as a free run. Most priority runs take 10 to 60 minutes, plus about 6 minutes to start the machine; Terra shows the estimate for your site before you pay.</p>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How it works</h2>
+    <ul>
+      <li>In the wind panel, press <b>Detailed Preview</b>, pick the circle and the grid, and set <b>Run</b> to <b>Priority</b>.</li>
+      <li>Press Enter. Terra sends the site to be priced and shows the run: the circle, the grid, the buildings, the time and the price. Nothing is charged yet.</li>
+      <li>Press <b>Pay £10 and run</b>. The checkout opens in your browser. The run starts as soon as the payment goes through.</li>
+      <li>There is no account to make. The run belongs to the Rhino file it was started from.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="refunds">
+    <h2>Refunds</h2>
+    <p>You get the full £10 back, automatically and without asking, when:</p>
+    <ul>
+      <li>the run fails or stops before it has solved every wind direction (for example, the machine could not start, the model could not be meshed, or the run passed its 2 hour limit);</li>
+      <li>you stop the run before it has solved its first wind direction;</li>
+      <li>a payment arrives for a run that was already cancelled or had expired.</li>
+    </ul>
+    <p>The refund goes back to the card or account you paid with. It usually shows within 5 to 10 working days, depending on your bank.</p>
+    <p>A run that finished, or that you stopped after it had solved some directions (which you keep), is not refunded automatically. If something about a finished run is wrong, write to us within 14 days at <a class="js-email" href="#">the address below</a> and we will look at it.</p>
+  </section>
+
+  <section class="card" id="terms">
+    <h2>Terms of sale</h2>
+    <p>Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns. Paddle's buyer terms apply to the payment.</p>
+    <p>A priority run is a digital service that starts as soon as you have paid. By paying you ask for it to start straight away, and you agree that once the run has been completed you can no longer cancel it. This does not change the refunds above.</p>
+    <p>The run is a computational fluid dynamics (CFD) simulation of the model you send, at the settings shown before you pay. Its results are an early design aid: they depend on the model, the grid and the wind climate data, and they are not a substitute for a wind study signed off by a qualified engineer. Terra and its wind server are provided as they are, without any warranty that they are fit for a particular purpose.</p>
+    <p>The seller is <span class="js-seller">the publisher of Terra</span>. These terms may change; the version on this page when you pay applies to your run.</p>
+  </section>
+
+  <section class="card" id="privacy">
+    <h2>Privacy</h2>
+    <ul>
+      <li><b>What Terra sends:</b> the ground heights and the buildings and trees inside and around the study circle, as plain geometry in a local frame, with the wind settings. No file names, layer names or Rhino account details.</li>
+      <li><b>What the wind server keeps:</b> that geometry while the run is under way, and the results for 3 days (free) or 30 days (priority). Your computer's IP address is used to apply the free tier's limits and is kept in the server's log.</li>
+      <li><b>Payments:</b> you pay on Paddle's checkout. Your card details and billing address go to Paddle, never to Terra or its server. Terra's server keeps the Paddle transaction id, the amount and any refund, for its accounts.</li>
+      <li><b>No accounts, no tracking:</b> Terra makes no user account and adds no tracking or advertising of its own. The checkout itself is Paddle's, under Paddle's privacy notice.</li>
+    </ul>
+    <div class="note">Questions about a run or a payment: <a class="js-email" href="#">email us</a>. For a payment, Paddle's support can help too (the link is in Paddle's receipt email).</div>
+  </section>
+
+  <footer>
+    <a href="index.html">Terra for Rhino</a> · Priority wind runs · <span class="js-updated"></span>
+  </footer>
+</div>
+<script>
+/* ==========================================================
+   CONFIG: fill these in before the page goes live.
+   ========================================================== */
+const PAGE = {
+  email:  "you@example.com",            // ← replace: where buyers write about a run
+  seller: "the publisher of Terra",     // ← replace: your legal name or company, as Paddle knows it
+  updated: "16 December 2026"
+};
+document.querySelectorAll(".js-email").forEach(a => { a.href = "mailto:" + PAGE.email; if (a.textContent === "the address below") a.textContent = PAGE.email; });
+document.querySelectorAll(".js-seller").forEach(s => { s.textContent = PAGE.seller; });
+document.querySelectorAll(".js-updated").forEach(s => { s.textContent = "Last updated " + PAGE.updated; });
+</script>
+</body>
+</html>
