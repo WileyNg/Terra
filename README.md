@@ -71,3 +71,16 @@ Optimise **before** the first commit. Git keeps every version of every binary fo
 ## Cost
 
 Hosting: £0. GitHub Pages is free for public repos, with soft limits of 1 GB site size and 100 GB bandwidth per month — far beyond what this needs if the media rules above are followed.
+
+## Videos page
+
+`videos.html` lists every tutorial video: search, five categories, one big player.
+
+To publish a video:
+
+1. Export the MP4 (1440p, H.264) and put it in `media/videos/`, for example `media/videos/sunlight.mp4`.
+2. Optional: a still with the same name as `.webp` (`media/videos/sunlight.webp`) is used as the poster.
+3. In `videos.html`, find the `VIDEOS` list near the bottom and set that video's `file:"sunlight.mp4"`.
+4. Push. A video with `file:""` shows "Coming soon".
+
+Each video has its own link, `videos.html#sunlight` (the title in lower case with dashes).
