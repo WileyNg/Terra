@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Priority wind runs — Terra for Rhino</title>
-<meta name="description" content="Priority wind runs for Terra: £10 a run, its own 32-core machine, finer grids, bigger areas, 16 wind directions. Pricing, refunds, terms and privacy.">
+<meta name="description" content="Priority wind runs for Terra: £12 a run, its own 32-core machine, finer grids, bigger areas, 16 wind directions. Pricing, refunds, terms and privacy.">
 <meta name="theme-color" content="#F7F4EE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23DBC28A'/%3E%3Cpath d='M5 22c4-6 7-2 11-7s8-6 11 1' fill='none' stroke='%232B2F36' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +63,7 @@ footer{padding:28px 0 48px;color:var(--ink-mute);font-size:14px}
     <p class="eyebrow">Wind analysis</p>
     <h1>Priority wind runs</h1>
     <p class="lead">The Detailed Preview in Terra's wind analysis is free and waits its turn on Terra's wind server. A priority run gets a machine of its own, starts straight away, and can be finer and bigger.</p>
-    <div class="price"><b>£10</b><span>per run, VAT included where it applies</span></div>
+    <div class="price"><b>£12</b><span>per run, VAT included where it applies</span></div>
   </header>
 
   <nav class="toc" aria-label="On this page">
@@ -78,6 +78,7 @@ footer{padding:28px 0 48px;color:var(--ink-mute);font-size:14px}
     <h2>What you get</h2>
     <table>
       <tr><th></th><th>Free Detailed Preview</th><th>Priority run</th></tr>
+      <tr><td>Price</td><td>Free</td><td>£12 a run</td></tr>
       <tr><td>When it starts</td><td>In turn, after the runs ahead of it</td><td>Now, on its own 32-core machine</td></tr>
       <tr><td>Finest grid</td><td>A fifth of the standard grid, 1 m at the finest</td><td>Down to 0.5 m, up to a 4 million cell mesh</td></tr>
       <tr><td>Study area</td><td>A circle of up to 1 km radius</td><td>A circle of up to 2 km radius</td></tr>
@@ -85,7 +86,7 @@ footer{padding:28px 0 48px;color:var(--ink-mute);font-size:14px}
       <tr><td>Wind directions</td><td>8</td><td>16</td></tr>
       <tr><td>Results kept on the server</td><td>3 days</td><td>30 days</td></tr>
     </table>
-    <p class="muted" style="margin-top:12px">Results come back into Rhino as each direction finishes, with the wind comfort map, the wind rose and the report, the same as a free run. Most priority runs take 10 to 60 minutes, plus about 6 minutes to start the machine; Terra shows the estimate for your site before you pay.</p>
+    <p class="muted" style="margin-top:12px">Results come back into Rhino as each direction finishes, with the wind comfort map, the wind rose and the report, the same as a free run. Priority runs take up to about 80 minutes, plus about 6 minutes to start the machine; Terra shows the estimate for your site before you pay. A run that takes longer than planned keeps going while it is still solving, up to 8 hours.</p>
   </section>
 
   <section class="card" id="how">
@@ -93,16 +94,16 @@ footer{padding:28px 0 48px;color:var(--ink-mute);font-size:14px}
     <ul>
       <li>In the wind panel, press <b>Detailed Preview</b>, pick the circle and the grid, and set <b>Run</b> to <b>Priority</b>.</li>
       <li>Press Enter. Terra sends the site to be priced and shows the run: the circle, the grid, the buildings, the time and the price. Nothing is charged yet.</li>
-      <li>Press <b>Pay £10 and run</b>. The checkout opens in your browser. The run starts as soon as the payment goes through.</li>
+      <li>Press <b>Pay £12 and run</b>. The checkout opens in your browser. The run starts as soon as the payment goes through.</li>
       <li>There is no account to make. The run belongs to the Rhino file it was started from.</li>
     </ul>
   </section>
 
   <section class="card" id="refunds">
     <h2>Refunds</h2>
-    <p>You get the full £10 back, automatically and without asking, when:</p>
+    <p>You get the full £12 back, automatically and without asking, when:</p>
     <ul>
-      <li>the run fails or stops before it has solved every wind direction (for example, the machine could not start, the model could not be meshed, or the run passed its 2 hour limit);</li>
+      <li>the run fails before it has solved every wind direction (for example, the machine could not start, the model could not be meshed, or the solver stopped making progress);</li>
       <li>you stop the run before it has solved its first wind direction;</li>
       <li>a payment arrives for a run that was already cancelled or had expired.</li>
     </ul>
@@ -140,7 +141,7 @@ footer{padding:28px 0 48px;color:var(--ink-mute);font-size:14px}
 const PAGE = {
   email:  "you@example.com",            // ← replace: where buyers write about a run
   seller: "the publisher of Terra",     // ← replace: your legal name or company, as Paddle knows it
-  updated: "16 December 2026"
+  updated: "17 December 2026"
 };
 document.querySelectorAll(".js-email").forEach(a => { a.href = "mailto:" + PAGE.email; if (a.textContent === "the address below") a.textContent = PAGE.email; });
 document.querySelectorAll(".js-seller").forEach(s => { s.textContent = PAGE.seller; });
