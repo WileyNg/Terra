@@ -4,7 +4,7 @@ Static site. No build step, no dependencies, no framework. One HTML file plus a 
 
 ```
 /
-├── index.html      ← the whole site (layout + a CONFIG block you edit)
+├── index.html      ← the home page: videos + Download button
 ├── README.md
 └── media/          ← your images and videos
     ├── hero.webp
@@ -21,22 +21,11 @@ Static site. No build step, no dependencies, no framework. One HTML file plus a 
 
 Every `git push` to `main` republishes. That is the entire deployment pipeline.
 
-## Adding content
+## Home page
 
-Open `index.html`, find the `const SITE = {` block near the bottom. Everything editable lives there:
+The home page is just the tutorial videos and a **Download Terra** button.
 
-- `links`: Food4Rhino page, forum, email, socials (`""` hides one).
-- `tools`: the toolbox cards. `icon` is one of `pin, terrain, path, platform, stairs, wall, sculpt, scatter, sun, library`; `tint` is `sky, honey, leaf` or `sun`.
-- `steps`: the "Five moves" strip. Each step takes a looping MP4 plus a poster still:
-
-```js
-{ title:"Grade paths", body:"One sentence.",
-  media:{ type:"video", src:"media/paths.mp4", poster:"media/paths.webp" }, alt:"What the clip shows" }
-```
-
-- `lessons`, `releases`, `band`: tutorials, changelog and the closing blurb.
-
-If a browser can't play a video, the poster still is shown instead. Drop the files in `media/`, commit, push. Done.
+- Download link: in `index.html`, find `const DOWNLOAD =` near the bottom and put the Terra Food4Rhino page there.
 
 ## Media rules (this is where the money and the load time go)
 
@@ -72,15 +61,15 @@ Optimise **before** the first commit. Git keeps every version of every binary fo
 
 Hosting: £0. GitHub Pages is free for public repos, with soft limits of 1 GB site size and 100 GB bandwidth per month — far beyond what this needs if the media rules above are followed.
 
-## Videos page
+## Videos
 
-`videos.html` lists every tutorial video: search, five categories, one big player.
+`index.html` lists every tutorial video: search, five categories, one big player.
 
 To publish a video:
 
 1. Export the MP4 (1440p, H.264) and put it in `media/videos/`, for example `media/videos/sunlight.mp4`.
 2. Optional: a still with the same name as `.webp` (`media/videos/sunlight.webp`) is used as the poster.
-3. In `videos.html`, find the `VIDEOS` list near the bottom and set that video's `file:"sunlight.mp4"`.
+3. In `index.html`, find the `VIDEOS` list near the bottom and set that video's `file:"sunlight.mp4"`.
 4. Push. A video with `file:""` shows "Coming soon".
 
-Each video has its own link, `videos.html#sunlight` (the title in lower case with dashes).
+Each video has its own link, `#sunlight` on the home page (the title in lower case with dashes). Old `videos.html` links forward to the home page.
