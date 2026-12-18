@@ -30,7 +30,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 92px;
     }
 
     body {
@@ -69,7 +69,7 @@
 
     .nav {
       width: auto;
-      margin-inline: clamp(48px, 6.25vw, 128px);
+      margin-inline: clamp(64px, calc(6.25vw + 30px), 160px);
       min-height: 76px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -102,21 +102,18 @@
       grid-column: 2;
       grid-row: 1;
       justify-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      width: max-content;
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
       text-decoration: none;
-      font-weight: 800;
-      letter-spacing: -.035em;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      display: block;
+      width: 40px;
+      height: 40px;
     }
-
-    .brand-name { font-size: 15px; }
 
     .nav-action {
       grid-column: 3;
@@ -151,7 +148,7 @@
       color: var(--white);
     }
 
-    /* Fading slideshow */
+    /* Slideshow */
     .hero {
       position: relative;
       height: 860px;
@@ -171,7 +168,7 @@
       position: absolute;
       inset: 0;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       align-items: center;
       padding: 120px max(4.5vw, calc(50vw - 880px)) 95px;
       opacity: 0;
@@ -215,7 +212,7 @@
     .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 620px;
+      max-width: 650px;
     }
 
     .hero-title-icon {
@@ -247,7 +244,6 @@
     .hero h1 {
       max-width: 700px;
       margin: 0 0 18px;
-      font-family: "Manrope", sans-serif;
       font-size: clamp(52px, 7.1vw, 94px);
       font-weight: 500;
       line-height: .97;
@@ -306,9 +302,9 @@
     .hero-arrows button {
       width: 43px;
       height: 43px;
-      border: 1px solid rgba(41,45,49,.35);
+      border: 1px solid rgba(41, 45, 49, .35);
       border-radius: 50%;
-      background: rgba(255,253,248,.5);
+      background: rgba(255, 253, 248, .5);
       color: var(--ink);
       font-size: 22px;
       cursor: pointer;
@@ -326,7 +322,7 @@
       padding: 0;
       border: 0;
       border-radius: 99px;
-      background: rgba(41,45,49,.35);
+      background: rgba(41, 45, 49, .35);
       cursor: pointer;
       transition: width .2s, background .2s;
     }
@@ -336,7 +332,7 @@
       background: var(--ink);
     }
 
-    /* Sections and scroll reveals */
+    /* Sections */
     .section { padding: 110px 0; }
 
     .section-heading {
@@ -355,7 +351,6 @@
 
     h2 {
       margin: 0 0 14px;
-      font-family: "Manrope", sans-serif;
       font-size: clamp(38px, 5.5vw, 68px);
       font-weight: 500;
       line-height: 1.03;
@@ -363,7 +358,7 @@
     }
 
     .section-lead {
-      max-width: 1070px;
+      max-width: 900px;
       color: var(--muted);
       font-size: 17px;
     }
@@ -395,12 +390,15 @@
       border-radius: var(--radius);
       background: rgba(255,253,248,.62);
       color: inherit;
-      text-decoration: none;
-      transition: transform .25s, background .25s;
+      text-align: center;
+      cursor: pointer;
+      transition: transform .25s, background .25s, border-color .25s;
     }
 
-    .feature-card:hover {
-      transform: translateY(-6px);
+    .feature-card:hover,
+    .feature-card[aria-expanded="true"] {
+      transform: translateY(-4px);
+      border-color: rgba(41,45,49,.3);
       background: var(--white);
     }
 
@@ -409,7 +407,7 @@
       height: 116px;
       display: grid;
       place-items: center;
-      margin: 0 auto 30px;
+      margin: 0 auto 26px;
       border-radius: 28px;
       background: #e9e5d8;
       color: var(--olive);
@@ -431,6 +429,121 @@
       font-size: 13px;
     }
 
+    .feature-chevron {
+      display: block;
+      margin-top: 12px;
+      color: var(--olive);
+      font-size: 18px;
+      line-height: 1;
+      transition: transform .2s;
+    }
+
+    .feature-card[aria-expanded="true"] .feature-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Popup over the page */
+    .feature-dialog {
+      width: min(880px, calc(100vw - 32px));
+      max-width: none;
+      max-height: min(82vh, 760px);
+      margin: auto;
+      padding: clamp(20px, 4vw, 36px);
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--paper-light);
+      color: var(--ink);
+      box-shadow: 0 24px 90px rgba(25,28,26,.28);
+    }
+
+    .feature-dialog::backdrop {
+      background: rgba(24,27,25,.48);
+      backdrop-filter: blur(4px);
+    }
+
+    .feature-details-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .feature-details-heading h3 {
+      flex: 1;
+      margin: 0;
+      font-size: clamp(20px, 3vw, 28px);
+    }
+
+    .feature-details-close {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .feature-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .feature-tile {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+      color: var(--ink);
+      text-align: center;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .feature-tile:hover {
+      transform: translateY(-3px);
+      background: #f0ebdf;
+    }
+
+    .feature-tile-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-inline: auto;
+      border-radius: 14px;
+      background: #e9e5d8;
+      color: var(--olive);
+    }
+
+    .feature-tile-icon svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .feature-tile strong {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .feature-tile small {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
     /* Tutorials */
     .tutorial-section { background: #e7e0d5; }
 
@@ -439,35 +552,47 @@
       max-width: none;
     }
 
-    .tutorial-section .section-heading,
-    .tutorial-section .tutorial-tools {
+    .tutorial-section .section-heading {
       width: min(1760px, 91vw);
       max-width: none;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 0 auto 42px;
     }
 
-    .tutorial-section .section-heading { margin-bottom: 42px; }
-    .tutorial-tools { margin-bottom: 20px; }
+    .tutorial-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 360px);
+      grid-template-areas:
+        "search ."
+        "player sidebar";
+      gap: 16px 22px;
+      align-items: start;
+    }
+
+    .tutorial-search {
+      grid-area: search;
+      width: 100%;
+      margin: 0;
+    }
+
+    .tutorial-player-column {
+      grid-area: player;
+      min-width: 0;
+    }
+
+    .tutorial-sidebar {
+      grid-area: sidebar;
+      min-width: 0;
+    }
 
     .search {
-      width: min(430px, 100%);
+      display: block;
+      width: 100%;
       padding: 13px 16px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: rgba(255,253,248,.8);
       color: var(--ink);
     }
-
-    .tutorial-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(250px, 1fr);
-      gap: 22px;
-      align-items: start;
-    }
-
-    .tutorial-player-column,
-    .tutorial-sidebar { min-width: 0; }
 
     .player {
       aspect-ratio: 16 / 9;
@@ -496,6 +621,7 @@
       font-size: 18px;
     }
 
+    /* Original vertical navigation, with icon beside text */
     .category-row {
       display: flex;
       flex-direction: column;
@@ -510,7 +636,7 @@
       align-items: center;
       justify-content: flex-start;
       gap: 9px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border: 1px solid var(--line);
       border-radius: 14px;
       background: rgba(255,253,248,.6);
@@ -519,7 +645,10 @@
       font-weight: 800;
       text-align: left;
       cursor: pointer;
+      transition: background .2s, transform .2s;
     }
+
+    .category-chip:hover { background: var(--white); }
 
     .category-chip[aria-pressed="true"] {
       background: var(--ink);
@@ -535,7 +664,7 @@
     .video-list {
       max-height: 62vh;
       overflow-y: auto;
-      border-radius: var(--radius);
+      border-radius: 18px;
       background: var(--white);
     }
 
@@ -543,8 +672,8 @@
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 14px 16px;
+      gap: 10px;
+      padding: 13px 12px;
       border: 0;
       border-bottom: 1px solid var(--line);
       background: transparent;
@@ -561,8 +690,8 @@
     .video-button:last-child { border-bottom: 0; }
 
     .video-play {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       display: grid;
       place-items: center;
       flex: none;
@@ -575,42 +704,68 @@
 
     .video-info strong {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.35;
     }
 
     .video-info small {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
     }
 
     .video-length {
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
       white-space: nowrap;
     }
 
     /* Pricing */
+    .pricing-intro {
+      max-width: 960px;
+      margin: 0 0 36px;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 20px);
+    }
+
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
     }
 
     .price-card {
+      min-height: 280px;
       padding: 26px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--white);
+      text-align: center;
+    }
+
+    .price-icon {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 19px;
+      background: #e9e5d8;
+      color: var(--olive);
+    }
+
+    .price-icon svg {
+      width: 36px;
+      height: 36px;
     }
 
     .price-card h3 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 16px;
     }
 
     .price {
       margin: 0 0 10px;
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -.05em;
     }
@@ -627,6 +782,12 @@
       font-size: 14px;
     }
 
+    .pricing-footnote {
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     /* Download */
     .download-section { background: #d6d9cb; }
 
@@ -638,7 +799,7 @@
       padding: clamp(28px, 5vw, 58px);
       border-radius: 30px;
       background: var(--olive);
-      color: white;
+      color: #fff;
     }
 
     .download-panel h2 { max-width: 680px; }
@@ -763,13 +924,47 @@
       }
 
       .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-      .feature-card:last-child { grid-column: auto; }
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 900px) {
+      .tutorial-layout {
+        grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 280px);
+      }
+    }
+
+    @media (max-width: 780px) {
       .pricing-grid { grid-template-columns: 1fr; }
-      .tutorial-layout { grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); }
+      .price-card { min-height: 0; }
+
+      .tutorial-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "search"
+          "player"
+          "sidebar";
+      }
+
+      .tutorial-sidebar .category-row {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        margin-top: 20px;
+      }
+
+      .tutorial-sidebar .category-chip {
+        min-height: 82px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 5px;
+        text-align: center;
+      }
+
+      .tutorial-sidebar .category-chip span {
+        font-size: 10px;
+        line-height: 1.2;
+      }
+
+      .video-list { max-height: none; }
     }
 
     @media (max-width: 700px) {
@@ -815,8 +1010,6 @@
         padding: 145px 7vw 82px;
       }
 
-      .hero-copy { align-self: start; }
-
       .hero-title-icon {
         width: 72px;
         height: 72px;
@@ -857,7 +1050,6 @@
       .section { padding: 76px 0; }
 
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
       .feature-card:last-child { grid-column: 1 / -1; }
 
       .feature-card {
@@ -877,24 +1069,34 @@
         height: 52px;
       }
 
-      .tutorial-section .section-heading,
-      .tutorial-section .tutorial-tools {
-        width: 91vw;
+      .feature-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .feature-tile {
+        min-height: 128px;
+        padding: 14px;
       }
 
-      .tutorial-layout { grid-template-columns: 1fr; }
+      .tutorial-section .wrap { width: 91vw; }
+      .tutorial-section .section-heading { width: 100%; }
 
       .tutorial-sidebar .category-row {
-        flex-direction: row;
+        grid-template-columns: repeat(5, minmax(58px, 1fr));
+        gap: 6px;
         overflow-x: auto;
+        padding: 2px 2px 8px;
       }
 
       .tutorial-sidebar .category-chip {
-        width: auto;
-        flex: 0 0 auto;
+        min-width: 58px;
+        min-height: 76px;
       }
 
-      .tutorial-sidebar .video-list { max-height: none; }
+      .tutorial-sidebar .category-chip svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .tutorial-sidebar .category-chip span { font-size: 9px; }
 
       .download-panel {
         align-items: flex-start;
@@ -903,6 +1105,10 @@
 
       .contact-form { grid-template-columns: 1fr; }
       .contact-form .message-field { grid-column: auto; }
+    }
+
+    @media (max-width: 380px) {
+      .feature-tile-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -914,7 +1120,7 @@
 </head>
 
 <body>
-  <!-- Placeholder icons. Replace with finished Terra artwork when ready. -->
+  <!-- Placeholder SVG icons. Replace with final Terra artwork when ready. -->
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="icon-terra" viewBox="0 0 48 48">
       <path d="M5 29c7-1 8-12 17-12 7 0 8 8 13 8 4 0 5-4 8-5M5 36c8-1 10-7 17-7 6 0 8 4 13 4 4 0 7-2 9-4"
@@ -927,8 +1133,7 @@
     <symbol id="icon-terraform" viewBox="0 0 48 48">
       <path d="M5 35c7-1 9-13 17-13 6 0 8 8 13 8 3 0 5-3 8-4M5 40c8-1 10-7 17-7 6 0 9 4 14 4 3 0 5-1 7-3M11 27c4-2 7-10 14-10 4 0 6 2 9 5"
         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M34 8v10m-5-5h10"
-        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M34 8v10m-5-5h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
     </symbol>
 
     <symbol id="icon-site" viewBox="0 0 48 48">
@@ -949,8 +1154,7 @@
     <symbol id="icon-toolbox" viewBox="0 0 48 48">
       <path d="M7 18h34v23H7zM17 18v-6h14v6M7 26h34M20 25v4h8v-4"
         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="m14 9 2-4m18 4-2-4"
-        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="m14 9 2-4m18 4-2-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
     </symbol>
 
     <symbol id="icon-ai" viewBox="0 0 48 48">
@@ -958,6 +1162,24 @@
         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="m39 33 1.5 4.5L45 39l-4.5 1.5L39 45l-1.5-4.5L33 39l4.5-1.5L39 33Z"
         fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="icon-free" viewBox="0 0 48 48">
+      <path d="M39 8C22 8 10 15 10 28c0 7 5 12 12 12C35 40 40 24 39 8Z"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M9 40c5-8 12-13 23-20M19 29l-1-9m7 4 8-1"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-standard" viewBox="0 0 48 48">
+      <circle cx="24" cy="25" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M24 15v11l7 4M18 5h12M24 5v3"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-priority" viewBox="0 0 48 48">
+      <path d="m24 5 5.2 11.1L41 18l-8.5 8.3 2 11.7L24 32.5 13.5 38l2-11.7L7 18l11.8-1.9L24 5Z"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
     </symbol>
   </svg>
 
@@ -971,8 +1193,7 @@
       </div>
 
       <a class="brand" href="#home" aria-label="Terra for Rhino home">
-        <svg class="brand-mark"><use href="#icon-terra"></use></svg>
-        <span class="brand-name">Terra for Rhino</span>
+        <svg class="brand-mark" aria-hidden="true"><use href="#icon-terra"></use></svg>
       </a>
 
       <a class="pill nav-action" href="#download">Download</a>
@@ -984,9 +1205,7 @@
       <div class="hero-track">
         <article class="hero-slide is-active">
           <div class="hero-copy">
-            <span class="hero-title-icon" aria-hidden="true">
-              <svg><use href="#icon-terraform"></use></svg>
-            </span>
+            <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-terraform"></use></svg></span>
             <p class="hero-kicker">Terra for Rhino · Terraforming</p>
             <h1>Shape the ground. Explore the site.</h1>
             <p class="hero-description">A landscape toolkit for shaping terrain and exploring the ground beneath your design.</p>
@@ -1009,9 +1228,7 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
-            <span class="hero-title-icon" aria-hidden="true">
-              <svg><use href="#icon-site"></use></svg>
-            </span>
+            <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-site"></use></svg></span>
             <p class="hero-kicker">Site Import and Analysis</p>
             <h1>Speedy analysis for free</h1>
             <p class="hero-description">Bring site context into Rhino and explore terrain, sunlight, rainfall, wind and more.</p>
@@ -1032,9 +1249,7 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
-            <span class="hero-title-icon" aria-hidden="true">
-              <svg><use href="#icon-revit"></use></svg>
-            </span>
+            <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-revit"></use></svg></span>
             <p class="hero-kicker">Revit Integration</p>
             <h1>Speedy topography import into Revit</h1>
             <p class="hero-description">Move terrain and site geometry into your Revit workflow with Terra's integration tools.</p>
@@ -1055,9 +1270,7 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
-            <span class="hero-title-icon" aria-hidden="true">
-              <svg><use href="#icon-toolbox"></use></svg>
-            </span>
+            <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-toolbox"></use></svg></span>
             <p class="hero-kicker">Toolbox</p>
             <h1>Scattering, Sculpting and More..</h1>
             <p class="hero-description">A collection of practical tools for building, editing and populating your terrain model.</p>
@@ -1080,9 +1293,7 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
-            <span class="hero-title-icon" aria-hidden="true">
-              <svg><use href="#icon-ai"></use></svg>
-            </span>
+            <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-ai"></use></svg></span>
             <p class="hero-kicker">AI</p>
             <h1>Incorporating AI into your workflow</h1>
             <p class="hero-description">Explore ways to bring AI-assisted tools into your Rhino design process.</p>
@@ -1121,35 +1332,40 @@
         </div>
 
         <div class="feature-grid">
-          <a class="feature-card" href="#tutorials" data-category="0">
+          <button class="feature-card" type="button" data-category="terraforming" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-terraform"></use></svg></span>
             <h3>Terraforming</h3>
             <p>Shape the ground and develop terrain.</p>
-          </a>
+            <span class="feature-chevron" aria-hidden="true">⌄</span>
+          </button>
 
-          <a class="feature-card" href="#tutorials" data-category="1">
+          <button class="feature-card" type="button" data-category="site" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-site"></use></svg></span>
             <h3>Site Import and Analysis</h3>
             <p>Bring in site context and explore performance.</p>
-          </a>
+            <span class="feature-chevron" aria-hidden="true">⌄</span>
+          </button>
 
-          <a class="feature-card" href="#tutorials" data-category="2">
+          <button class="feature-card" type="button" data-category="revit" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-revit"></use></svg></span>
             <h3>Revit Integration</h3>
             <p>Move terrain and site elements into Revit.</p>
-          </a>
+            <span class="feature-chevron" aria-hidden="true">⌄</span>
+          </button>
 
-          <a class="feature-card" href="#tutorials" data-category="3">
+          <button class="feature-card" type="button" data-category="toolbox" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-toolbox"></use></svg></span>
             <h3>Toolbox</h3>
             <p>Scatter, sculpt and build with terrain tools.</p>
-          </a>
+            <span class="feature-chevron" aria-hidden="true">⌄</span>
+          </button>
 
-          <a class="feature-card" href="#tutorials" data-category="4">
+          <button class="feature-card" type="button" data-category="ai" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-ai"></use></svg></span>
             <h3>AI</h3>
             <p>Bring AI-assisted workflows into your process.</p>
-          </a>
+            <span class="feature-chevron" aria-hidden="true">⌄</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1162,13 +1378,13 @@
           <p class="section-lead">Choose a topic to browse its tutorials. Items without a published video are marked “Coming soon”.</p>
         </div>
 
-        <div class="tutorial-tools">
-          <input class="search" id="tutorial-search" type="search"
-                 placeholder="Search tutorials or commands"
-                 aria-label="Search tutorials">
-        </div>
-
         <div class="tutorial-layout">
+          <div class="tutorial-search">
+            <input class="search" id="tutorial-search" type="search"
+                   placeholder="Search tutorials or commands"
+                   aria-label="Search tutorials or commands">
+          </div>
+
           <div class="tutorial-player-column">
             <div class="player" id="player">
               <div class="player-message">Select a tutorial to begin</div>
@@ -1176,8 +1392,8 @@
             <h3 class="now-playing" id="now-playing">Choose a tutorial</h3>
           </div>
 
-          <aside class="tutorial-sidebar" aria-label="Tutorial categories and videos">
-            <div class="category-row" id="category-row"></div>
+          <aside class="tutorial-sidebar" aria-label="Tutorial navigation and videos">
+            <nav class="category-row" id="category-row" aria-label="Tutorial categories"></nav>
             <div class="video-list" id="video-list"></div>
           </aside>
         </div>
@@ -1188,33 +1404,34 @@
       <div class="wrap reveal">
         <div class="section-heading">
           <p class="kicker">Simple pricing</p>
-          <h2>Free to use. Small fees for wind analysis and UTCI analysis.</h2>
-          <p class="section-lead">Terra for Rhino is free. Standard wind analysis is free for simulations estimated to require 75 minutes or less of computing time.</p>
+          <h2>Always Free</h2>
+          <p class="pricing-intro">I’d like to keep Terra free for everyone, but wind computing is quite costly, so I’m trying to keep the price as competitive as possible.</p>
         </div>
 
         <div class="pricing-grid">
           <article class="price-card">
+            <span class="price-icon" aria-hidden="true"><svg><use href="#icon-free"></use></svg></span>
             <h3>Terra for Rhino</h3>
-            <div class="price">Free</div>
+            <div class="price">Always Free</div>
             <p>No subscription, licence fee or registration requirement.</p>
           </article>
 
           <article class="price-card">
+            <span class="price-icon" aria-hidden="true"><svg><use href="#icon-standard"></use></svg></span>
             <h3>Standard wind processing</h3>
-            <div class="price">Free</div>
+            <div class="price">Always Free</div>
             <p>For simulations estimated to require 75 minutes or less, processed through the standard queue.</p>
           </article>
 
           <article class="price-card">
+            <span class="price-icon" aria-hidden="true"><svg><use href="#icon-priority"></use></svg></span>
             <h3>Priority Wind Analysis</h3>
             <div class="price">£12 <small>per simulation</small></div>
-            <p>A one-time £12 fee applies to every simulation estimated to require more than 75 minutes of computing time. No recurring charges.</p>
+            <p>A one-time £12 fee applies to each simulation estimated to require more than 75 minutes of computing time. No recurring charges.</p>
           </article>
         </div>
 
-        <p class="section-lead" style="font-size:13px;margin-top:18px">
-          Applicable charges are displayed before payment. Payments are handled through Paddle.
-        </p>
+        <p class="pricing-footnote">Applicable charges are displayed before payment. Payments are handled through Paddle.</p>
 
         <div class="policies">
           <details class="policy" id="terms">
@@ -1320,20 +1537,60 @@
     </div>
   </footer>
 
+  <dialog class="feature-dialog" id="feature-dialog" aria-labelledby="feature-dialog-title">
+    <div class="feature-details-heading">
+      <h3 id="feature-dialog-title"></h3>
+      <button class="feature-details-close" type="button" id="feature-dialog-close" aria-label="Close topics">×</button>
+    </div>
+    <div class="feature-tile-grid" id="feature-tile-grid"></div>
+  </dialog>
+
   <script>
     const DOWNLOAD_URL = "#";
     const CONTACT_EMAIL = "[EMAIL]";
 
     const CATEGORIES = [
-      { name: "Terraforming", icon: "icon-terraform" },
-      { name: "Site Import and Analysis", icon: "icon-site" },
-      { name: "Revit Integration", icon: "icon-revit" },
-      { name: "Toolbox", icon: "icon-toolbox" },
-      { name: "AI", icon: "icon-ai" }
+      { name: "Terraforming", icon: "icon-terraform", id: "terraforming" },
+      { name: "Site Import and Analysis", icon: "icon-site", id: "site" },
+      { name: "Revit Integration", icon: "icon-revit", id: "revit" },
+      { name: "Toolbox", icon: "icon-toolbox", id: "toolbox" },
+      { name: "AI", icon: "icon-ai", id: "ai" }
     ];
 
-    // Add video files under media/videos/ and set the matching filename.
-    // Leave file empty to show "Coming soon".
+    const FEATURE_TOPICS = {
+      terraforming: [
+        { title: "Add terrain", icon: "icon-terraform", category: 0, search: "Add terrain" },
+        { title: "Terrain adjustment", icon: "icon-terraform", category: 0, search: "Terrain adjustment" },
+        { title: "Path, wall, platform and stairs", icon: "icon-toolbox", category: 0, search: "Terraforming" }
+      ],
+      site: [
+        { title: "Import a site", icon: "icon-site", category: 1, search: "Import a site" },
+        { title: "Basic Analysis", detail: "Elevation + Slope", icon: "icon-site", category: 1, search: "" },
+        { title: "Cut and fill", icon: "icon-site", category: 1, search: "Cut and fill" },
+        { title: "Sunlight", icon: "icon-site", category: 1, search: "Sunlight" },
+        { title: "Rainfall", icon: "icon-site", category: 1, search: "Rainfall" },
+        { title: "Wind", icon: "icon-site", category: 1, search: "Wind" },
+        { title: "Crowd flow", icon: "icon-site", category: 1, search: "Crowd flow" }
+      ],
+      revit: [
+        { title: "Revit toposolid", icon: "icon-revit", category: 2, search: "Revit toposolid" },
+        { title: "Revit floor", icon: "icon-revit", category: 2, search: "Revit floor" },
+        { title: "Revit filled region", icon: "icon-revit", category: 2, search: "Revit filled region" },
+        { title: "Revit blocks to families", icon: "icon-revit", category: 2, search: "Revit blocks" }
+      ],
+      toolbox: [
+        { title: "Add terrain", icon: "icon-toolbox", category: 3, search: "Add terrain" },
+        { title: "Asset library", icon: "icon-toolbox", category: 3, search: "Asset library" },
+        { title: "Scatter and array", icon: "icon-toolbox", category: 3, search: "Scatter" },
+        { title: "Sculpt and shape terrain", icon: "icon-toolbox", category: 3, search: "Sculpt" },
+        { title: "Merge topo surfaces", icon: "icon-toolbox", category: 3, search: "Merge topo" },
+        { title: "Ramp and offsets", icon: "icon-toolbox", category: 3, search: "Ramp" }
+      ],
+      ai: [
+        { title: "Design with Claude", icon: "icon-ai", category: 4, search: "Design with Claude" }
+      ]
+    };
+
     const VIDEOS = [
       {
         c: 0,
@@ -1378,14 +1635,13 @@
       { c: 4, title: "Design with Claude", length: "2:00", commands: "Terra_ClaudeArray", file: "" }
     ];
 
-    // Header background on scroll.
     const header = document.getElementById("site-header");
 
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 24);
     }, { passive: true });
 
-    // Fade slideshow. Each slide stays visible for five seconds.
+    /* Slideshow */
     const slides = [...document.querySelectorAll(".hero-slide")];
     const dots = document.getElementById("hero-dots");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1426,7 +1682,7 @@
 
     showSlide(0);
 
-    // Reveal sections as they enter the viewport.
+    /* Scroll reveal */
     if ("IntersectionObserver" in window) {
       const revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -1437,16 +1693,12 @@
         });
       }, { threshold: .12 });
 
-      document.querySelectorAll(".reveal").forEach(element => {
-        revealObserver.observe(element);
-      });
+      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
     } else {
-      document.querySelectorAll(".reveal").forEach(element => {
-        element.classList.add("is-visible");
-      });
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("is-visible"));
     }
 
-    // Tutorial categories and video list.
+    /* Tutorial navigation */
     let activeCategory = 0;
     let activeVideo = -1;
 
@@ -1456,10 +1708,6 @@
     const player = document.getElementById("player");
     const nowPlaying = document.getElementById("now-playing");
 
-    function iconMarkup(id) {
-      return `<svg aria-hidden="true"><use href="#${id}"></use></svg>`;
-    }
-
     function renderCategories() {
       categoryRow.replaceChildren();
 
@@ -1468,10 +1716,12 @@
         button.type = "button";
         button.className = "category-chip";
         button.setAttribute("aria-pressed", String(index === activeCategory));
-        button.innerHTML = `${iconMarkup(category.icon)}<span>${category.name}</span>`;
+        button.innerHTML =
+          `<svg aria-hidden="true"><use href="#${category.icon}"></use></svg><span>${category.name}</span>`;
 
         button.addEventListener("click", () => {
           activeCategory = index;
+          searchInput.value = "";
           renderCategories();
           renderVideos();
         });
@@ -1497,6 +1747,7 @@
     function selectVideo(index) {
       const video = VIDEOS[index];
       activeVideo = index;
+      activeCategory = video.c;
       nowPlaying.textContent = video.title;
       player.replaceChildren();
 
@@ -1514,6 +1765,7 @@
         player.appendChild(message);
       }
 
+      renderCategories();
       renderVideos();
     }
 
@@ -1563,19 +1815,83 @@
 
     searchInput.addEventListener("input", renderVideos);
 
-    // Feature cards open Tutorials with the matching category selected.
-    document.querySelectorAll(".feature-card").forEach(card => {
-      card.addEventListener("click", () => {
-        activeCategory = Number(card.dataset.category);
-        renderCategories();
-        renderVideos();
+    /* Feature popup */
+    const featureCards = [...document.querySelectorAll(".feature-card")];
+    const featureDialog = document.getElementById("feature-dialog");
+    const featureDialogTitle = document.getElementById("feature-dialog-title");
+    const featureDialogClose = document.getElementById("feature-dialog-close");
+    const featureTileGrid = document.getElementById("feature-tile-grid");
+
+    function closeFeatureDialog() {
+      if (featureDialog.open) featureDialog.close();
+      featureCards.forEach(card => card.setAttribute("aria-expanded", "false"));
+    }
+
+    function openFeatureDialog(card) {
+      const categoryId = card.dataset.category;
+      const category = CATEGORIES.find(item => item.id === categoryId);
+      const topics = FEATURE_TOPICS[categoryId] || [];
+
+      featureCards.forEach(item => {
+        item.setAttribute("aria-expanded", String(item === card));
       });
+
+      featureDialogTitle.textContent = category ? category.name : "Explore Terra";
+      featureTileGrid.replaceChildren();
+
+      topics.forEach(topic => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "feature-tile";
+
+        const icon = document.createElement("span");
+        icon.className = "feature-tile-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = `<svg><use href="#${topic.icon}"></use></svg>`;
+
+        const title = document.createElement("strong");
+        title.textContent = topic.title;
+
+        tile.append(icon, title);
+
+        if (topic.detail) {
+          const detail = document.createElement("small");
+          detail.textContent = topic.detail;
+          tile.appendChild(detail);
+        }
+
+        tile.addEventListener("click", () => {
+          activeCategory = topic.category;
+          searchInput.value = topic.search || "";
+          renderCategories();
+          renderVideos();
+          closeFeatureDialog();
+          document.getElementById("tutorials").scrollIntoView({ behavior: "smooth" });
+        });
+
+        featureTileGrid.appendChild(tile);
+      });
+
+      if (!featureDialog.open) featureDialog.showModal();
+    }
+
+    featureCards.forEach(card => {
+      card.addEventListener("click", () => openFeatureDialog(card));
     });
 
-    // Replace this with the real download page URL.
+    featureDialogClose.addEventListener("click", closeFeatureDialog);
+
+    featureDialog.addEventListener("click", event => {
+      if (event.target === featureDialog) closeFeatureDialog();
+    });
+
+    featureDialog.addEventListener("close", () => {
+      featureCards.forEach(card => card.setAttribute("aria-expanded", "false"));
+    });
+
+    /* Download and contact placeholders */
     document.getElementById("download-link").href = DOWNLOAD_URL;
 
-    // Opens an email draft. Replace [EMAIL] with the recipient address.
     document.getElementById("contact-form").addEventListener("submit", event => {
       event.preventDefault();
 
