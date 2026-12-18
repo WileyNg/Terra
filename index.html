@@ -1,790 +1,626 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Terra for Rhino: terrain modelling, landscape design and computational analysis.">
-  <title>Terra for Rhino</title>
-
-  <style>
-    :root {
-      --ground: #F7F4EE;
-      --card: #FFFFFF;
-      --well: #F0ECE4;
-      --ink: #2B2F36;
-      --soft: #555B64;
-      --mute: #6B717A;
-      --honey: #DBC28A;
-      --honey-deep: #B89A55;
-      --honey-tint: #F3EAD4;
-      --edge: #ECE6DA;
-      --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --radius: 20px;
+px 0 var(--line);
+      backdrop-filter:blur(14px);
     }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--ground);
-      color: var(--ink);
-      font: 16px/1.55 var(--font);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; }
-
-    button, input, textarea { font: inherit; }
-
-    :focus-visible {
-      outline: 3px solid var(--honey-deep);
-      outline-offset: 3px;
-      border-radius: 8px;
-    }
-
-    .wrap {
-      width: min(1180px, 92vw);
-      margin-inline: auto;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(247, 244, 238, .94);
-      border-bottom: 1px solid var(--edge);
-      backdrop-filter: blur(12px);
-    }
-
     .nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
+      min-height:72px; display:grid; grid-template-columns:1fr auto 1fr;
+      align-items:center; gap:18px;
     }
-
     .brand {
-      flex: none;
-      font-weight: 850;
-      font-size: 19px;
-      letter-spacing: -.03em;
-      text-decoration: none;
+      display:inline-flex; align-items:center; gap:9px;
+      width:max-content; text-decoration:none; font-weight:850;
+      letter-spacing:-.035em;
     }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
+    .brand-mark { width:34px; height:34px; }
+    .brand-name { font-size:15px; }
+    .nav-links { display:flex; align-items:center; gap:22px; }
     .nav-links a {
-      padding: 9px 12px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 750;
-      white-space: nowrap;
+      text-decoration:none; font-size:13px; font-weight:750;
     }
+    .nav-links a:hover { text-decoration:underline; text-underline-offset:5px; }
+    .nav-action { justify-self:end; }
 
-    .nav-links a:hover { background: var(--well); }
-    .nav-links .nav-download { background: var(--honey); }
-
-    section { scroll-margin-top: 88px; }
-
-    .section {
-      padding-block: 76px;
+    .pill {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:43px; padding:10px 18px; border:0; border-radius:999px;
+      background:var(--white); color:var(--ink); text-decoration:none;
+      font-size:13px; font-weight:850; cursor:pointer;
+      transition:transform .2s, background .2s;
     }
+    .pill:hover { transform:translateY(-2px); background:#fff; }
+    .pill.dark { background:var(--ink); color:var(--white); }
+    .pill.clay { background:var(--clay); color:#fff; }
 
-    .home-section {
-      padding-top: 28px;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--mute);
-      font-size: 12px;
-      font-weight: 850;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
-
-    h1 {
-      margin-bottom: 14px;
-      font-size: clamp(38px, 7vw, 72px);
-      line-height: 1.02;
-      letter-spacing: -.05em;
-    }
-
-    h2 {
-      margin-bottom: 14px;
-      font-size: clamp(30px, 4.2vw, 46px);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-    }
-
-    h3 {
-      margin-bottom: 9px;
-      font-size: 19px;
-      line-height: 1.25;
-    }
-
-    .lead {
-      max-width: 720px;
-      color: var(--soft);
-      font-size: 18px;
-    }
-
+    /* Editorial slideshow */
     .hero {
-      position: relative;
-      overflow: hidden;
-      min-height: 660px;
-      border-radius: 28px;
-      background: #394149;
-      color: white;
+      position:relative; height:660px; min-height:660px; overflow:hidden;
+      background:var(--paper); isolation:isolate;
     }
-
-    .slides {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform .55s cubic-bezier(.22, .7, .2, 1);
-      will-change: transform;
+    .hero-track {
+      height:100%; display:flex;
+      transition:transform .7s cubic-bezier(.22,.7,.2,1);
+      will-change:transform;
     }
-
-    .slide {
-      flex: 0 0 100%;
-      min-height: 440px;
-      padding: clamp(28px, 7vw, 72px);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+    .hero-slide {
+      position:relative; flex:0 0 100%; height:100%; overflow:hidden;
+      display:grid; grid-template-columns:1fr 1.15fr;
+      align-items:center; padding:110px max(5vw,calc((100vw - 1200px)/2));
       background:
-        linear-gradient(0deg, rgba(24, 30, 36, .78), rgba(24, 30, 36, .08)),
-        linear-gradient(135deg, #49564F, #26323C);
+        radial-gradient(ellipse at 72% 42%,rgba(255,255,255,.34),transparent 38%),
+        linear-gradient(115deg,#d9cbbd,#eee6dc 62%,#d8cbbd);
     }
-
-    .slide:nth-child(2) {
-      background:
-        linear-gradient(0deg, rgba(24, 30, 36, .78), rgba(24, 30, 36, .08)),
-        linear-gradient(135deg, #526B63, #313D42);
+    .hero-slide:nth-child(2) {
+      background:linear-gradient(115deg,#c7c8b7,#e8e4d8 62%,#d3d4c7);
     }
-
-    .slide:nth-child(3) {
-      background:
-        linear-gradient(0deg, rgba(24, 30, 36, .78), rgba(24, 30, 36, .08)),
-        linear-gradient(135deg, #65727D, #343E48);
+    .hero-slide:nth-child(3) {
+      background:linear-gradient(115deg,#d8c5b9,#eee5db 62%,#d8c4b8);
     }
-
-    .slide:nth-child(4) {
-      background:
-        linear-gradient(0deg, rgba(24, 30, 36, .78), rgba(24, 30, 36, .08)),
-        linear-gradient(135deg, #776B5B, #3D4541);
+    .hero-slide:nth-child(4) {
+      background:linear-gradient(115deg,#d1c7b6,#ece4d7 62%,#d7c8b7);
     }
-
-    .slide:nth-child(5) {
-      background:
-        linear-gradient(0deg, rgba(24, 30, 36, .78), rgba(24, 30, 36, .08)),
-        linear-gradient(135deg, #675C78, #373A48);
+    .hero-slide:nth-child(5) {
+      background:linear-gradient(115deg,#c9c6c0,#e8e1d8 62%,#d0c7bf);
     }
-
-    .slide .eyebrow { color: #F2E8D2; }
-    .slide h1 { max-width: 790px; }
-    .slide p:last-child { max-width: 650px; margin-bottom: 0; color: #F1F1EF; font-size: 18px; }
-
-    .slide-controls {
-      position: absolute;
-      right: 22px;
-      bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
+    .hero-copy { position:relative; z-index:2; max-width:540px; }
+    .hero-kicker {
+      margin:0 0 20px; font-size:12px; font-weight:850;
+      letter-spacing:.16em; text-transform:uppercase; color:#5f6255;
     }
-
-    .slide-controls button {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.55);
-      border-radius: 50%;
-      background: rgba(0,0,0,.2);
-      color: white;
-      font-size: 24px;
-      cursor: pointer;
+    .hero h1 {
+      max-width:610px; margin:0 0 18px;
+      font-family:Georgia, "Times New Roman", serif;
+      font-size:clamp(52px,7.1vw,94px); font-weight:400;
+      line-height:.97; letter-spacing:-.055em;
     }
+    .hero-description { max-width:440px; color:#55574f; font-size:16px; }
+    .hero-cta { margin-top:16px; }
 
-    .slide-dots { display: flex; gap: 7px; }
-
-    .slide-dots button {
-      width: 10px;
-      height: 10px;
-      padding: 0;
-      border: 0;
-      background: rgba(255,255,255,.5);
+    .hero-art {
+      position:relative; z-index:1; width:min(100%,650px); justify-self:end;
+      filter:drop-shadow(0 28px 22px rgba(57,48,39,.17));
+      transform:rotate(-4deg);
     }
+    .hero-art svg { display:block; width:100%; height:auto; overflow:visible; }
+    .hero-art .terrain-top { fill:#7d866d; }
+    .hero-art .terrain-side { fill:#59634f; }
+    .hero-art .contour { fill:none; stroke:#d8d7bf; stroke-width:2; opacity:.85; }
+    .hero-art .terrain-dot { fill:#e9e3d3; opacity:.85; }
 
-    .slide-dots button[aria-current="true"] {
-      background: white;
-      transform: scale(1.2);
+    .hero-controls {
+      position:absolute; z-index:3; bottom:28px; left:5vw; right:5vw;
+      display:flex; justify-content:space-between; align-items:center;
     }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 22px;
+    .hero-arrows { display:flex; gap:8px; }
+    .hero-arrows button {
+      width:43px; height:43px; border:1px solid rgba(41,45,49,.35);
+      border-radius:50%; background:rgba(255,253,248,.5);
+      color:var(--ink); font-size:22px; cursor:pointer;
     }
-
-    .card {
-      padding: 24px;
-      border-radius: var(--radius);
-      background: var(--card);
-      box-shadow: 0 2px 0 var(--edge);
+    .hero-dots { display:flex; align-items:center; gap:8px; }
+    .hero-dots button {
+      width:8px; height:8px; padding:0; border:0; border-radius:99px;
+      background:rgba(41,45,49,.35); cursor:pointer; transition:width .2s,background .2s;
     }
+    .hero-dots button[aria-current="true"] { width:24px; background:var(--ink); }
 
-    .card p:last-child { margin-bottom: 0; }
-    .muted { color: var(--soft); }
-
-    .tutorial-heading { margin-bottom: 22px; }
-
-    .tutorial-tools {
-      display: grid;
-      grid-template-columns: minmax(220px, 1fr) auto;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
+    /* Sections and scroll reveal */
+    .section { padding:110px 0; }
+    .section-heading { max-width:730px; margin-bottom:42px; }
+    .kicker {
+      margin:0 0 12px; color:var(--olive); font-size:11px;
+      font-weight:850; letter-spacing:.16em; text-transform:uppercase;
     }
-
-    .search-input {
-      width: 100%;
-      padding: 13px 15px;
-      border: 2px solid var(--edge);
-      border-radius: 14px;
-      background: var(--card);
-      color: var(--ink);
+    h2 {
+      margin:0 0 14px; font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(38px,5.5vw,68px); font-weight:400;
+      line-height:1.03; letter-spacing:-.045em;
     }
-
-    .search-input:focus { border-color: var(--honey-deep); }
-
-    .tutorial-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
-      align-items: start;
-      gap: 20px;
+    .section-lead { max-width:670px; color:var(--muted); font-size:17px; }
+    .reveal {
+      opacity:0; transform:translateY(32px);
+      transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
     }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
 
+    /* Feature icon placeholders */
+    .feature-section { background:var(--paper-light); }
+    .feature-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .feature-card {
+      min-height:245px; padding:22px; border:1px solid var(--line);
+      border-radius:var(--radius); background:rgba(255,253,248,.62);
+      color:inherit; text-decoration:none; transition:transform .25s,background .25s;
+    }
+    .feature-card:hover { transform:translateY(-6px); background:var(--white); }
+    .feature-icon {
+      width:58px; height:58px; display:grid; place-items:center;
+      margin-bottom:36px; border-radius:18px; background:#e9e5d8; color:var(--olive);
+    }
+    .feature-icon svg { width:34px; height:34px; }
+    .feature-card h3 { margin:0 0 7px; font-size:16px; }
+    .feature-card p { margin:0; color:var(--muted); font-size:13px; }
+
+    /* Tutorials */
+    .tutorial-section { background:#e7e0d5; }
+    .tutorial-tools { margin-bottom:20px; }
+    .search {
+      width:min(430px,100%); padding:13px 16px; border:1px solid var(--line);
+      border-radius:999px; background:rgba(255,253,248,.8); color:var(--ink);
+    }
+    .category-row { display:flex; flex-wrap:wrap; gap:9px; margin:20px 0 24px; }
+    .category-chip {
+      display:flex; align-items:center; gap:9px; padding:9px 14px;
+      border:1px solid var(--line); border-radius:999px; background:transparent;
+      color:var(--ink); font-size:13px; font-weight:750; cursor:pointer;
+    }
+    .category-chip[aria-pressed="true"] { background:var(--ink); color:white; }
+    .category-chip svg { width:20px; height:20px; }
+    .tutorial-layout { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; align-items:start; }
     .player {
-      position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: linear-gradient(150deg, #2B2F36, #46515B);
-      color: white;
-      box-shadow: 0 12px 30px rgba(30,40,55,.12);
+      aspect-ratio:16/9; display:grid; place-items:center; overflow:hidden;
+      border-radius:var(--radius); background:#303633; color:#fff;
     }
-
-    .player video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-    }
-
-    .player-message {
-      padding: 24px;
-      color: #E8E9EB;
-      text-align: center;
-      font-weight: 750;
-    }
-
-    .now-playing {
-      margin: 14px 2px 0;
-      font-size: 19px;
-    }
-
-    .tutorial-list {
-      overflow: hidden;
-      border-radius: var(--radius);
-      background: var(--card);
-      box-shadow: 0 2px 0 var(--edge);
-    }
-
-    .category-button {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 0;
-      border-top: 1px solid var(--edge);
-      background: var(--card);
-      color: var(--ink);
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .category-button:first-child { border-top: 0; }
-    .category-button:hover { background: var(--well); }
-    .category-button[aria-pressed="true"] { background: var(--honey-tint); }
-
-    .category-number {
-      width: 23px;
-      height: 23px;
-      display: grid;
-      place-items: center;
-      flex: none;
-      border-radius: 7px;
-      background: var(--well);
-      color: var(--soft);
-      font-size: 12px;
-      font-weight: 850;
-    }
-
-    .category-count {
-      margin-left: auto;
-      color: var(--mute);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .video-list {
-      border-top: 1px solid var(--edge);
-      padding: 5px 0;
-    }
-
+    .player video { width:100%; height:100%; }
+    .player-message { padding:30px; text-align:center; color:#f6f2ea; }
+    .now-playing { margin:14px 2px 0; font-size:18px; }
+    .video-list { overflow:hidden; border-radius:var(--radius); background:var(--white); }
     .video-button {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 13px 10px 18px;
-      border: 0;
-      background: var(--card);
-      color: var(--ink);
-      text-align: left;
-      cursor: pointer;
+      width:100%; display:flex; align-items:center; gap:12px; padding:14px 16px;
+      border:0; border-bottom:1px solid var(--line); background:transparent;
+      color:var(--ink); text-align:left; cursor:pointer;
     }
-
-    .video-button:hover { background: var(--well); }
-    .video-button[aria-current="true"] { background: var(--honey-tint); }
-
-    .play-icon {
-      width: 26px;
-      height: 26px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      background: var(--well);
-      font-size: 12px;
+    .video-button:hover,.video-button[aria-current="true"] { background:#f0ebdf; }
+    .video-button:last-child { border-bottom:0; }
+    .video-play {
+      width:32px; height:32px; display:grid; place-items:center; flex:none;
+      border-radius:50%; background:#e9e5d8; font-size:12px;
     }
+    .video-info { flex:1; }
+    .video-info strong { display:block; font-size:13px; }
+    .video-info small { color:var(--muted); font-size:11px; }
+    .video-length { color:var(--muted); font-size:11px; white-space:nowrap; }
 
-    .video-title { font-size: 14px; font-weight: 750; }
-    .video-meta { display: block; color: var(--mute); font-size: 12px; }
-    .video-length { color: var(--mute); font-size: 12px; white-space: nowrap; }
-    .empty-list { padding: 20px; color: var(--mute); }
-
-    .price { margin: 8px 0 12px; font-size: 32px; font-weight: 900; letter-spacing: -.04em; }
-    .price small { font-size: 15px; font-weight: 700; letter-spacing: 0; }
-
-    .policy-list { margin-top: 30px; }
-    .policy {
-      margin-top: 10px;
-      border-radius: 14px;
-      background: var(--card);
-      box-shadow: 0 2px 0 var(--edge);
+    /* Pricing, download and contact */
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .price-card {
+      padding:26px; border:1px solid var(--line); border-radius:var(--radius);
+      background:var(--white);
     }
-
-    .policy summary {
-      padding: 16px 19px;
-      cursor: pointer;
-      font-weight: 850;
+    .price-card h3 { margin:0 0 12px; font-size:16px; }
+    .price { margin:0 0 10px; font-size:34px; font-weight:850; letter-spacing:-.05em; }
+    .price small { font-size:13px; font-weight:700; letter-spacing:0; }
+    .price-card p { margin:0; color:var(--muted); font-size:14px; }
+    .download-section { background:#d6d9cb; }
+    .download-panel {
+      display:flex; justify-content:space-between; align-items:center; gap:30px;
+      padding:clamp(28px,5vw,58px); border-radius:30px;
+      background:var(--olive); color:white;
     }
-
-    .policy-content {
-      padding: 0 19px 20px;
-      border-top: 1px solid var(--edge);
-    }
-
-    .policy-content h3 { margin: 22px 0 8px; font-size: 17px; }
-    .policy-content p, .policy-content li { color: var(--soft); }
-    .policy-content li { margin: 4px 0; }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 18px;
-      border: 0;
-      border-radius: 14px;
-      background: var(--honey);
-      color: var(--ink);
-      font-weight: 850;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .button:hover { background: #E5D2A5; }
-    .button.secondary { background: var(--well); }
+    .download-panel h2 { max-width:680px; }
+    .download-panel p { max-width:600px; color:rgba(255,255,255,.8); }
 
     .contact-card {
-      max-width: 720px;
-      padding: 24px;
-      border-radius: var(--radius);
-      background: var(--card);
-      box-shadow: 0 2px 0 var(--edge);
+      width:100%; padding:clamp(20px,4vw,40px);
+      border-radius:var(--radius); background:var(--white);
+    }
+    .contact-form { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .contact-form label { display:grid; gap:7px; font-size:13px; font-weight:750; }
+    .contact-form label.message-field { grid-column:1/-1; }
+    .contact-form input,.contact-form textarea {
+      width:100%; padding:13px 14px; border:1px solid var(--line);
+      border-radius:12px; background:var(--paper-light); color:var(--ink);
+    }
+    .contact-form textarea { resize:vertical; }
+    .contact-form button { justify-self:start; }
+    .form-note { margin:14px 0 0; color:var(--muted); font-size:12px; }
+
+    /* Collapsed policies */
+    .policies { padding-top:20px; }
+    .policy {
+      margin:10px 0; border:1px solid var(--line);
+      border-radius:14px; background:rgba(255,253,248,.7);
+    }
+    .policy summary { padding:16px 19px; cursor:pointer; font-weight:800; }
+    .policy-content { padding:0 19px 20px; color:var(--muted); font-size:14px; }
+    .policy-content h3 { margin:20px 0 6px; color:var(--ink); font-size:16px; }
+    .policy-content p { margin:8px 0; }
+
+    footer { padding:28px 0 42px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    .footer-links { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:10px; }
+    .footer-links a { text-decoration:none; }
+
+    @media(max-width:850px) {
+      .nav { grid-template-columns:1fr auto; }
+      .nav-links { grid-column:1/-1; grid-row:2; justify-content:center; gap:18px; padding-bottom:10px; }
+      .feature-grid { grid-template-columns:repeat(2,1fr); }
+      .feature-card:last-child { grid-column:1/-1; }
+      .tutorial-layout { grid-template-columns:1fr; }
+      .pricing-grid { grid-template-columns:1fr; }
     }
 
-    .contact-form { display: grid; gap: 14px; }
-    .contact-form label { display: grid; gap: 6px; font-weight: 750; }
-
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--edge);
-      border-radius: 12px;
-      background: #fff;
-      color: var(--ink);
+    @media(max-width:600px) {
+      .nav { min-height:68px; }
+      .nav-links { overflow:auto; justify-content:flex-start; gap:16px; }
+      .nav-links a { white-space:nowrap; font-size:12px; }
+      .nav-action { font-size:12px; padding:9px 13px; }
+      .hero { height:570px; min-height:570px; }
+      .hero-slide {
+        grid-template-columns:1fr; align-content:start;
+        padding:120px 7vw 82px;
+      }
+      .hero-copy { align-self:start; }
+      .hero h1 { max-width:440px; font-size:clamp(46px,13vw,68px); }
+      .hero-description { max-width:340px; font-size:14px; }
+      .hero-art {
+        width:75%; max-width:360px; position:absolute;
+        right:-4%; bottom:55px; opacity:.85;
+      }
+      .hero-controls { left:7vw; right:7vw; bottom:18px; }
+      .section { padding:76px 0; }
+      .feature-grid { gap:9px; }
+      .feature-card { min-height:190px; padding:16px; }
+      .feature-icon { margin-bottom:22px; width:48px; height:48px; }
+      .feature-icon svg { width:29px; height:29px; }
+      .download-panel { align-items:flex-start; flex-direction:column; }
+      .contact-form { grid-template-columns:1fr; }
+      .contact-form label.message-field { grid-column:auto; }
     }
 
-    .contact-form textarea { resize: vertical; }
-    .form-note { margin: 12px 0 0; color: var(--mute); font-size: 13px; }
-
-    footer {
-      padding: 28px 0 42px;
-      border-top: 1px solid var(--edge);
-      color: var(--mute);
-      font-size: 14px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 780px) {
-      .nav { align-items: flex-start; flex-direction: column; padding-block: 12px; gap: 8px; }
-      .nav-links { width: 100%; justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
-      .nav-links a { padding: 8px 10px; }
-      .cards { grid-template-columns: 1fr; }
-      .tutorial-layout { grid-template-columns: 1fr; }
-      .tutorial-tools { grid-template-columns: 1fr; }
-      .section { padding-block: 56px; }
-      .slide, .hero { min-height: 380px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .slides { transition: none; }
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms !important; }
+      .reveal { opacity:1; transform:none; }
     }
   </style>
 </head>
 
 <body>
-  <header class="site-header">
+  <!-- Inline placeholder icon set. Replace these symbols with final artwork later. -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="icon-terra" viewBox="0 0 48 48">
+      <path d="M5 29c7-1 8-12 17-12 7 0 8 8 13 8 4 0 5-4 8-5M5 36c8-1 10-7 17-7 6 0 8 4 13 4 4 0 7-2 9-4"
+        fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7 22c5-2 9-11 17-11 5 0 8 4 11 7" fill="none"
+        stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="35" cy="12" r="3" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-terraform" viewBox="0 0 48 48">
+      <path d="M5 35c7-1 9-13 17-13 6 0 8 8 13 8 3 0 5-3 8-4M5 40c8-1 10-7 17-7 6 0 9 4 14 4 3 0 5-1 7-3M11 27c4-2 7-10 14-10 4 0 6 2 9 5"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M34 8v10m-5-5h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-site" viewBox="0 0 48 48">
+      <path d="M7 39h34M10 34l9-10 6 6 8-13 7 17" fill="none"
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M31 10a6 6 0 1 1 12 0c0 5-6 11-6 11s-6-6-6-11Z"
+        fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="37" cy="10" r="1.8" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="icon-revit" viewBox="0 0 48 48">
+      <path d="m24 5 16 9v19l-16 9-16-9V14l16-9Z"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="m8 14 16 10 16-10M24 24v18M16 10l16 10v9"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="icon-toolbox" viewBox="0 0 48 48">
+      <path d="M7 18h34v23H7zM17 18v-6h14v6M7 26h34M20 25v4h8v-4"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="m14 9 2-4m18 4-2-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="icon-ai" viewBox="0 0 48 48">
+      <path d="m24 5 4.2 12.8L41 22l-12.8 4.2L24 39l-4.2-12.8L7 22l12.8-4.2L24 5Z"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="m39 33 1.5 4.5L45 39l-4.5 1.5L39 45l-1.5-4.5L33 39l4.5-1.5L39 33Z"
+        fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home">Terra for Rhino</a>
+      <a class="brand" href="#home" aria-label="Terra for Rhino home">
+        <svg class="brand-mark"><use href="#icon-terra"></use></svg>
+        <span class="brand-name">Terra for Rhino</span>
+      </a>
       <div class="nav-links">
-        <a href="#home">Home</a>
+        <a href="#features">Explore</a>
         <a href="#tutorials">Tutorials</a>
         <a href="#pricing">Pricing</a>
-        <a class="nav-download" href="#download">Download</a>
-        <a href="#contact">Contact us</a>
+        <a href="#contact">Contact</a>
       </div>
+      <a class="pill nav-action" href="#download">Download</a>
     </nav>
   </header>
 
   <main>
-    <section class="home-section wrap" id="home">
-      <div class="hero" aria-label="Terra introduction slideshow">
-        <div class="slides" id="slides">
-          <article class="slide">
-            <p class="eyebrow">Terraforming</p>
+    <section class="hero" id="home" aria-label="Terra introduction slideshow">
+      <div class="hero-track" id="hero-track">
+        <article class="hero-slide">
+          <div class="hero-copy">
+            <p class="hero-kicker">Terra for Rhino · Terraforming</p>
             <h1>Shape the ground. Explore the site.</h1>
-          </article>
-          <article class="slide">
-            <p class="eyebrow">Site Import and Site Analysis</p>
-            <h1>Speedy analysis for free</h1>
-          </article>
-          <article class="slide">
-            <p class="eyebrow">Revit Integration</p>
-            <h1>Speedy topography import into Revit</h1>
-          </article>
-          <article class="slide">
-            <p class="eyebrow">Toolbox</p>
-            <h1>Scattering, Sculpting and More..</h1>
-          </article>
-          <article class="slide">
-            <p class="eyebrow">AI</p>
-            <h1>Incorporating AI into your workflow</h1>
-          </article>
-        </div>
+            <p class="hero-description">A landscape toolkit for shaping terrain and exploring the ground beneath your design.</p>
+            <a class="pill hero-cta" href="#features">Explore Terra</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 680 460">
+              <path class="terrain-side" d="M80 237 335 104l265 99-258 155Z"/>
+              <path class="terrain-top" d="m80 237 255-133 265 99-258 136Z"/>
+              <path class="contour" d="M126 235c44-15 57-59 112-72 41-10 70 18 110 10 38-8 56-40 108-42 30-1 55 12 80 20"/>
+              <path class="contour" d="M143 252c45-13 64-44 104-51 43-8 67 17 111 10 42-7 63-34 104-35 29-1 48 8 68 15"/>
+              <path class="contour" d="M174 269c41-10 61-31 96-34 39-3 70 13 108 6 34-6 55-22 89-24"/>
+              <path class="contour" d="M210 288c34-5 49-19 79-19 34 0 61 9 92 3 26-5 43-13 66-16"/>
+              <circle class="terrain-dot" cx="300" cy="175" r="5"/>
+              <circle class="terrain-dot" cx="457" cy="197" r="4"/>
+              <circle class="terrain-dot" cx="240" cy="229" r="3"/>
+            </svg>
+          </div>
+        </article>
 
-        <div class="slide-controls" aria-label="Slideshow controls">
+        <article class="hero-slide">
+          <div class="hero-copy">
+            <p class="hero-kicker">Site Import and Analysis</p>
+            <h1>Speedy analysis for free</h1>
+            <p class="hero-description">Bring site context into Rhino and explore terrain, sunlight, rainfall, wind and more.</p>
+            <a class="pill hero-cta" href="#tutorials">Explore site tools</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 680 460">
+              <path class="terrain-side" d="M86 240 336 108l255 95-251 150Z"/>
+              <path class="terrain-top" d="m86 240 250-132 255 95-251 130Z"/>
+              <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
+              <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
+              <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
+              <path d="M472 105a32 32 0 1 1 64 0c0 28-32 59-32 59s-32-31-32-59Z" fill="#b96246"/>
+              <circle cx="504" cy="105" r="9" fill="#f5eee2"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <div class="hero-copy">
+            <p class="hero-kicker">Revit Integration</p>
+            <h1>Speedy topography import into Revit</h1>
+            <p class="hero-description">Move terrain and site geometry into your Revit workflow with Terra's integration tools.</p>
+            <a class="pill hero-cta" href="#tutorials">Explore Revit tools</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 680 460">
+              <path class="terrain-side" d="M86 240 336 108l255 95-251 150Z"/>
+              <path class="terrain-top" d="m86 240 250-132 255 95-251 130Z"/>
+              <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
+              <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
+              <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
+              <path d="m484 113 55 31v67l-55 32-55-32v-67l55-31Z" fill="#64715b" stroke="#e5ddcc" stroke-width="4"/>
+              <path d="m429 144 55 34 55-34m-55 34v65" fill="none" stroke="#e5ddcc" stroke-width="4"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <div class="hero-copy">
+            <p class="hero-kicker">Toolbox</p>
+            <h1>Scattering, Sculpting and More..</h1>
+            <p class="hero-description">A collection of practical tools for building, editing and populating your terrain model.</p>
+            <a class="pill hero-cta" href="#tutorials">Explore the toolbox</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 680 460">
+              <path class="terrain-side" d="M86 240 336 108l255 95-251 150Z"/>
+              <path class="terrain-top" d="m86 240 250-132 255 95-251 130Z"/>
+              <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
+              <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
+              <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
+              <circle cx="202" cy="161" r="15" fill="#b96246"/>
+              <circle cx="423" cy="153" r="12" fill="#e5d9b9"/>
+              <circle cx="354" cy="235" r="11" fill="#b96246"/>
+              <circle cx="490" cy="225" r="9" fill="#e5d9b9"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <div class="hero-copy">
+            <p class="hero-kicker">AI</p>
+            <h1>Incorporating AI into your workflow</h1>
+            <p class="hero-description">Explore ways to bring AI-assisted tools into your Rhino design process.</p>
+            <a class="pill hero-cta" href="#tutorials">Explore AI tools</a>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 680 460">
+              <path class="terrain-side" d="M86 240 336 108l255 95-251 150Z"/>
+              <path class="terrain-top" d="m86 240 250-132 255 95-251 130Z"/>
+              <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
+              <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
+              <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
+              <path d="m478 92 13 35 35 13-35 13-13 35-13-35-35-13 35-13 13-35Z" fill="#e4d9c5"/>
+              <circle cx="530" cy="196" r="8" fill="#b96246"/>
+              <circle cx="425" cy="101" r="6" fill="#b96246"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-controls">
+        <div class="hero-arrows">
           <button type="button" id="previous-slide" aria-label="Previous slide">‹</button>
-          <div class="slide-dots" id="slide-dots" aria-label="Choose a slide"></div>
           <button type="button" id="next-slide" aria-label="Next slide">›</button>
         </div>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <h3>Model terrain</h3>
-          <p class="muted">Build and adjust terrain for landscape and site design workflows.</p>
-        </article>
-        <article class="card">
-          <h3>Develop the site</h3>
-          <p class="muted">Explore paths, walls, platforms, stairs and other terrain tools.</p>
-        </article>
-        <article class="card">
-          <h3>Explore performance</h3>
-          <p class="muted">Use computational analysis tools to support design exploration.</p>
-        </article>
+        <div class="hero-dots" id="hero-dots" aria-label="Choose a slide"></div>
       </div>
     </section>
 
-    <section class="section wrap" id="tutorials">
-      <div class="tutorial-heading">
-        <p class="eyebrow">Learn Terra</p>
-        <h2>Tutorials</h2>
-        <p class="lead">Choose a topic to browse its tutorials.</p>
-      </div>
-
-      <div class="tutorial-tools">
-        <input class="search-input" id="tutorial-search" type="search"
-               placeholder="Search tutorials or commands" aria-label="Search tutorials">
-        <span class="muted" id="tutorial-status" aria-live="polite"></span>
-      </div>
-
-      <div class="tutorial-layout">
-        <div>
-          <div class="player" id="player">
-            <div class="player-message">Select a tutorial to begin</div>
-          </div>
-          <h3 class="now-playing" id="now-playing">Choose a tutorial</h3>
+    <section class="section feature-section" id="features">
+      <div class="wrap reveal">
+        <div class="section-heading">
+          <p class="kicker">Terra for Rhino</p>
+          <h2>Tools for shaping the site.</h2>
+          <p class="section-lead">Explore the main parts of Terra, from terrain modelling to analysis and Revit integration.</p>
         </div>
 
-        <div class="tutorial-list" id="tutorial-list" aria-label="Tutorial categories and videos"></div>
+        <div class="feature-grid">
+          <a class="feature-card" href="#tutorials" data-category="0">
+            <span class="feature-icon"><svg><use href="#icon-terraform"></use></svg></span>
+            <h3>Terraforming</h3>
+            <p>Shape the ground and develop terrain.</p>
+          </a>
+          <a class="feature-card" href="#tutorials" data-category="1">
+            <span class="feature-icon"><svg><use href="#icon-site"></use></svg></span>
+            <h3>Site Import and Analysis</h3>
+            <p>Bring in site context and explore performance.</p>
+          </a>
+          <a class="feature-card" href="#tutorials" data-category="2">
+            <span class="feature-icon"><svg><use href="#icon-revit"></use></svg></span>
+            <h3>Revit Integration</h3>
+            <p>Move terrain and site elements into Revit.</p>
+          </a>
+          <a class="feature-card" href="#tutorials" data-category="3">
+            <span class="feature-icon"><svg><use href="#icon-toolbox"></use></svg></span>
+            <h3>Toolbox</h3>
+            <p>Scatter, sculpt and build with terrain tools.</p>
+          </a>
+          <a class="feature-card" href="#tutorials" data-category="4">
+            <span class="feature-icon"><svg><use href="#icon-ai"></use></svg></span>
+            <h3>AI</h3>
+            <p>Bring AI-assisted workflows into your process.</p>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section wrap" id="pricing">
-      <p class="eyebrow">Simple pricing</p>
-      <h2>Free to use. Clear pricing for wind analysis.</h2>
-      <p class="lead">Terra for Rhino is free. Standard wind analysis is free for simulations estimated to require less than 75 minutes of computing time.</p>
+    <section class="section tutorial-section" id="tutorials">
+      <div class="wrap reveal">
+        <div class="section-heading">
+          <p class="kicker">Learn Terra</p>
+          <h2>From first steps to deeper workflows.</h2>
+          <p class="section-lead">Choose a topic to browse its tutorials. Items without a published video are marked “Coming soon”.</p>
+        </div>
 
-      <div class="cards">
-        <article class="card">
-          <h3>Terra for Rhino</h3>
-          <div class="price">Free</div>
-          <p class="muted">No subscription, licence fee or registration requirement.</p>
-        </article>
-        <article class="card">
-          <h3>Standard wind processing</h3>
-          <div class="price">Free</div>
-          <p class="muted">For simulations estimated to require less than 75 minutes. Processed through the standard queue.</p>
-        </article>
-        <article class="card">
-          <h3>Priority processing</h3>
-          <div class="price">£12 <small>per simulation</small></div>
-          <p class="muted">A one-time £12 fee applies to every simulation estimated to require more than 75 minutes of computing time. No recurring charges.</p>
-        </article>
-      </div>
+        <div class="tutorial-tools">
+          <input class="search" id="tutorial-search" type="search" placeholder="Search tutorials or commands" aria-label="Search tutorials">
+        </div>
+        <div class="category-row" id="category-row"></div>
 
-      <p class="muted" style="margin-top:18px">
-        Applicable charges are displayed before payment. Payments are handled through Paddle.
-      </p>
-
-      <div class="policy-list" aria-label="Policies">
-        <details class="policy" id="terms">
-          <summary>Terms of Service</summary>
-          <div class="policy-content">
-            <p><strong>URL placeholder:</strong> https://yourdomain.com/terms<br>
-              <strong>Last updated:</strong> 17 December 2026</p>
-            <p>These Terms of Service govern your use of Terra for Rhino and its associated cloud-based wind analysis services. By using Terra's wind analysis service, you agree to these terms.</p>
-
-            <h3>1. About Terra</h3>
-            <p>Terra for Rhino is a free software plugin for Rhinoceros 3D, providing tools for terrain modelling, landscape design and computational analysis. The Terra plugin is provided free of charge, without subscriptions, licence fees or registration requirements. Certain additional services, including cloud-based computational wind analysis, are subject to the pricing described below.</p>
-
-            <h3>2. Wind Analysis Services</h3>
-            <p>Terra provides cloud-based wind analysis using OpenFOAM, an open-source computational fluid dynamics (CFD) software. The service allows users to submit project geometry and simulation parameters from Rhino for computational processing.</p>
-            <p><strong>Standard Processing – Free</strong></p>
-            <ul>
-              <li>Free for simulations estimated to require less than 75 minutes of computing time.</li>
-              <li>Processed through the standard queue.</li>
-              <li>No payment required.</li>
-            </ul>
-            <p><strong>Priority Processing – £12 per simulation</strong></p>
-            <ul>
-              <li>Applies to simulations estimated to require more than 75 minutes of computing time.</li>
-              <li>One fixed payment per simulation.</li>
-              <li>No additional charges based on computing time or simulation complexity.</li>
-            </ul>
-            <p>There are no subscriptions, credit balances, recurring payments or mandatory fees. Applicable charges are displayed before payment.</p>
-
-            <h3>3. Payments</h3>
-            <p>Payments for priority processing are handled securely through Paddle. All payments are one-time transactions associated with individual simulation requests. No recurring billing or automatic renewals apply.</p>
-
-            <h3>4. Computational Analysis and Results</h3>
-            <p>Wind analysis is performed using OpenFOAM-based CFD simulations. Results are generated based on the geometry, environmental conditions, boundary conditions, mesh resolution and computational settings provided or selected by the user. Although OpenFOAM is an established CFD platform, simulation results are dependent on the quality of the input data and the assumptions used in the simulation.</p>
-            <p>Terra does not guarantee that simulated results will perfectly represent real-world wind conditions. Results are intended to support design exploration and preliminary environmental assessment. They do not constitute certified wind engineering advice, structural engineering consultancy or regulatory compliance certification. Users are responsible for independently verifying results before using them for safety-critical, regulatory or construction-related decisions.</p>
-
-            <h3>5. Processing and Availability</h3>
-            <p>Standard simulations are processed through a shared queue. Priority processing provides preferential queue placement but does not guarantee a specific completion time. Processing times depend on simulation complexity, server availability and overall demand. We aim to maintain reliable service availability but cannot guarantee uninterrupted access.</p>
-
-            <h3>6. Project Data and Intellectual Property</h3>
-            <p>Users retain ownership of their original project geometry, designs and uploaded project data. By submitting project data for analysis, users authorise Terra to process that information solely for the purpose of providing the requested service. Terra does not claim ownership of user-generated project content.</p>
-
-            <h3>7. Intellectual Property</h3>
-            <p>Terra for Rhino, including its software, interface, original algorithms and documentation, remains the intellectual property of its developer, except for third-party components and software distributed under their respective licences. OpenFOAM is open-source software distributed under its applicable licence. Nothing in these terms transfers ownership of Terra or its underlying intellectual property to users.</p>
-
-            <h3>8. Limitation of Liability</h3>
-            <p>To the extent permitted by applicable law, Terra is not liable for indirect or consequential losses, project delays, loss of profits or decisions made solely on the basis of simulation results. Nothing in these terms excludes or limits liability where such exclusion or limitation is prohibited by law.</p>
-
-            <h3>9. Changes to the Service</h3>
-            <p>We reserve the right to modify, suspend or discontinue any part of the service. We may also update these terms periodically. The latest version will be published on our website.</p>
-
-            <h3>10. Contact</h3>
-            <p>Terra for Rhino<br>Email: [EMAIL]</p>
+        <div class="tutorial-layout">
+          <div>
+            <div class="player" id="player"><div class="player-message">Select a tutorial to begin</div></div>
+            <h3 class="now-playing" id="now-playing">Choose a tutorial</h3>
           </div>
-        </details>
-
-        <details class="policy" id="privacy">
-          <summary>Privacy Policy</summary>
-          <div class="policy-content">
-            <p><strong>URL placeholder:</strong> https://yourdomain.com/privacy<br>
-              <strong>Last updated:</strong> 17 December 2026</p>
-            <p>This Privacy Policy explains how Terra for Rhino collects, uses, stores and protects personal information when you use our software and cloud-based wind analysis services.</p>
-
-            <h3>1. Information We Collect</h3>
-            <p><strong>Payment Information</strong></p>
-            <ul>
-              <li>Email address associated with a purchase.</li>
-              <li>Transaction and payment references.</li>
-              <li>Payment status and purchase history.</li>
-            </ul>
-            <p>Payments are processed by Paddle. We do not directly collect or store full payment card details.</p>
-            <p><strong>Technical Information</strong></p>
-            <ul>
-              <li>Rhino and Terra software versions.</li>
-              <li>Simulation requests and computational parameters.</li>
-              <li>Server logs and error reports.</li>
-              <li>Processing duration and resource usage.</li>
-              <li>Technical information required to operate and improve the service.</li>
-            </ul>
-
-            <h3>2. How We Use Your Information</h3>
-            <p>Information is used to provide cloud-based wind analysis, process priority processing payments, manage simulation processing queues, monitor computational resource usage, diagnose technical issues, maintain and improve the service, and respond to customer enquiries.</p>
-
-            <h3>3. Project Geometry and Simulation Data</h3>
-            <p>When using Terra Wind Analysis, project geometry and associated simulation parameters are transmitted to our cloud infrastructure for processing using OpenFOAM. This information is required to perform the requested CFD simulation and return the results.</p>
-            <p>Users retain ownership of their original project geometry and design work. We do not claim ownership of uploaded project data or use it to commercially distribute users' designs. Project geometry and simulation data may be temporarily stored for computational processing, troubleshooting and service operation.</p>
-            <p><strong>Data retention:</strong> Project data is retained only for the period necessary to provide the service and fulfil operational requirements. Specific retention and deletion periods should be confirmed in our service configuration.</p>
-
-            <h3>4. Third-Party Service Providers</h3>
-            <p>Terra may use third-party service providers to deliver its services. These may include Paddle for payment processing and transaction management; cloud infrastructure providers for hosting, storage and computational processing of wind simulations; and OpenFOAM, open-source computational fluid dynamics software used to perform wind simulations. Third-party providers may process relevant information as necessary to deliver their services.</p>
-
-            <h3>5. Data Security</h3>
-            <p>We take reasonable technical and organisational measures to protect personal information and project data against unauthorised access, loss, alteration or disclosure. However, no internet-based service can guarantee absolute security.</p>
-
-            <h3>6. Data Retention</h3>
-            <p>Personal information is retained only for as long as necessary to provide our services, fulfil legal obligations, maintain operational records and resolve disputes.</p>
-
-            <h3>7. Your Privacy Rights</h3>
-            <p>Under applicable data protection legislation, including the UK GDPR and Data Protection Act 2018, you may have the right to request access to your personal information, request correction of inaccurate information, request deletion of personal information, restrict or object to certain processing, and request data portability. You may also have the right to lodge a complaint with the Information Commissioner's Office (ICO).</p>
-
-            <h3>8. International Data Transfers</h3>
-            <p>Our cloud infrastructure and service providers may operate in different countries. Where personal information is transferred outside the United Kingdom, appropriate safeguards will be implemented where required by applicable data protection legislation.</p>
-
-            <h3>9. Changes to This Policy</h3>
-            <p>We may update this Privacy Policy periodically. The latest version will be published on our website.</p>
-
-            <h3>10. Contact</h3>
-            <p>For privacy-related enquiries or requests:<br>Terra for Rhino<br>Email: [EMAIL]</p>
-          </div>
-        </details>
-
-        <details class="policy" id="refunds">
-          <summary>Refund Policy</summary>
-          <div class="policy-content">
-            <p><strong>URL placeholder:</strong> https://yourdomain.com/refunds<br>
-              <strong>Last updated:</strong> 17 December 2026</p>
-            <p>Terra for Rhino is provided free of charge. The only paid service is priority processing for cloud-based wind analysis. This policy explains how payments and refunds are handled.</p>
-
-            <h3>1. Free Software and Standard Processing</h3>
-            <p>The Terra for Rhino plugin is completely free. Standard wind analysis is also free for simulations estimated to require less than 75 minutes of computing time. Neither service requires payment.</p>
-
-            <h3>2. Priority Processing – £12 per Simulation</h3>
-            <p>Priority processing costs £12 per simulation estimated to require more than 75 minutes of computing time. The fee is fixed regardless of simulation duration or complexity.</p>
-
-            <h3>3. Completed Simulations</h3>
-            <p>Once priority processing has been successfully provided and simulation results have been delivered, payments are generally non-refundable, subject to applicable statutory consumer rights.</p>
-
-            <h3>4. Failed Simulations and Technical Issues</h3>
-            <p>If a simulation fails due to a confirmed technical issue with Terra or its cloud infrastructure, we will investigate the issue. Where appropriate, we will provide a replacement simulation, a refund of the priority processing fee, or another reasonable remedy. If priority processing cannot be provided due to a confirmed technical issue, we will consider an appropriate refund.</p>
-
-            <h3>5. Refund Requests</h3>
-            <p>To request a refund, please contact [EMAIL]. Please include your purchase email address, transaction or order reference, and a brief description of the issue. Payments are processed through Paddle, which may handle the refund directly.</p>
-
-            <h3>6. Statutory Consumer Rights</h3>
-            <p>Nothing in this policy affects your statutory rights under applicable consumer protection legislation. For UK customers, relevant legislation includes the Consumer Rights Act 2015 and Consumer Contracts Regulations 2013. Where applicable, statutory cancellation and refund rights take precedence over this policy.</p>
-
-            <h3>7. Contact</h3>
-            <p>Terra for Rhino<br>Email: [EMAIL]</p>
-          </div>
-        </details>
+          <div class="video-list" id="video-list"></div>
+        </div>
       </div>
     </section>
 
-    <section class="section wrap" id="download">
-      <p class="eyebrow">Get started</p>
-      <h2>Download Terra for Rhino</h2>
-      <p class="lead">Replace the placeholder below with the Terra download page URL when it is ready.</p>
-      <p style="margin-top:22px">
-        <!-- Replace # with the actual Terra download page URL. -->
-        <a class="button" id="download-link" href="#">Download link coming soon</a>
-      </p>
+    <section class="section" id="pricing">
+      <div class="wrap reveal">
+        <div class="section-heading">
+          <p class="kicker">Simple pricing</p>
+          <h2>Free to use. Clear pricing for wind analysis.</h2>
+          <p class="section-lead">Terra for Rhino is free. Standard wind analysis is free for simulations estimated to require 75 minutes or less of computing time.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Terra for Rhino</h3>
+            <div class="price">Free</div>
+            <p>No subscription, licence fee or registration requirement.</p>
+          </article>
+          <article class="price-card">
+            <h3>Standard wind processing</h3>
+            <div class="price">Free</div>
+            <p>For simulations estimated to require 75 minutes or less, processed through the standard queue.</p>
+          </article>
+          <article class="price-card">
+            <h3>Priority processing</h3>
+            <div class="price">£12 <small>per simulation</small></div>
+            <p>A one-time £12 fee applies to every simulation estimated to require more than 75 minutes of computing time. No recurring charges.</p>
+          </article>
+        </div>
+        <p class="section-lead" style="font-size:13px;margin-top:18px">
+          Applicable charges are displayed before payment. Payments are handled through Paddle.
+        </p>
+
+        <div class="policies">
+          <details class="policy" id="terms">
+            <summary>Terms of Service</summary>
+            <div class="policy-content">
+              <p><strong>URL placeholder:</strong> https://yourdomain.com/terms · <strong>Last updated:</strong> [DATE]</p>
+              <p>These terms govern use of Terra for Rhino and associated cloud-based wind analysis. Terra is a free plugin for Rhinoceros 3D. Standard wind analysis is free for simulations estimated to require 75 minutes or less. A one-time £12 priority processing fee applies to each simulation estimated to require more than 75 minutes. Payments are handled by Paddle.</p>
+              <h3>Analysis results</h3>
+              <p>Wind analysis uses OpenFOAM-based computational fluid dynamics. Results depend on geometry, environmental conditions, boundary conditions, mesh resolution and computational settings. Results support design exploration and are not certified wind engineering advice or regulatory certification. Users should independently verify results before safety-critical, regulatory or construction decisions.</p>
+              <h3>Project data and intellectual property</h3>
+              <p>Users retain ownership of their project geometry and design work. Submitted data may be processed to provide the requested service. Terra and its original software remain the intellectual property of their developer, except for third-party components distributed under their own licences.</p>
+              <h3>Availability and liability</h3>
+              <p>Processing times depend on simulation complexity, server availability and demand. The service is provided without a guarantee of uninterrupted availability. Nothing in these terms excludes liability where doing so is prohibited by law.</p>
+              <h3>Contact</h3><p>Terra for Rhino · [EMAIL]</p>
+            </div>
+          </details>
+
+          <details class="policy" id="privacy">
+            <summary>Privacy Policy</summary>
+            <div class="policy-content">
+              <p><strong>URL placeholder:</strong> https://yourdomain.com/privacy · <strong>Last updated:</strong> [DATE]</p>
+              <p>Terra may process payment references and purchase email through Paddle, and technical information such as software versions, simulation parameters, server logs and resource use to operate the service.</p>
+              <h3>Project geometry</h3>
+              <p>When wind analysis is requested, project geometry and simulation parameters are sent to cloud infrastructure for processing with OpenFOAM and returning results. Users retain ownership of their original work. Data retention periods should be confirmed against the service's actual configuration before publication.</p>
+              <h3>Service providers and security</h3>
+              <p>Third-party providers may support payment processing, hosting and simulation processing. Reasonable technical and organisational measures are used to protect information, but no online service can guarantee absolute security.</p>
+              <h3>Your rights and contact</h3>
+              <p>Applicable privacy rights depend on your location and law, and may include access, correction, deletion, restriction, objection and data portability. For privacy enquiries, contact [EMAIL].</p>
+            </div>
+          </details>
+
+          <details class="policy" id="refunds">
+            <summary>Refund Policy</summary>
+            <div class="policy-content">
+              <p><strong>URL placeholder:</strong> https://yourdomain.com/refunds · <strong>Last updated:</strong> [DATE]</p>
+              <p>Terra for Rhino and standard wind analysis for simulations estimated to require 75 minutes or less are free. Priority processing costs a one-time £12 per simulation estimated to require more than 75 minutes.</p>
+              <h3>Failed simulations and requests</h3>
+              <p>If a simulation fails due to a confirmed technical issue with Terra or its infrastructure, the issue will be investigated. Where appropriate, a replacement simulation, refund or other reasonable remedy may be offered. To request a review, contact [EMAIL] with the purchase email and transaction reference.</p>
+              <h3>Statutory rights</h3>
+              <p>This policy does not affect statutory consumer rights. Applicable legal rights take precedence over this policy.</p>
+            </div>
+          </details>
+        </div>
+      </div>
     </section>
 
-    <section class="section wrap" id="contact">
-      <p class="eyebrow">Get in touch</p>
-      <h2>Contact us</h2>
-      <p class="lead">Send a message about Terra for Rhino.</p>
+    <section class="section download-section" id="download">
+      <div class="wrap reveal">
+        <div class="download-panel">
+          <div>
+            <p class="kicker" style="color:#e5e3d3">Get started</p>
+            <h2>Bring Terra into your Rhino workflow.</h2>
+            <p>Replace the placeholder link with the Terra download page when it is ready.</p>
+          </div>
+          <a class="pill" id="download-link" href="#">Download Terra</a>
+        </div>
+      </div>
+    </section>
 
-      <div class="contact-card">
-        <form class="contact-form" id="contact-form">
-          <label>
-            Your name
-            <input name="name" autocomplete="name" required>
-          </label>
-          <label>
-            Your email
-            <input name="replyEmail" type="email" autocomplete="email" required>
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="5" required></textarea>
-          </label>
-          <button class="button" type="submit">Send message</button>
-        </form>
-        <p class="form-note">Submitting opens your email app with a message addressed to [EMAIL].</p>
+    <section class="section" id="contact">
+      <div class="wrap reveal">
+        <div class="section-heading">
+          <p class="kicker">Get in touch</p>
+          <h2>Contact us.</h2>
+          <p class="section-lead">Send a message about Terra for Rhino.</p>
+        </div>
+        <div class="contact-card">
+          <form class="contact-form" id="contact-form">
+            <label>Your name
+              <input name="name" autocomplete="name" required>
+            </label>
+            <label>Your email
+              <input name="replyEmail" type="email" autocomplete="email" required>
+            </label>
+            <label class="message-field">Message
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+            <button class="pill dark" type="submit">Send message</button>
+          </form>
+          <p class="form-note">Submitting opens your email app with a message addressed to [EMAIL]. Replace the placeholder in the script with the real recipient address.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -796,286 +632,141 @@
         <a href="#privacy">Privacy Policy</a>
         <a href="#refunds">Refund Policy</a>
       </div>
-      <p>Terra for Rhino</p>
+      <span>Terra for Rhino</span>
     </div>
   </footer>
 
   <script>
-    // Replace this with the Terra download page URL when it is ready.
     const DOWNLOAD_URL = "#";
+    const CONTACT_EMAIL = "[EMAIL]";
 
-    // Add each MP4 to media/videos/ and enter its filename in the file field.
-    // Empty file fields display "Coming soon".
     const CATEGORIES = [
-      "Terraforming",
-      "Site Import and Site Analysis",
-      "Revit Integration",
-      "Toolbox",
-      "AI"
+      { name:"Terraforming", icon:"icon-terraform" },
+      { name:"Site Import and Analysis", icon:"icon-site" },
+      { name:"Revit Integration", icon:"icon-revit" },
+      { name:"Toolbox", icon:"icon-toolbox" },
+      { name:"AI", icon:"icon-ai" }
     ];
 
     const VIDEOS = [
-      {
-        category: 0,
-        title: "Terraforming: path, wall, platform, stairs",
-        length: "3:00",
-        commands: ["Terra_AddPath", "Terra_AddWall", "Terra_AddPlatform", "Terra_AddStair", "Terra_FloorSlope"],
-        words: "path road walkway width offset follow ground platform level reshape shape slope arrow breakline wall retaining stairs steps",
-        file: ""
-      },
-      {
-        category: 0,
-        title: "Terrain adjustment mode",
-        length: "3:00",
-        commands: ["Terra_TerrainAdjust"],
-        words: "terrain adjustment zones elevations edges creases steps reset height datum",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Import a site",
-        length: "1:00",
-        commands: ["Terra_ImportSite"],
-        words: "site import OSM map download buildings roads",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Elevation",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "height colour contours gradient resolution",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Slope",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "steep percent degrees units",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Cut and fill",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "volume earthwork",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Sunlight",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "sun hours shade blockers shadow",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Rainfall",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "rain water drainage basins fall arrows",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Wind",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "wind CFD cloud priority analysis",
-        file: ""
-      },
-      {
-        category: 1,
-        title: "Crowd flow",
-        length: "1:00",
-        commands: ["Terra"],
-        words: "crowd people pedestrians queues",
-        file: ""
-      },
-      {
-        category: 2,
-        title: "Revit toposolid",
-        length: "1:00",
-        commands: ["Terra_ToRevitToposolid"],
-        words: "Revit topography toposolid",
-        file: ""
-      },
-      {
-        category: 2,
-        title: "Revit floor",
-        length: "1:00",
-        commands: ["Terra_ToRevitFloor"],
-        words: "Revit floor slab",
-        file: ""
-      },
-      {
-        category: 2,
-        title: "Revit filled region",
-        length: "1:00",
-        commands: ["Terra_ToRevitFilledRegion"],
-        words: "Revit hatch region",
-        file: ""
-      },
-      {
-        category: 2,
-        title: "Revit blocks to families",
-        length: "1:00",
-        commands: ["Terra_Block2RevitFamily"],
-        words: "Revit family block",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Add terrain",
-        length: "1:00",
-        commands: ["Terra_AddTerrain"],
-        words: "start surface mesh datum add",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Asset library",
-        length: "1:00",
-        commands: ["Terra_AssetLibrary"],
-        words: "materials objects plants search",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Scatter",
-        length: "1:00",
-        commands: ["Terra_Scatter"],
-        words: "scattering trees plants paint",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Array",
-        length: "1:00",
-        commands: ["Terra_Array"],
-        words: "array rows grid copy",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Sculpt",
-        length: "5:00",
-        commands: ["Terra_Sculpt"],
-        words: "sculpt brush raise lower smooth relax",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Shape terrain",
-        length: "1:00",
-        commands: ["Terra_ShapeTerrain"],
-        words: "edit surfaces rebake",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Merge topo surfaces",
-        length: "1:00",
-        commands: ["Terra_MergeTopoSrfs"],
-        words: "merge join",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Ramp",
-        length: "1:00",
-        commands: ["Terra_Ramp"],
-        words: "ramp landing",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Offset",
-        length: "1:00",
-        commands: ["Terra_Offset"],
-        words: "offset clipper",
-        file: ""
-      },
-      {
-        category: 3,
-        title: "Variable offset",
-        length: "1:00",
-        commands: ["Terra_OffsetVariable"],
-        words: "variable width",
-        file: ""
-      },
-      {
-        category: 4,
-        title: "Design with Claude",
-        length: "2:00",
-        commands: ["Terra_ClaudeArray"],
-        words: "AI Claude API key array prompt",
-        file: ""
-      }
+      { c:0, title:"Terraforming: path, wall, platform, stairs", length:"3:00", commands:"Terra_AddPath, Terra_AddWall, Terra_AddPlatform, Terra_AddStair, Terra_FloorSlope", file:"" },
+      { c:0, title:"Terrain adjustment mode", length:"3:00", commands:"Terra_TerrainAdjust", file:"" },
+
+      { c:1, title:"Import a site", length:"1:00", commands:"Terra_ImportSite", file:"" },
+      { c:1, title:"Elevation", length:"1:00", commands:"Terra", file:"" },
+      { c:1, title:"Slope", length:"1:00", commands:"Terra", file:"" },
+      { c:1, title:"Cut and fill", length:"1:00", commands:"Terra", file:"" },
+      { c:1, title:"Sunlight", length:"1:00", commands:"Terra", file:"" },
+      { c:1, title:"Rainfall", length:"1:00", commands:"Terra", file:"" },
+      { c:1, title:"Wind", length:"1:00", commands:"Terra", file:"" },
+      { c:1, title:"Crowd flow", length:"1:00", commands:"Terra", file:"" },
+
+      { c:2, title:"Revit toposolid", length:"1:00", commands:"Terra_ToRevitToposolid", file:"" },
+      { c:2, title:"Revit floor", length:"1:00", commands:"Terra_ToRevitFloor", file:"" },
+      { c:2, title:"Revit filled region", length:"1:00", commands:"Terra_ToRevitFilledRegion", file:"" },
+      { c:2, title:"Revit blocks to families", length:"1:00", commands:"Terra_Block2RevitFamily", file:"" },
+
+      { c:3, title:"Add terrain", length:"1:00", commands:"Terra_AddTerrain", file:"" },
+      { c:3, title:"Asset library", length:"1:00", commands:"Terra_AssetLibrary", file:"" },
+      { c:3, title:"Scatter", length:"1:00", commands:"Terra_Scatter", file:"" },
+      { c:3, title:"Array", length:"1:00", commands:"Terra_Array", file:"" },
+      { c:3, title:"Sculpt", length:"5:00", commands:"Terra_Sculpt", file:"" },
+      { c:3, title:"Shape terrain", length:"1:00", commands:"Terra_ShapeTerrain", file:"" },
+      { c:3, title:"Merge topo surfaces", length:"1:00", commands:"Terra_MergeTopoSrfs", file:"" },
+      { c:3, title:"Ramp", length:"1:00", commands:"Terra_Ramp", file:"" },
+      { c:3, title:"Offset", length:"1:00", commands:"Terra_Offset", file:"" },
+      { c:3, title:"Variable offset", length:"1:00", commands:"Terra_OffsetVariable", file:"" },
+
+      { c:4, title:"Design with Claude", length:"2:00", commands:"Terra_ClaudeArray", file:"" }
     ];
 
-    const slidesTrack = document.getElementById("slides");
-    const slides = Array.from(slidesTrack.children);
-    const dots = document.getElementById("slide-dots");
-    let currentSlide = 0;
+    // Header background as the visitor scrolls.
+    const header = document.getElementById("site-header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    }, { passive:true });
 
-    slides.forEach((_, index) => {
+    // Slideshow.
+    const track = document.getElementById("hero-track");
+    const slides = [...track.children];
+    const dots = document.getElementById("hero-dots");
+    let slideIndex = 0;
+
+    slides.forEach((_, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.setAttribute("aria-label", `Show slide ${index + 1}`);
-      dot.addEventListener("click", () => showSlide(index));
+      dot.setAttribute("aria-label", `Show slide ${i + 1}`);
+      dot.addEventListener("click", () => showSlide(i));
       dots.appendChild(dot);
     });
 
-    function showSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
-      slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+    function showSlide(i) {
+      slideIndex = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      [...dots.children].forEach((dot, n) =>
+        dot.setAttribute("aria-current", String(n === slideIndex))
+      );
+    }
 
-      Array.from(dots.children).forEach((dot, dotIndex) => {
-        dot.setAttribute("aria-current", String(dotIndex === currentSlide));
+    document.getElementById("previous-slide").addEventListener("click", () => showSlide(slideIndex - 1));
+    document.getElementById("next-slide").addEventListener("click", () => showSlide(slideIndex + 1));
+    showSlide(0);
+
+    // Reveal sections when they enter the viewport.
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold:.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Tutorial categories and videos.
+    let activeCategory = 0;
+    let activeVideo = -1;
+    const categoryRow = document.getElementById("category-row");
+    const videoList = document.getElementById("video-list");
+    const searchInput = document.getElementById("tutorial-search");
+    const player = document.getElementById("player");
+    const nowPlaying = document.getElementById("now-playing");
+
+    function iconMarkup(id) {
+      return `<svg aria-hidden="true"><use href="#${id}"></use></svg>`;
+    }
+
+    function matchingVideos() {
+      const query = searchInput.value.trim().toLowerCase();
+      return VIDEOS.map((video, index) => ({ video, index }))
+        .filter(({ video }) => video.c === activeCategory)
+        .filter(({ video }) =>
+          !query || `${video.title} ${video.commands} ${CATEGORIES[video.c].name}`.toLowerCase().includes(query)
+        );
+    }
+
+    function renderCategories() {
+      categoryRow.replaceChildren();
+      CATEGORIES.forEach((category, i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "category-chip";
+        button.setAttribute("aria-pressed", String(i === activeCategory));
+        button.innerHTML = `${iconMarkup(category.icon)}<span>${category.name}</span>`;
+        button.addEventListener("click", () => {
+          activeCategory = i;
+          renderCategories();
+          renderVideos();
+        });
+        categoryRow.appendChild(button);
       });
     }
 
-    document.getElementById("previous-slide").addEventListener("click", () => {
-      showSlide(currentSlide - 1);
-    });
-
-    document.getElementById("next-slide").addEventListener("click", () => {
-      showSlide(currentSlide + 1);
-    });
-
-    showSlide(0);
-
-    const listElement = document.getElementById("tutorial-list");
-    const searchElement = document.getElementById("tutorial-search");
-    const statusElement = document.getElementById("tutorial-status");
-    const playerElement = document.getElementById("player");
-    const nowPlayingElement = document.getElementById("now-playing");
-
-    let activeCategory = 0;
-    let activeVideo = -1;
-
-    function matchesSearch(video, query) {
-      if (!query) return true;
-      const category = CATEGORIES[video.category];
-      const searchable = [
-        video.title,
-        video.words,
-        category,
-        ...video.commands
-      ].join(" ").toLowerCase();
-      return searchable.includes(query);
-    }
-
-    function renderPlayer(index) {
+    function selectVideo(index) {
       const video = VIDEOS[index];
       activeVideo = index;
-      nowPlayingElement.textContent = video.title;
-
-      playerElement.replaceChildren();
+      nowPlaying.textContent = video.title;
+      player.replaceChildren();
 
       if (video.file) {
         const element = document.createElement("video");
@@ -1083,131 +774,83 @@
         element.playsInline = true;
         element.preload = "metadata";
         element.src = `media/videos/${video.file}`;
-        playerElement.appendChild(element);
+        player.appendChild(element);
       } else {
         const message = document.createElement("div");
         message.className = "player-message";
         message.textContent = "Video coming soon";
-        playerElement.appendChild(message);
+        player.appendChild(message);
       }
+
+      renderVideos();
     }
 
-    function renderTutorials() {
-      const query = searchElement.value.trim().toLowerCase();
-      listElement.replaceChildren();
+    function renderVideos() {
+      videoList.replaceChildren();
+      const results = matchingVideos();
 
-      CATEGORIES.forEach((categoryName, categoryIndex) => {
-        const categoryVideos = VIDEOS.filter(video =>
-          video.category === categoryIndex && matchesSearch(video, query)
-        );
+      if (!results.length) {
+        const empty = document.createElement("div");
+        empty.className = "player-message";
+        empty.textContent = "No matching tutorials in this category.";
+        videoList.appendChild(empty);
+        return;
+      }
 
-        const categoryButton = document.createElement("button");
-        categoryButton.type = "button";
-        categoryButton.className = "category-button";
-        categoryButton.setAttribute(
-          "aria-pressed",
-          String(activeCategory === categoryIndex)
-        );
+      results.forEach(({ video, index }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "video-button";
+        button.setAttribute("aria-current", String(index === activeVideo));
 
-        const number = document.createElement("span");
-        number.className = "category-number";
-        number.textContent = String(categoryIndex + 1);
+        const play = document.createElement("span");
+        play.className = "video-play";
+        play.textContent = video.file ? "▶" : "·";
 
-        const name = document.createElement("span");
-        name.textContent = categoryName;
+        const info = document.createElement("span");
+        info.className = "video-info";
+        const title = document.createElement("strong");
+        title.textContent = video.title;
+        const meta = document.createElement("small");
+        meta.textContent = video.file ? video.commands : "Coming soon";
+        info.append(title, meta);
 
-        const count = document.createElement("span");
-        count.className = "category-count";
-        count.textContent = String(categoryVideos.length);
+        const length = document.createElement("span");
+        length.className = "video-length";
+        length.textContent = video.length;
 
-        categoryButton.append(number, name, count);
-        categoryButton.addEventListener("click", () => {
-          activeCategory = categoryIndex;
-          renderTutorials();
-        });
-        listElement.appendChild(categoryButton);
-
-        if (activeCategory === categoryIndex) {
-          const videoList = document.createElement("div");
-          videoList.className = "video-list";
-
-          if (categoryVideos.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "empty-list";
-            empty.textContent = "No matching tutorials in this category.";
-            videoList.appendChild(empty);
-          } else {
-            categoryVideos.forEach(video => {
-              const videoIndex = VIDEOS.indexOf(video);
-              const button = document.createElement("button");
-              button.type = "button";
-              button.className = "video-button";
-              button.setAttribute(
-                "aria-current",
-                String(videoIndex === activeVideo)
-              );
-
-              const playIcon = document.createElement("span");
-              playIcon.className = "play-icon";
-              playIcon.setAttribute("aria-hidden", "true");
-              playIcon.textContent = video.file ? "▶" : "·";
-
-              const titleWrap = document.createElement("span");
-              const title = document.createElement("span");
-              title.className = "video-title";
-              title.textContent = video.title;
-
-              const meta = document.createElement("span");
-              meta.className = "video-meta";
-              meta.textContent = video.file ? "Play tutorial" : "Coming soon";
-
-              titleWrap.append(title, meta);
-
-              const length = document.createElement("span");
-              length.className = "video-length";
-              length.textContent = video.length;
-
-              button.append(playIcon, titleWrap, length);
-              button.addEventListener("click", () => {
-                renderPlayer(videoIndex);
-                renderTutorials();
-              });
-              videoList.appendChild(button);
-            });
-          }
-
-          listElement.appendChild(videoList);
-        }
+        button.append(play, info, length);
+        button.addEventListener("click", () => selectVideo(index));
+        videoList.appendChild(button);
       });
-
-      const shownCount = VIDEOS.filter(video => matchesSearch(video, query)).length;
-      statusElement.textContent = query
-        ? `${shownCount} matching tutorial${shownCount === 1 ? "" : "s"}`
-        : `${VIDEOS.length} tutorials`;
     }
 
-    searchElement.addEventListener("input", renderTutorials);
+    searchInput.addEventListener("input", renderVideos);
 
-    document.getElementById("download-link").href = DOWNLOAD_URL;
-
-    document.getElementById("contact-form").addEventListener("submit", event => {
-      event.preventDefault();
-
-      const form = new FormData(event.currentTarget);
-      const name = form.get("name");
-      const replyEmail = form.get("replyEmail");
-      const message = form.get("message");
-
-      const subject = encodeURIComponent("Terra for Rhino enquiry");
-      const body = encodeURIComponent(
-        `Name: ${name}\nReply email: ${replyEmail}\n\n${message}`
-      );
-
-      // Replace [EMAIL] with a real email address before publishing.
-      window.location.href = `mailto:[EMAIL]?subject=${subject}&body=${body}`;
+    document.querySelectorAll(".feature-card").forEach(card => {
+      card.addEventListener("click", () => {
+        activeCategory = Number(card.dataset.category);
+        renderCategories();
+        renderVideos();
+      });
     });
 
-    renderTutorials();
+    // Download URL placeholder.
+    document.getElementById("download-link").href = DOWNLOAD_URL;
+
+    // Opens an email draft. Replace [EMAIL] with the real recipient.
+    document.getElementById("contact-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const subject = encodeURIComponent("Terra for Rhino enquiry");
+      const body = encodeURIComponent(
+        `Name: ${form.get("name")}\nReply email: ${form.get("replyEmail")}\n\n${form.get("message")}`
+      );
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    renderCategories();
+    renderVideos();
   </script>
 </body>
 </html>
