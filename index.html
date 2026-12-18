@@ -1,279 +1,829 @@
-px 0 var(--line);
-      backdrop-filter:blur(14px);
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Terra for Rhino: terrain modelling, site analysis and design tools.">
+  <title>Terra for Rhino</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #e9e0d4;
+      --paper-light: #f5f1ea;
+      --ink: #292d31;
+      --muted: #696961;
+      --olive: #68715b;
+      --clay: #b96246;
+      --line: rgba(41,45,49,.15);
+      --white: #fffdf8;
+      --radius: 24px;
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      background: var(--paper-light);
     }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1200px, 91vw);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      color: var(--ink);
+      transition: background .25s, box-shadow .25s;
+    }
+
+    .site-header.scrolled {
+      background: rgba(245,241,234,.94);
+      box-shadow: 0 1px 0 var(--line);
+      backdrop-filter: blur(14px);
+    }
+
     .nav {
-      min-height:72px; display:grid; grid-template-columns:1fr auto 1fr;
-      align-items:center; gap:18px;
+      width: calc(100% - 48px);
+      max-width: none;
+      min-height: 72px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
     }
+
     .brand {
-      display:inline-flex; align-items:center; gap:9px;
-      width:max-content; text-decoration:none; font-weight:850;
-      letter-spacing:-.035em;
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: max-content;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -.035em;
     }
-    .brand-mark { width:34px; height:34px; }
-    .brand-name { font-size:15px; }
-    .nav-links { display:flex; align-items:center; gap:22px; }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-name { font-size: 15px; }
+
+    .nav-links {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
     .nav-links a {
-      text-decoration:none; font-size:13px; font-weight:750;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
     }
-    .nav-links a:hover { text-decoration:underline; text-underline-offset:5px; }
-    .nav-action { justify-self:end; }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .nav-action {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
 
     .pill {
-      display:inline-flex; align-items:center; justify-content:center;
-      min-height:43px; padding:10px 18px; border:0; border-radius:999px;
-      background:var(--white); color:var(--ink); text-decoration:none;
-      font-size:13px; font-weight:850; cursor:pointer;
-      transition:transform .2s, background .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 43px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
     }
-    .pill:hover { transform:translateY(-2px); background:#fff; }
-    .pill.dark { background:var(--ink); color:var(--white); }
-    .pill.clay { background:var(--clay); color:#fff; }
 
-    /* Editorial slideshow */
+    .pill:hover {
+      transform: translateY(-2px);
+      background: #fff;
+    }
+
+    .pill.dark {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Slideshow */
     .hero {
-      position:relative; height:660px; min-height:660px; overflow:hidden;
-      background:var(--paper); isolation:isolate;
+      position: relative;
+      height: 860px;
+      min-height: 860px;
+      overflow: hidden;
+      background: var(--paper);
+      isolation: isolate;
     }
+
     .hero-track {
-      height:100%; display:flex;
-      transition:transform .7s cubic-bezier(.22,.7,.2,1);
-      will-change:transform;
+      position: relative;
+      width: 100%;
+      height: 100%;
     }
+
     .hero-slide {
-      position:relative; flex:0 0 100%; height:100%; overflow:hidden;
-      display:grid; grid-template-columns:1fr 1.15fr;
-      align-items:center; padding:110px max(5vw,calc((100vw - 1200px)/2));
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+      padding: 120px max(5vw, calc((100vw - 1200px) / 2)) 95px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .8s ease, visibility .8s ease;
       background:
-        radial-gradient(ellipse at 72% 42%,rgba(255,255,255,.34),transparent 38%),
-        linear-gradient(115deg,#d9cbbd,#eee6dc 62%,#d8cbbd);
+        radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.34), transparent 38%),
+        linear-gradient(115deg, #d9cbbd, #eee6dc 62%, #d8cbbd);
     }
+
+    .hero-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+
     .hero-slide:nth-child(2) {
-      background:linear-gradient(115deg,#c7c8b7,#e8e4d8 62%,#d3d4c7);
+      background:
+        radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.35), transparent 38%),
+        linear-gradient(115deg, #c7c8b7, #e8e4d8 62%, #d3d4c7);
     }
+
     .hero-slide:nth-child(3) {
-      background:linear-gradient(115deg,#d8c5b9,#eee5db 62%,#d8c4b8);
+      background:
+        radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.34), transparent 38%),
+        linear-gradient(115deg, #d8c5b9, #eee5db 62%, #d8c4b8);
     }
+
     .hero-slide:nth-child(4) {
-      background:linear-gradient(115deg,#d1c7b6,#ece4d7 62%,#d7c8b7);
+      background:
+        radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.32), transparent 38%),
+        linear-gradient(115deg, #d1c7b6, #ece4d7 62%, #d7c8b7);
     }
+
     .hero-slide:nth-child(5) {
-      background:linear-gradient(115deg,#c9c6c0,#e8e1d8 62%,#d0c7bf);
+      background:
+        radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.34), transparent 38%),
+        linear-gradient(115deg, #c9c6c0, #e8e1d8 62%, #d0c7bf);
     }
-    .hero-copy { position:relative; z-index:2; max-width:540px; }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+    }
+
     .hero-kicker {
-      margin:0 0 20px; font-size:12px; font-weight:850;
-      letter-spacing:.16em; text-transform:uppercase; color:#5f6255;
+      margin: 0 0 20px;
+      color: #5f6255;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
+
     .hero h1 {
-      max-width:610px; margin:0 0 18px;
-      font-family:Georgia, "Times New Roman", serif;
-      font-size:clamp(52px,7.1vw,94px); font-weight:400;
-      line-height:.97; letter-spacing:-.055em;
+      max-width: 610px;
+      margin: 0 0 18px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(52px, 7.1vw, 94px);
+      font-weight: 500;
+      line-height: .97;
+      letter-spacing: -.055em;
     }
-    .hero-description { max-width:440px; color:#55574f; font-size:16px; }
-    .hero-cta { margin-top:16px; }
+
+    .hero-description {
+      max-width: 440px;
+      color: #55574f;
+      font-size: 16px;
+    }
+
+    .hero-cta { margin-top: 16px; }
 
     .hero-art {
-      position:relative; z-index:1; width:min(100%,650px); justify-self:end;
-      filter:drop-shadow(0 28px 22px rgba(57,48,39,.17));
-      transform:rotate(-4deg);
+      position: relative;
+      z-index: 1;
+      width: min(100%, 650px);
+      justify-self: end;
+      filter: drop-shadow(0 28px 22px rgba(57,48,39,.17));
+      transform: rotate(-4deg);
     }
-    .hero-art svg { display:block; width:100%; height:auto; overflow:visible; }
-    .hero-art .terrain-top { fill:#7d866d; }
-    .hero-art .terrain-side { fill:#59634f; }
-    .hero-art .contour { fill:none; stroke:#d8d7bf; stroke-width:2; opacity:.85; }
-    .hero-art .terrain-dot { fill:#e9e3d3; opacity:.85; }
+
+    .hero-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .terrain-top { fill: #7d866d; }
+    .terrain-side { fill: #59634f; }
+    .contour {
+      fill: none;
+      stroke: #d8d7bf;
+      stroke-width: 2;
+      opacity: .85;
+    }
+    .terrain-dot { fill: #e9e3d3; opacity: .85; }
 
     .hero-controls {
-      position:absolute; z-index:3; bottom:28px; left:5vw; right:5vw;
-      display:flex; justify-content:space-between; align-items:center;
+      position: absolute;
+      z-index: 3;
+      right: 5vw;
+      bottom: 28px;
+      left: 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .hero-arrows { display:flex; gap:8px; }
+
+    .hero-arrows { display: flex; gap: 8px; }
+
     .hero-arrows button {
-      width:43px; height:43px; border:1px solid rgba(41,45,49,.35);
-      border-radius:50%; background:rgba(255,253,248,.5);
-      color:var(--ink); font-size:22px; cursor:pointer;
+      width: 43px;
+      height: 43px;
+      border: 1px solid rgba(41,45,49,.35);
+      border-radius: 50%;
+      background: rgba(255,253,248,.5);
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
     }
-    .hero-dots { display:flex; align-items:center; gap:8px; }
+
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .hero-dots button {
-      width:8px; height:8px; padding:0; border:0; border-radius:99px;
-      background:rgba(41,45,49,.35); cursor:pointer; transition:width .2s,background .2s;
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(41,45,49,.35);
+      cursor: pointer;
+      transition: width .2s, background .2s;
     }
-    .hero-dots button[aria-current="true"] { width:24px; background:var(--ink); }
 
-    /* Sections and scroll reveal */
-    .section { padding:110px 0; }
-    .section-heading { max-width:730px; margin-bottom:42px; }
+    .hero-dots button[aria-current="true"] {
+      width: 24px;
+      background: var(--ink);
+    }
+
+    /* Sections and scroll reveals */
+    .section { padding: 110px 0; }
+
+    .section-heading {
+      max-width: 730px;
+      margin-bottom: 42px;
+    }
+
     .kicker {
-      margin:0 0 12px; color:var(--olive); font-size:11px;
-      font-weight:850; letter-spacing:.16em; text-transform:uppercase;
+      margin: 0 0 12px;
+      color: var(--olive);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
-    h2 {
-      margin:0 0 14px; font-family:Georgia,"Times New Roman",serif;
-      font-size:clamp(38px,5.5vw,68px); font-weight:400;
-      line-height:1.03; letter-spacing:-.045em;
-    }
-    .section-lead { max-width:670px; color:var(--muted); font-size:17px; }
-    .reveal {
-      opacity:0; transform:translateY(32px);
-      transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
-    }
-    .reveal.is-visible { opacity:1; transform:translateY(0); }
 
-    /* Feature icon placeholders */
-    .feature-section { background:var(--paper-light); }
-    .feature-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    h2 {
+      margin: 0 0 14px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -.045em;
+    }
+
+    .section-lead {
+      max-width: 670px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Feature icon cards */
+    .feature-section { background: var(--paper-light); }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
     .feature-card {
-      min-height:245px; padding:22px; border:1px solid var(--line);
-      border-radius:var(--radius); background:rgba(255,253,248,.62);
-      color:inherit; text-decoration:none; transition:transform .25s,background .25s;
+      min-height: 245px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,253,248,.62);
+      color: inherit;
+      text-decoration: none;
+      transition: transform .25s, background .25s;
     }
-    .feature-card:hover { transform:translateY(-6px); background:var(--white); }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      background: var(--white);
+    }
+
     .feature-icon {
-      width:58px; height:58px; display:grid; place-items:center;
-      margin-bottom:36px; border-radius:18px; background:#e9e5d8; color:var(--olive);
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 36px;
+      border-radius: 18px;
+      background: #e9e5d8;
+      color: var(--olive);
     }
-    .feature-icon svg { width:34px; height:34px; }
-    .feature-card h3 { margin:0 0 7px; font-size:16px; }
-    .feature-card p { margin:0; color:var(--muted); font-size:13px; }
+
+    .feature-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
 
     /* Tutorials */
-    .tutorial-section { background:#e7e0d5; }
-    .tutorial-tools { margin-bottom:20px; }
+    .tutorial-section { background: #e7e0d5; }
+
+    .tutorial-section .wrap {
+      width: 94vw;
+      max-width: none;
+    }
+
+    .tutorial-tools { margin-bottom: 20px; }
+
     .search {
-      width:min(430px,100%); padding:13px 16px; border:1px solid var(--line);
-      border-radius:999px; background:rgba(255,253,248,.8); color:var(--ink);
+      width: min(430px, 100%);
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,253,248,.8);
+      color: var(--ink);
     }
-    .category-row { display:flex; flex-wrap:wrap; gap:9px; margin:20px 0 24px; }
-    .category-chip {
-      display:flex; align-items:center; gap:9px; padding:9px 14px;
-      border:1px solid var(--line); border-radius:999px; background:transparent;
-      color:var(--ink); font-size:13px; font-weight:750; cursor:pointer;
+
+    .tutorial-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.618fr) minmax(280px, 1fr);
+      gap: 22px;
+      align-items: start;
     }
-    .category-chip[aria-pressed="true"] { background:var(--ink); color:white; }
-    .category-chip svg { width:20px; height:20px; }
-    .tutorial-layout { display:grid; grid-template-columns:1.2fr .8fr; gap:22px; align-items:start; }
+
+    .tutorial-player-column,
+    .tutorial-sidebar {
+      min-width: 0;
+    }
+
     .player {
-      aspect-ratio:16/9; display:grid; place-items:center; overflow:hidden;
-      border-radius:var(--radius); background:#303633; color:#fff;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #303633;
+      color: #fff;
     }
-    .player video { width:100%; height:100%; }
-    .player-message { padding:30px; text-align:center; color:#f6f2ea; }
-    .now-playing { margin:14px 2px 0; font-size:18px; }
-    .video-list { overflow:hidden; border-radius:var(--radius); background:var(--white); }
+
+    .player video {
+      width: 100%;
+      height: 100%;
+      background: #111;
+    }
+
+    .player-message {
+      padding: 30px;
+      color: #f6f2ea;
+      text-align: center;
+    }
+
+    .now-playing {
+      margin: 14px 2px 0;
+      font-size: 18px;
+    }
+
+    .category-row {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      margin: 0 0 14px;
+    }
+
+    .category-chip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,253,248,.6);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .category-chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .category-chip svg {
+      width: 23px;
+      height: 23px;
+      flex: none;
+    }
+
+    .video-list {
+      max-height: 62vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
     .video-button {
-      width:100%; display:flex; align-items:center; gap:12px; padding:14px 16px;
-      border:0; border-bottom:1px solid var(--line); background:transparent;
-      color:var(--ink); text-align:left; cursor:pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
     }
-    .video-button:hover,.video-button[aria-current="true"] { background:#f0ebdf; }
-    .video-button:last-child { border-bottom:0; }
+
+    .video-button:hover,
+    .video-button[aria-current="true"] {
+      background: #f0ebdf;
+    }
+
+    .video-button:last-child { border-bottom: 0; }
+
     .video-play {
-      width:32px; height:32px; display:grid; place-items:center; flex:none;
-      border-radius:50%; background:#e9e5d8; font-size:12px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      border-radius: 50%;
+      background: #e9e5d8;
+      font-size: 12px;
     }
-    .video-info { flex:1; }
-    .video-info strong { display:block; font-size:13px; }
-    .video-info small { color:var(--muted); font-size:11px; }
-    .video-length { color:var(--muted); font-size:11px; white-space:nowrap; }
 
-    /* Pricing, download and contact */
-    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .video-info { flex: 1; }
+
+    .video-info strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .video-info small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .video-length {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
     .price-card {
-      padding:26px; border:1px solid var(--line); border-radius:var(--radius);
-      background:var(--white);
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
     }
-    .price-card h3 { margin:0 0 12px; font-size:16px; }
-    .price { margin:0 0 10px; font-size:34px; font-weight:850; letter-spacing:-.05em; }
-    .price small { font-size:13px; font-weight:700; letter-spacing:0; }
-    .price-card p { margin:0; color:var(--muted); font-size:14px; }
-    .download-section { background:#d6d9cb; }
-    .download-panel {
-      display:flex; justify-content:space-between; align-items:center; gap:30px;
-      padding:clamp(28px,5vw,58px); border-radius:30px;
-      background:var(--olive); color:white;
-    }
-    .download-panel h2 { max-width:680px; }
-    .download-panel p { max-width:600px; color:rgba(255,255,255,.8); }
 
+    .price-card h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .price {
+      margin: 0 0 10px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -.05em;
+    }
+
+    .price small {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .price-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Download */
+    .download-section { background: #d6d9cb; }
+
+    .download-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      padding: clamp(28px, 5vw, 58px);
+      border-radius: 30px;
+      background: var(--olive);
+      color: white;
+    }
+
+    .download-panel h2 { max-width: 680px; }
+
+    .download-panel p {
+      max-width: 600px;
+      color: rgba(255,255,255,.8);
+    }
+
+    /* Contact */
     .contact-card {
-      width:100%; padding:clamp(20px,4vw,40px);
-      border-radius:var(--radius); background:var(--white);
+      width: 100%;
+      padding: clamp(20px, 4vw, 40px);
+      border-radius: var(--radius);
+      background: var(--white);
     }
-    .contact-form { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .contact-form label { display:grid; gap:7px; font-size:13px; font-weight:750; }
-    .contact-form label.message-field { grid-column:1/-1; }
-    .contact-form input,.contact-form textarea {
-      width:100%; padding:13px 14px; border:1px solid var(--line);
-      border-radius:12px; background:var(--paper-light); color:var(--ink);
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
-    .contact-form textarea { resize:vertical; }
-    .contact-form button { justify-self:start; }
-    .form-note { margin:14px 0 0; color:var(--muted); font-size:12px; }
+
+    .contact-form label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .contact-form .message-field { grid-column: 1 / -1; }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper-light);
+      color: var(--ink);
+    }
+
+    .contact-form textarea { resize: vertical; }
+    .contact-form button { justify-self: start; }
+
+    .form-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
 
     /* Collapsed policies */
-    .policies { padding-top:20px; }
+    .policies { padding-top: 20px; }
+
     .policy {
-      margin:10px 0; border:1px solid var(--line);
-      border-radius:14px; background:rgba(255,253,248,.7);
-    }
-    .policy summary { padding:16px 19px; cursor:pointer; font-weight:800; }
-    .policy-content { padding:0 19px 20px; color:var(--muted); font-size:14px; }
-    .policy-content h3 { margin:20px 0 6px; color:var(--ink); font-size:16px; }
-    .policy-content p { margin:8px 0; }
-
-    footer { padding:28px 0 42px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
-    .footer-links { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:10px; }
-    .footer-links a { text-decoration:none; }
-
-    @media(max-width:850px) {
-      .nav { grid-template-columns:1fr auto; }
-      .nav-links { grid-column:1/-1; grid-row:2; justify-content:center; gap:18px; padding-bottom:10px; }
-      .feature-grid { grid-template-columns:repeat(2,1fr); }
-      .feature-card:last-child { grid-column:1/-1; }
-      .tutorial-layout { grid-template-columns:1fr; }
-      .pricing-grid { grid-template-columns:1fr; }
+      margin: 10px 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,253,248,.7);
     }
 
-    @media(max-width:600px) {
-      .nav { min-height:68px; }
-      .nav-links { overflow:auto; justify-content:flex-start; gap:16px; }
-      .nav-links a { white-space:nowrap; font-size:12px; }
-      .nav-action { font-size:12px; padding:9px 13px; }
-      .hero { height:570px; min-height:570px; }
+    .policy summary {
+      padding: 16px 19px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .policy-content {
+      padding: 0 19px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .policy-content h3 {
+      margin: 20px 0 6px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .policy-content p { margin: 8px 0; }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a { text-decoration: none; }
+
+    @media (max-width: 850px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-card:last-child { grid-column: 1 / -1; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        width: calc(100% - 28px);
+        min-height: 94px;
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-rows: 54px 38px;
+        gap: 0;
+      }
+
+      .brand { grid-column: 2; grid-row: 1; }
+
+      .nav-action {
+        grid-column: 3;
+        grid-row: 1;
+        padding: 8px 12px;
+        font-size: 11px;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        width: 100%;
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 0 2px 8px;
+      }
+
+      .nav-links a { font-size: 12px; }
+
+      .hero {
+        height: 770px;
+        min-height: 770px;
+      }
+
       .hero-slide {
-        grid-template-columns:1fr; align-content:start;
-        padding:120px 7vw 82px;
+        grid-template-columns: 1fr;
+        align-content: start;
+        padding: 145px 7vw 82px;
       }
-      .hero-copy { align-self:start; }
-      .hero h1 { max-width:440px; font-size:clamp(46px,13vw,68px); }
-      .hero-description { max-width:340px; font-size:14px; }
+
+      .hero-copy { align-self: start; }
+
+      .hero h1 {
+        max-width: 440px;
+        font-size: clamp(46px, 13vw, 68px);
+      }
+
+      .hero-description {
+        max-width: 340px;
+        font-size: 14px;
+      }
+
       .hero-art {
-        width:75%; max-width:360px; position:absolute;
-        right:-4%; bottom:55px; opacity:.85;
+        position: absolute;
+        right: -4%;
+        bottom: 55px;
+        width: 75%;
+        max-width: 360px;
+        opacity: .86;
       }
-      .hero-controls { left:7vw; right:7vw; bottom:18px; }
-      .section { padding:76px 0; }
-      .feature-grid { gap:9px; }
-      .feature-card { min-height:190px; padding:16px; }
-      .feature-icon { margin-bottom:22px; width:48px; height:48px; }
-      .feature-icon svg { width:29px; height:29px; }
-      .download-panel { align-items:flex-start; flex-direction:column; }
-      .contact-form { grid-template-columns:1fr; }
-      .contact-form label.message-field { grid-column:auto; }
+
+      .hero-controls {
+        right: 7vw;
+        bottom: 18px;
+        left: 7vw;
+      }
+
+      .section { padding: 76px 0; }
+      .tutorial-layout { grid-template-columns: 1fr; }
+
+      .tutorial-sidebar .category-row {
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .tutorial-sidebar .category-chip {
+        width: auto;
+        flex: 0 0 auto;
+      }
+
+      .tutorial-sidebar .video-list { max-height: none; }
+
+      .download-panel {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form .message-field { grid-column: auto; }
     }
 
-    @media(prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; }
-      *,*::before,*::after { transition-duration:.01ms !important; }
-      .reveal { opacity:1; transform:none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Inline placeholder icon set. Replace these symbols with final artwork later. -->
+  <!-- Placeholder icons, replace with final artwork when ready. -->
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="icon-terra" viewBox="0 0 48 48">
       <path d="M5 29c7-1 8-12 17-12 7 0 8 8 13 8 4 0 5-4 8-5M5 36c8-1 10-7 17-7 6 0 8 4 13 4 4 0 7-2 9-4"
@@ -307,7 +857,8 @@ px 0 var(--line);
     <symbol id="icon-toolbox" viewBox="0 0 48 48">
       <path d="M7 18h34v23H7zM17 18v-6h14v6M7 26h34M20 25v4h8v-4"
         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="m14 9 2-4m18 4-2-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="m14 9 2-4m18 4-2-4"
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
     </symbol>
 
     <symbol id="icon-ai" viewBox="0 0 48 48">
@@ -319,17 +870,19 @@ px 0 var(--line);
   </svg>
 
   <header class="site-header" id="site-header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Terra for Rhino home">
-        <svg class="brand-mark"><use href="#icon-terra"></use></svg>
-        <span class="brand-name">Terra for Rhino</span>
-      </a>
+    <nav class="nav" aria-label="Main navigation">
       <div class="nav-links">
         <a href="#features">Explore</a>
         <a href="#tutorials">Tutorials</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
       </div>
+
+      <a class="brand" href="#home" aria-label="Terra for Rhino home">
+        <svg class="brand-mark"><use href="#icon-terra"></use></svg>
+        <span class="brand-name">Terra for Rhino</span>
+      </a>
+
       <a class="pill nav-action" href="#download">Download</a>
     </nav>
   </header>
@@ -337,7 +890,7 @@ px 0 var(--line);
   <main>
     <section class="hero" id="home" aria-label="Terra introduction slideshow">
       <div class="hero-track" id="hero-track">
-        <article class="hero-slide">
+        <article class="hero-slide is-active">
           <div class="hero-copy">
             <p class="hero-kicker">Terra for Rhino · Terraforming</p>
             <h1>Shape the ground. Explore the site.</h1>
@@ -456,7 +1009,7 @@ px 0 var(--line);
       <div class="wrap reveal">
         <div class="section-heading">
           <p class="kicker">Terra for Rhino</p>
-          <h2>Tools for shaping the site.</h2>
+          <h2>What Terra Can Do For You.</h2>
           <p class="section-lead">Explore the main parts of Terra, from terrain modelling to analysis and Revit integration.</p>
         </div>
 
@@ -499,16 +1052,23 @@ px 0 var(--line);
         </div>
 
         <div class="tutorial-tools">
-          <input class="search" id="tutorial-search" type="search" placeholder="Search tutorials or commands" aria-label="Search tutorials">
+          <input class="search" id="tutorial-search" type="search"
+                 placeholder="Search tutorials or commands"
+                 aria-label="Search tutorials">
         </div>
-        <div class="category-row" id="category-row"></div>
 
         <div class="tutorial-layout">
-          <div>
-            <div class="player" id="player"><div class="player-message">Select a tutorial to begin</div></div>
+          <div class="tutorial-player-column">
+            <div class="player" id="player">
+              <div class="player-message">Select a tutorial to begin</div>
+            </div>
             <h3 class="now-playing" id="now-playing">Choose a tutorial</h3>
           </div>
-          <div class="video-list" id="video-list"></div>
+
+          <aside class="tutorial-sidebar" aria-label="Tutorial categories and videos">
+            <div class="category-row" id="category-row"></div>
+            <div class="video-list" id="video-list"></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -517,9 +1077,10 @@ px 0 var(--line);
       <div class="wrap reveal">
         <div class="section-heading">
           <p class="kicker">Simple pricing</p>
-          <h2>Free to use. Clear pricing for wind analysis.</h2>
+          <h2>Free to use. Small fees for wind analysis and UTCI analysis.</h2>
           <p class="section-lead">Terra for Rhino is free. Standard wind analysis is free for simulations estimated to require 75 minutes or less of computing time.</p>
         </div>
+
         <div class="pricing-grid">
           <article class="price-card">
             <h3>Terra for Rhino</h3>
@@ -532,11 +1093,12 @@ px 0 var(--line);
             <p>For simulations estimated to require 75 minutes or less, processed through the standard queue.</p>
           </article>
           <article class="price-card">
-            <h3>Priority processing</h3>
+            <h3>Priority Wind Analysis</h3>
             <div class="price">£12 <small>per simulation</small></div>
             <p>A one-time £12 fee applies to every simulation estimated to require more than 75 minutes of computing time. No recurring charges.</p>
           </article>
         </div>
+
         <p class="section-lead" style="font-size:13px;margin-top:18px">
           Applicable charges are displayed before payment. Payments are handled through Paddle.
         </p>
@@ -553,7 +1115,8 @@ px 0 var(--line);
               <p>Users retain ownership of their project geometry and design work. Submitted data may be processed to provide the requested service. Terra and its original software remain the intellectual property of their developer, except for third-party components distributed under their own licences.</p>
               <h3>Availability and liability</h3>
               <p>Processing times depend on simulation complexity, server availability and demand. The service is provided without a guarantee of uninterrupted availability. Nothing in these terms excludes liability where doing so is prohibited by law.</p>
-              <h3>Contact</h3><p>Terra for Rhino · [EMAIL]</p>
+              <h3>Contact</h3>
+              <p>Terra for Rhino · [EMAIL]</p>
             </div>
           </details>
 
@@ -606,15 +1169,19 @@ px 0 var(--line);
           <h2>Contact us.</h2>
           <p class="section-lead">Send a message about Terra for Rhino.</p>
         </div>
+
         <div class="contact-card">
           <form class="contact-form" id="contact-form">
-            <label>Your name
+            <label>
+              Your name
               <input name="name" autocomplete="name" required>
             </label>
-            <label>Your email
+            <label>
+              Your email
               <input name="replyEmail" type="email" autocomplete="email" required>
             </label>
-            <label class="message-field">Message
+            <label class="message-field">
+              Message
               <textarea name="message" rows="5" required></textarea>
             </label>
             <button class="pill dark" type="submit">Send message</button>
@@ -641,16 +1208,20 @@ px 0 var(--line);
     const CONTACT_EMAIL = "[EMAIL]";
 
     const CATEGORIES = [
-      { name:"Terraforming", icon:"icon-terraform" },
-      { name:"Site Import and Analysis", icon:"icon-site" },
-      { name:"Revit Integration", icon:"icon-revit" },
-      { name:"Toolbox", icon:"icon-toolbox" },
-      { name:"AI", icon:"icon-ai" }
+      { name: "Terraforming", icon: "icon-terraform" },
+      { name: "Site Import and Analysis", icon: "icon-site" },
+      { name: "Revit Integration", icon: "icon-revit" },
+      { name: "Toolbox", icon: "icon-toolbox" },
+      { name: "AI", icon: "icon-ai" }
     ];
 
+    // Add MP4 files under media/videos/ and set the matching filename.
+    // Leave file empty to show "Coming soon".
     const VIDEOS = [
-      { c:0, title:"Terraforming: path, wall, platform, stairs", length:"3:00", commands:"Terra_AddPath, Terra_AddWall, Terra_AddPlatform, Terra_AddStair, Terra_FloorSlope", file:"" },
-      { c:0, title:"Terrain adjustment mode", length:"3:00", commands:"Terra_TerrainAdjust", file:"" },
+      { c:0, title:"Terraforming: path, wall, platform, stairs", length:"3:00",
+        commands:"Terra_AddPath, Terra_AddWall, Terra_AddPlatform, Terra_AddStair, Terra_FloorSlope", file:"" },
+      { c:0, title:"Terrain adjustment mode", length:"3:00",
+        commands:"Terra_TerrainAdjust", file:"" },
 
       { c:1, title:"Import a site", length:"1:00", commands:"Terra_ImportSite", file:"" },
       { c:1, title:"Elevation", length:"1:00", commands:"Terra", file:"" },
@@ -680,52 +1251,78 @@ px 0 var(--line);
       { c:4, title:"Design with Claude", length:"2:00", commands:"Terra_ClaudeArray", file:"" }
     ];
 
-    // Header background as the visitor scrolls.
+    // Header background on scroll.
     const header = document.getElementById("site-header");
+
     window.addEventListener("scroll", () => {
       header.classList.toggle("scrolled", window.scrollY > 24);
-    }, { passive:true });
+    }, { passive: true });
 
-    // Slideshow.
-    const track = document.getElementById("hero-track");
-    const slides = [...track.children];
+    // Fade slideshow with five-second automatic advance.
+    const slides = [...document.querySelectorAll(".hero-slide")];
     const dots = document.getElementById("hero-dots");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let slideIndex = 0;
+    let slideTimer;
 
-    slides.forEach((_, i) => {
+    slides.forEach((_, index) => {
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.setAttribute("aria-label", `Show slide ${i + 1}`);
-      dot.addEventListener("click", () => showSlide(i));
+      dot.setAttribute("aria-label", `Show slide ${index + 1}`);
+      dot.addEventListener("click", () => showSlide(index));
       dots.appendChild(dot);
     });
 
-    function showSlide(i) {
-      slideIndex = (i + slides.length) % slides.length;
-      track.style.transform = `translateX(-${slideIndex * 100}%)`;
-      [...dots.children].forEach((dot, n) =>
-        dot.setAttribute("aria-current", String(n === slideIndex))
-      );
+    function showSlide(index) {
+      slideIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === slideIndex);
+      });
+
+      [...dots.children].forEach((dot, i) => {
+        dot.setAttribute("aria-current", String(i === slideIndex));
+      });
+
+      clearInterval(slideTimer);
+
+      if (!reducedMotion) {
+        slideTimer = setInterval(() => showSlide(slideIndex + 1), 5000);
+      }
     }
 
-    document.getElementById("previous-slide").addEventListener("click", () => showSlide(slideIndex - 1));
-    document.getElementById("next-slide").addEventListener("click", () => showSlide(slideIndex + 1));
+    document.getElementById("previous-slide")
+      .addEventListener("click", () => showSlide(slideIndex - 1));
+
+    document.getElementById("next-slide")
+      .addEventListener("click", () => showSlide(slideIndex + 1));
+
     showSlide(0);
 
-    // Reveal sections when they enter the viewport.
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold:.12 });
-    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+    // Reveal sections as they enter the viewport.
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
 
-    // Tutorial categories and videos.
+      document.querySelectorAll(".reveal").forEach(element => {
+        revealObserver.observe(element);
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => {
+        element.classList.add("is-visible");
+      });
+    }
+
+    // Tutorial categories and video list.
     let activeCategory = 0;
     let activeVideo = -1;
+
     const categoryRow = document.getElementById("category-row");
     const videoList = document.getElementById("video-list");
     const searchInput = document.getElementById("tutorial-search");
@@ -736,30 +1333,38 @@ px 0 var(--line);
       return `<svg aria-hidden="true"><use href="#${id}"></use></svg>`;
     }
 
-    function matchingVideos() {
-      const query = searchInput.value.trim().toLowerCase();
-      return VIDEOS.map((video, index) => ({ video, index }))
-        .filter(({ video }) => video.c === activeCategory)
-        .filter(({ video }) =>
-          !query || `${video.title} ${video.commands} ${CATEGORIES[video.c].name}`.toLowerCase().includes(query)
-        );
-    }
-
     function renderCategories() {
       categoryRow.replaceChildren();
-      CATEGORIES.forEach((category, i) => {
+
+      CATEGORIES.forEach((category, index) => {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "category-chip";
-        button.setAttribute("aria-pressed", String(i === activeCategory));
+        button.setAttribute("aria-pressed", String(index === activeCategory));
         button.innerHTML = `${iconMarkup(category.icon)}<span>${category.name}</span>`;
+
         button.addEventListener("click", () => {
-          activeCategory = i;
+          activeCategory = index;
           renderCategories();
           renderVideos();
         });
+
         categoryRow.appendChild(button);
       });
+    }
+
+    function matchingVideos() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      return VIDEOS
+        .map((video, index) => ({ video, index }))
+        .filter(({ video }) => video.c === activeCategory)
+        .filter(({ video }) => {
+          if (!query) return true;
+          return `${video.title} ${video.commands} ${CATEGORIES[video.c].name}`
+            .toLowerCase()
+            .includes(query);
+        });
     }
 
     function selectVideo(index) {
@@ -792,6 +1397,7 @@ px 0 var(--line);
       if (!results.length) {
         const empty = document.createElement("div");
         empty.className = "player-message";
+        empty.style.color = "var(--muted)";
         empty.textContent = "No matching tutorials in this category.";
         videoList.appendChild(empty);
         return;
@@ -809,10 +1415,13 @@ px 0 var(--line);
 
         const info = document.createElement("span");
         info.className = "video-info";
+
         const title = document.createElement("strong");
         title.textContent = video.title;
+
         const meta = document.createElement("small");
         meta.textContent = video.file ? video.commands : "Coming soon";
+
         info.append(title, meta);
 
         const length = document.createElement("span");
@@ -835,18 +1444,21 @@ px 0 var(--line);
       });
     });
 
-    // Download URL placeholder.
+    // Replace this with the real download page URL.
     document.getElementById("download-link").href = DOWNLOAD_URL;
 
-    // Opens an email draft. Replace [EMAIL] with the real recipient.
+    // Opens an email draft. Replace [EMAIL] with the recipient address.
     document.getElementById("contact-form").addEventListener("submit", event => {
       event.preventDefault();
+
       const form = new FormData(event.currentTarget);
       const subject = encodeURIComponent("Terra for Rhino enquiry");
       const body = encodeURIComponent(
         `Name: ${form.get("name")}\nReply email: ${form.get("replyEmail")}\n\n${form.get("message")}`
       );
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+
+      window.location.href =
+        `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     });
 
     renderCategories();
