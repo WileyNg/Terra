@@ -18,7 +18,7 @@
       --muted: #696961;
       --olive: #68715b;
       --clay: #b96246;
-      --line: rgba(41,45,49,.15);
+      --line: rgba(41, 45, 49, .15);
       --white: #fffdf8;
       --radius: 24px;
       font-family: "Manrope", sans-serif;
@@ -30,7 +30,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 86px;
+      scroll-padding-top: 90px;
     }
 
     body {
@@ -39,10 +39,7 @@
       line-height: 1.55;
     }
 
-    button, input, textarea {
-      font: inherit;
-    }
-
+    button, input, textarea { font: inherit; }
     a { color: inherit; }
 
     :focus-visible {
@@ -51,7 +48,7 @@
     }
 
     .wrap {
-      width: min(1200px, 91vw);
+      width: min(1760px, 91vw);
       margin-inline: auto;
     }
 
@@ -65,20 +62,40 @@
     }
 
     .site-header.scrolled {
-      background: rgba(245,241,234,.94);
+      background: rgba(245, 241, 234, .94);
       box-shadow: 0 1px 0 var(--line);
       backdrop-filter: blur(14px);
     }
 
     .nav {
-      width: calc(100% - 48px);
-      max-width: none;
-      min-height: 72px;
-      margin-inline: auto;
+      width: auto;
+      margin-inline: clamp(48px, 6.25vw, 128px);
+      min-height: 76px;
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 18px;
+      gap: 24px;
+    }
+
+    .nav-links {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2vw, 30px);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
     }
 
     .brand {
@@ -100,27 +117,6 @@
     }
 
     .brand-name { font-size: 15px; }
-
-    .nav-links {
-      grid-column: 1;
-      grid-row: 1;
-      justify-self: start;
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover {
-      text-decoration: underline;
-      text-underline-offset: 5px;
-    }
 
     .nav-action {
       grid-column: 3;
@@ -155,7 +151,7 @@
       color: var(--white);
     }
 
-    /* Slideshow */
+    /* Fading slideshow */
     .hero {
       position: relative;
       height: 860px;
@@ -177,7 +173,7 @@
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       align-items: center;
-      padding: 120px max(5vw, calc((100vw - 1200px) / 2)) 95px;
+      padding: 120px max(4.5vw, calc(50vw - 880px)) 95px;
       opacity: 0;
       visibility: hidden;
       transition: opacity .8s ease, visibility .8s ease;
@@ -219,7 +215,24 @@
     .hero-copy {
       position: relative;
       z-index: 2;
-      max-width: 540px;
+      max-width: 620px;
+    }
+
+    .hero-title-icon {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      border: 1px solid rgba(41, 45, 49, .14);
+      border-radius: 28px;
+      background: rgba(255, 253, 248, .48);
+      color: var(--olive);
+    }
+
+    .hero-title-icon svg {
+      width: 60px;
+      height: 60px;
     }
 
     .hero-kicker {
@@ -232,7 +245,7 @@
     }
 
     .hero h1 {
-      max-width: 610px;
+      max-width: 700px;
       margin: 0 0 18px;
       font-family: "Manrope", sans-serif;
       font-size: clamp(52px, 7.1vw, 94px);
@@ -242,7 +255,7 @@
     }
 
     .hero-description {
-      max-width: 440px;
+      max-width: 480px;
       color: #55574f;
       font-size: 16px;
     }
@@ -252,7 +265,7 @@
     .hero-art {
       position: relative;
       z-index: 1;
-      width: min(100%, 650px);
+      width: min(100%, 720px);
       justify-self: end;
       filter: drop-shadow(0 28px 22px rgba(57,48,39,.17));
       transform: rotate(-4deg);
@@ -267,12 +280,14 @@
 
     .terrain-top { fill: #7d866d; }
     .terrain-side { fill: #59634f; }
+
     .contour {
       fill: none;
       stroke: #d8d7bf;
       stroke-width: 2;
       opacity: .85;
     }
+
     .terrain-dot { fill: #e9e3d3; opacity: .85; }
 
     .hero-controls {
@@ -364,12 +379,12 @@
       transform: translateY(0);
     }
 
-    /* Feature icon cards */
+    /* Feature cards */
     .feature-section { background: var(--paper-light); }
 
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -390,19 +405,19 @@
     }
 
     .feature-icon {
-      width: 58px;
-      height: 58px;
+      width: 116px;
+      height: 116px;
       display: grid;
       place-items: center;
-      margin-bottom: 36px;
-      border-radius: 18px;
+      margin: 0 auto 30px;
+      border-radius: 28px;
       background: #e9e5d8;
       color: var(--olive);
     }
 
     .feature-icon svg {
-      width: 34px;
-      height: 34px;
+      width: 68px;
+      height: 68px;
     }
 
     .feature-card h3 {
@@ -424,6 +439,15 @@
       max-width: none;
     }
 
+    .tutorial-section .section-heading,
+    .tutorial-section .tutorial-tools {
+      width: min(1760px, 91vw);
+      max-width: none;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tutorial-section .section-heading { margin-bottom: 42px; }
     .tutorial-tools { margin-bottom: 20px; }
 
     .search {
@@ -437,15 +461,13 @@
 
     .tutorial-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.618fr) minmax(280px, 1fr);
+      grid-template-columns: minmax(0, 3fr) minmax(250px, 1fr);
       gap: 22px;
       align-items: start;
     }
 
     .tutorial-player-column,
-    .tutorial-sidebar {
-      min-width: 0;
-    }
+    .tutorial-sidebar { min-width: 0; }
 
     .player {
       aspect-ratio: 16 / 9;
@@ -668,7 +690,7 @@
       font-size: 12px;
     }
 
-    /* Collapsed policies */
+    /* Policies */
     .policies { padding-top: 20px; }
 
     .policy {
@@ -715,15 +737,45 @@
 
     .footer-links a { text-decoration: none; }
 
+    @media (max-width: 1100px) {
+      .nav {
+        margin-inline: 32px;
+        min-height: 94px;
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-rows: 54px 40px;
+        gap: 0;
+      }
+
+      .brand { grid-column: 2; grid-row: 1; }
+
+      .nav-action {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        width: 100%;
+        justify-content: center;
+        gap: clamp(16px, 3vw, 28px);
+      }
+
+      .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      .feature-card:last-child { grid-column: auto; }
+    }
+
     @media (max-width: 850px) {
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .feature-card:last-child { grid-column: 1 / -1; }
       .pricing-grid { grid-template-columns: 1fr; }
+      .tutorial-layout { grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr); }
     }
 
     @media (max-width: 700px) {
       .nav {
-        width: calc(100% - 28px);
+        width: auto;
+        margin-inline: 16px;
         min-height: 94px;
         grid-template-columns: 1fr auto 1fr;
         grid-template-rows: 54px 38px;
@@ -765,6 +817,18 @@
 
       .hero-copy { align-self: start; }
 
+      .hero-title-icon {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 16px;
+        border-radius: 22px;
+      }
+
+      .hero-title-icon svg {
+        width: 46px;
+        height: 46px;
+      }
+
       .hero h1 {
         max-width: 440px;
         font-size: clamp(46px, 13vw, 68px);
@@ -791,6 +855,33 @@
       }
 
       .section { padding: 76px 0; }
+
+      .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .feature-card:last-child { grid-column: 1 / -1; }
+
+      .feature-card {
+        min-height: 220px;
+        padding: 18px;
+      }
+
+      .feature-icon {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 22px;
+        border-radius: 24px;
+      }
+
+      .feature-icon svg {
+        width: 52px;
+        height: 52px;
+      }
+
+      .tutorial-section .section-heading,
+      .tutorial-section .tutorial-tools {
+        width: 91vw;
+      }
+
       .tutorial-layout { grid-template-columns: 1fr; }
 
       .tutorial-sidebar .category-row {
@@ -823,25 +914,26 @@
 </head>
 
 <body>
-  <!-- Placeholder icons, replace with final artwork when ready. -->
+  <!-- Placeholder icons. Replace with finished Terra artwork when ready. -->
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
     <symbol id="icon-terra" viewBox="0 0 48 48">
       <path d="M5 29c7-1 8-12 17-12 7 0 8 8 13 8 4 0 5-4 8-5M5 36c8-1 10-7 17-7 6 0 8 4 13 4 4 0 7-2 9-4"
         fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M7 22c5-2 9-11 17-11 5 0 8 4 11 7" fill="none"
-        stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7 22c5-2 9-11 17-11 5 0 8 4 11 7"
+        fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="35" cy="12" r="3" fill="currentColor"/>
     </symbol>
 
     <symbol id="icon-terraform" viewBox="0 0 48 48">
       <path d="M5 35c7-1 9-13 17-13 6 0 8 8 13 8 3 0 5-3 8-4M5 40c8-1 10-7 17-7 6 0 9 4 14 4 3 0 5-1 7-3M11 27c4-2 7-10 14-10 4 0 6 2 9 5"
         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M34 8v10m-5-5h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M34 8v10m-5-5h10"
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
     </symbol>
 
     <symbol id="icon-site" viewBox="0 0 48 48">
-      <path d="M7 39h34M10 34l9-10 6 6 8-13 7 17" fill="none"
-        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M7 39h34M10 34l9-10 6 6 8-13 7 17"
+        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M31 10a6 6 0 1 1 12 0c0 5-6 11-6 11s-6-6-6-11Z"
         fill="none" stroke="currentColor" stroke-width="2.5"/>
       <circle cx="37" cy="10" r="1.8" fill="currentColor"/>
@@ -889,9 +981,12 @@
 
   <main>
     <section class="hero" id="home" aria-label="Terra introduction slideshow">
-      <div class="hero-track" id="hero-track">
+      <div class="hero-track">
         <article class="hero-slide is-active">
           <div class="hero-copy">
+            <span class="hero-title-icon" aria-hidden="true">
+              <svg><use href="#icon-terraform"></use></svg>
+            </span>
             <p class="hero-kicker">Terra for Rhino · Terraforming</p>
             <h1>Shape the ground. Explore the site.</h1>
             <p class="hero-description">A landscape toolkit for shaping terrain and exploring the ground beneath your design.</p>
@@ -914,6 +1009,9 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
+            <span class="hero-title-icon" aria-hidden="true">
+              <svg><use href="#icon-site"></use></svg>
+            </span>
             <p class="hero-kicker">Site Import and Analysis</p>
             <h1>Speedy analysis for free</h1>
             <p class="hero-description">Bring site context into Rhino and explore terrain, sunlight, rainfall, wind and more.</p>
@@ -934,6 +1032,9 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
+            <span class="hero-title-icon" aria-hidden="true">
+              <svg><use href="#icon-revit"></use></svg>
+            </span>
             <p class="hero-kicker">Revit Integration</p>
             <h1>Speedy topography import into Revit</h1>
             <p class="hero-description">Move terrain and site geometry into your Revit workflow with Terra's integration tools.</p>
@@ -954,6 +1055,9 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
+            <span class="hero-title-icon" aria-hidden="true">
+              <svg><use href="#icon-toolbox"></use></svg>
+            </span>
             <p class="hero-kicker">Toolbox</p>
             <h1>Scattering, Sculpting and More..</h1>
             <p class="hero-description">A collection of practical tools for building, editing and populating your terrain model.</p>
@@ -976,6 +1080,9 @@
 
         <article class="hero-slide">
           <div class="hero-copy">
+            <span class="hero-title-icon" aria-hidden="true">
+              <svg><use href="#icon-ai"></use></svg>
+            </span>
             <p class="hero-kicker">AI</p>
             <h1>Incorporating AI into your workflow</h1>
             <p class="hero-description">Explore ways to bring AI-assisted tools into your Rhino design process.</p>
@@ -1019,21 +1126,25 @@
             <h3>Terraforming</h3>
             <p>Shape the ground and develop terrain.</p>
           </a>
+
           <a class="feature-card" href="#tutorials" data-category="1">
             <span class="feature-icon"><svg><use href="#icon-site"></use></svg></span>
             <h3>Site Import and Analysis</h3>
             <p>Bring in site context and explore performance.</p>
           </a>
+
           <a class="feature-card" href="#tutorials" data-category="2">
             <span class="feature-icon"><svg><use href="#icon-revit"></use></svg></span>
             <h3>Revit Integration</h3>
             <p>Move terrain and site elements into Revit.</p>
           </a>
+
           <a class="feature-card" href="#tutorials" data-category="3">
             <span class="feature-icon"><svg><use href="#icon-toolbox"></use></svg></span>
             <h3>Toolbox</h3>
             <p>Scatter, sculpt and build with terrain tools.</p>
           </a>
+
           <a class="feature-card" href="#tutorials" data-category="4">
             <span class="feature-icon"><svg><use href="#icon-ai"></use></svg></span>
             <h3>AI</h3>
@@ -1087,11 +1198,13 @@
             <div class="price">Free</div>
             <p>No subscription, licence fee or registration requirement.</p>
           </article>
+
           <article class="price-card">
             <h3>Standard wind processing</h3>
             <div class="price">Free</div>
             <p>For simulations estimated to require 75 minutes or less, processed through the standard queue.</p>
           </article>
+
           <article class="price-card">
             <h3>Priority Wind Analysis</h3>
             <div class="price">£12 <small>per simulation</small></div>
@@ -1176,17 +1289,21 @@
               Your name
               <input name="name" autocomplete="name" required>
             </label>
+
             <label>
               Your email
               <input name="replyEmail" type="email" autocomplete="email" required>
             </label>
+
             <label class="message-field">
               Message
               <textarea name="message" rows="5" required></textarea>
             </label>
+
             <button class="pill dark" type="submit">Send message</button>
           </form>
-          <p class="form-note">Submitting opens your email app with a message addressed to [EMAIL]. Replace the placeholder in the script with the real recipient address.</p>
+
+          <p class="form-note">Submitting opens your email app with a message addressed to [EMAIL]. Replace the placeholder with the real recipient address.</p>
         </div>
       </div>
     </section>
@@ -1215,40 +1332,50 @@
       { name: "AI", icon: "icon-ai" }
     ];
 
-    // Add MP4 files under media/videos/ and set the matching filename.
+    // Add video files under media/videos/ and set the matching filename.
     // Leave file empty to show "Coming soon".
     const VIDEOS = [
-      { c:0, title:"Terraforming: path, wall, platform, stairs", length:"3:00",
-        commands:"Terra_AddPath, Terra_AddWall, Terra_AddPlatform, Terra_AddStair, Terra_FloorSlope", file:"" },
-      { c:0, title:"Terrain adjustment mode", length:"3:00",
-        commands:"Terra_TerrainAdjust", file:"" },
+      {
+        c: 0,
+        title: "Terraforming: path, wall, platform, stairs",
+        length: "3:00",
+        commands: "Terra_AddPath, Terra_AddWall, Terra_AddPlatform, Terra_AddStair, Terra_FloorSlope",
+        file: ""
+      },
+      {
+        c: 0,
+        title: "Terrain adjustment mode",
+        length: "3:00",
+        commands: "Terra_TerrainAdjust",
+        file: ""
+      },
 
-      { c:1, title:"Import a site", length:"1:00", commands:"Terra_ImportSite", file:"" },
-      { c:1, title:"Elevation", length:"1:00", commands:"Terra", file:"" },
-      { c:1, title:"Slope", length:"1:00", commands:"Terra", file:"" },
-      { c:1, title:"Cut and fill", length:"1:00", commands:"Terra", file:"" },
-      { c:1, title:"Sunlight", length:"1:00", commands:"Terra", file:"" },
-      { c:1, title:"Rainfall", length:"1:00", commands:"Terra", file:"" },
-      { c:1, title:"Wind", length:"1:00", commands:"Terra", file:"" },
-      { c:1, title:"Crowd flow", length:"1:00", commands:"Terra", file:"" },
+      { c: 1, title: "Import a site", length: "1:00", commands: "Terra_ImportSite", file: "" },
+      { c: 1, title: "Elevation", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Slope", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Cut and fill", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Sunlight", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Rainfall", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Wind", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Crowd flow", length: "1:00", commands: "Terra", file: "" },
 
-      { c:2, title:"Revit toposolid", length:"1:00", commands:"Terra_ToRevitToposolid", file:"" },
-      { c:2, title:"Revit floor", length:"1:00", commands:"Terra_ToRevitFloor", file:"" },
-      { c:2, title:"Revit filled region", length:"1:00", commands:"Terra_ToRevitFilledRegion", file:"" },
-      { c:2, title:"Revit blocks to families", length:"1:00", commands:"Terra_Block2RevitFamily", file:"" },
+      { c: 2, title: "Revit toposolid", length: "1:00", commands: "Terra_ToRevitToposolid", file: "" },
+      { c: 2, title: "Revit floor", length: "1:00", commands: "Terra_ToRevitFloor", file: "" },
+      { c: 2, title: "Revit filled region", length: "1:00", commands: "Terra_ToRevitFilledRegion", file: "" },
+      { c: 2, title: "Revit blocks to families", length: "1:00", commands: "Terra_Block2RevitFamily", file: "" },
 
-      { c:3, title:"Add terrain", length:"1:00", commands:"Terra_AddTerrain", file:"" },
-      { c:3, title:"Asset library", length:"1:00", commands:"Terra_AssetLibrary", file:"" },
-      { c:3, title:"Scatter", length:"1:00", commands:"Terra_Scatter", file:"" },
-      { c:3, title:"Array", length:"1:00", commands:"Terra_Array", file:"" },
-      { c:3, title:"Sculpt", length:"5:00", commands:"Terra_Sculpt", file:"" },
-      { c:3, title:"Shape terrain", length:"1:00", commands:"Terra_ShapeTerrain", file:"" },
-      { c:3, title:"Merge topo surfaces", length:"1:00", commands:"Terra_MergeTopoSrfs", file:"" },
-      { c:3, title:"Ramp", length:"1:00", commands:"Terra_Ramp", file:"" },
-      { c:3, title:"Offset", length:"1:00", commands:"Terra_Offset", file:"" },
-      { c:3, title:"Variable offset", length:"1:00", commands:"Terra_OffsetVariable", file:"" },
+      { c: 3, title: "Add terrain", length: "1:00", commands: "Terra_AddTerrain", file: "" },
+      { c: 3, title: "Asset library", length: "1:00", commands: "Terra_AssetLibrary", file: "" },
+      { c: 3, title: "Scatter", length: "1:00", commands: "Terra_Scatter", file: "" },
+      { c: 3, title: "Array", length: "1:00", commands: "Terra_Array", file: "" },
+      { c: 3, title: "Sculpt", length: "5:00", commands: "Terra_Sculpt", file: "" },
+      { c: 3, title: "Shape terrain", length: "1:00", commands: "Terra_ShapeTerrain", file: "" },
+      { c: 3, title: "Merge topo surfaces", length: "1:00", commands: "Terra_MergeTopoSrfs", file: "" },
+      { c: 3, title: "Ramp", length: "1:00", commands: "Terra_Ramp", file: "" },
+      { c: 3, title: "Offset", length: "1:00", commands: "Terra_Offset", file: "" },
+      { c: 3, title: "Variable offset", length: "1:00", commands: "Terra_OffsetVariable", file: "" },
 
-      { c:4, title:"Design with Claude", length:"2:00", commands:"Terra_ClaudeArray", file:"" }
+      { c: 4, title: "Design with Claude", length: "2:00", commands: "Terra_ClaudeArray", file: "" }
     ];
 
     // Header background on scroll.
@@ -1258,7 +1385,7 @@
       header.classList.toggle("scrolled", window.scrollY > 24);
     }, { passive: true });
 
-    // Fade slideshow with five-second automatic advance.
+    // Fade slideshow. Each slide stays visible for five seconds.
     const slides = [...document.querySelectorAll(".hero-slide")];
     const dots = document.getElementById("hero-dots");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1436,6 +1563,7 @@
 
     searchInput.addEventListener("input", renderVideos);
 
+    // Feature cards open Tutorials with the matching category selected.
     document.querySelectorAll(".feature-card").forEach(card => {
       card.addEventListener("click", () => {
         activeCategory = Number(card.dataset.category);
