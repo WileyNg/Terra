@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing — Terra for Rhino</title>
+<meta name="description" content="Terra for Rhino is free. Wind analysis is free up to 75 minutes of computing; longer or larger runs are £12 each.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23DBC28A'/%3E%3Cpath d='M5 22c4-6 7-2 11-7s8-6 11 1' fill='none' stroke='%232B2F36' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <a class="brand" href="index.html" aria-label="Terra home">
+      <span class="brand__mark"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22c4-6 7-2 11-7s8-6 11 1" fill="none" stroke="#2B2F36" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      Terra
+    </a>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">Pricing</p>
+    <h1>Terra is free. Big wind runs are £12.</h1>
+    <p class="lead">Terra for Rhino and its wind analysis are free. A wind run that would take more than 75 minutes on the free server, or that is finer or bigger than a free run, is a priority run for a one-time £12.</p>
+  </header>
+
+  <section class="card" id="plans">
+    <h2>What it costs</h2>
+    <table>
+      <tr><th></th><th>Price</th><th>What it covers</th></tr>
+      <tr><td>Terra for Rhino</td><td>Free</td><td>The plug-in and all its tools. No subscription, licence fee or account.</td></tr>
+      <tr><td>Wind analysis, standard</td><td>Free</td><td>Any wind run that Terra estimates at 75 minutes or less on the free server. It waits its turn in the standard queue.</td></tr>
+      <tr><td>Wind analysis, priority</td><td style="white-space:nowrap">£12 a run</td><td>A one-time payment for one wind run that is longer than 75 minutes, or finer or bigger than a free run, or a free run you choose to move ahead of the queue. No recurring charges.</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px">Prices include VAT where it applies. Terra shows the price in your local currency, and the run time, before you pay. Nothing is charged until you press <b>Pay and Run</b>.</p>
+  </section>
+
+  <section class="card" id="what">
+    <h2>What a priority run gets</h2>
+    <table>
+      <tr><th></th><th>Free run</th><th>Priority run</th></tr>
+      <tr><td>When it starts</td><td>In turn, after the runs ahead of it</td><td>Straight away, on its own 32-core machine</td></tr>
+      <tr><td>Run time</td><td>Up to 75 minutes</td><td>Longer runs, which keep going while they are still solving</td></tr>
+      <tr><td>Finest grid</td><td>1 m</td><td>0.5 m, up to a 6 million cell mesh</td></tr>
+      <tr><td>Study area</td><td>A circle of up to 1 km radius</td><td>A circle of up to 2 km radius, with buildings out to twice the radius</td></tr>
+      <tr><td>Results kept on the server</td><td>3 days</td><td>30 days</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px">A priority run solves 16 wind directions. Results come back into Rhino as each direction finishes, with the wind comfort map, the wind rose and the report.</p>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How paying works</h2>
+    <ul>
+      <li>In the wind panel, pick the study circle and the grid, then press Run. Terra shows one dialog with the run time, the queue and the price.</li>
+      <li>If the run is free, press <b>Confirm Run</b>. If it is a priority run, press <b>Pay and Run</b>: the checkout opens in your browser and the run starts as soon as the payment goes through.</li>
+      <li>There is no account to make. The run belongs to the Rhino file it was started from.</li>
+    </ul>
+    <div class="note">Payments are processed by Paddle.com, our Merchant of Record. See the <a href="terms.html">Terms of Service</a> and the <a href="refunds.html">Refund Policy</a>.</div>
+  </section>
+
+  <footer>
+    <nav class="footer-links" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refunds.html">Refund Policy</a>
+      <a href="mailto:[EMAIL]">Contact</a>
+    </nav>
+    Terra for Rhino · [LEGAL NAME] · Last updated 21 December 2026
+  </footer>
+</div>
+</body>
+</html>
