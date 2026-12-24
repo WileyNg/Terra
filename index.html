@@ -544,6 +544,15 @@
       line-height: 1.35;
     }
 
+    .feature-tile-soon {
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #e9e5d8;
+      color: #505845;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
     /* Tutorials */
     .tutorial-section { background: #e7e0d5; }
 
@@ -1231,7 +1240,7 @@
             <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-site"></use></svg></span>
             <p class="hero-kicker">Site Import and Analysis</p>
             <h1>Speedy analysis for free</h1>
-            <p class="hero-description">Bring site context into Rhino and explore terrain, sunlight, rainfall, wind and more.</p>
+            <p class="hero-description">Bring site context into Rhino and explore terrain, sunlight, rainfall, wind, thermal comfort and more.</p>
             <a class="pill hero-cta" href="#tutorials">Explore site tools</a>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -1296,7 +1305,7 @@
             <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-ai"></use></svg></span>
             <p class="hero-kicker">AI</p>
             <h1>Incorporating AI into your workflow</h1>
-            <p class="hero-description">Explore ways to bring AI-assisted tools into your Rhino design process.</p>
+            <p class="hero-description">Tell Terra what you want, such as a staircase between two platforms, and it builds it. Coming soon.</p>
             <a class="pill hero-cta" href="#tutorials">Explore AI tools</a>
           </div>
           <div class="hero-art" aria-hidden="true">
@@ -1349,21 +1358,21 @@
           <button class="feature-card" type="button" data-category="revit" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-revit"></use></svg></span>
             <h3>Revit Integration</h3>
-            <p>Move terrain and site elements into Revit.</p>
+            <p>Move terrain, trees and edits into Revit.</p>
             <span class="feature-chevron" aria-hidden="true">⌄</span>
           </button>
 
           <button class="feature-card" type="button" data-category="toolbox" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-toolbox"></use></svg></span>
             <h3>Toolbox</h3>
-            <p>Scatter, sculpt and build with terrain tools.</p>
+            <p>Scatter, sculpt, and find assets and trees.</p>
             <span class="feature-chevron" aria-hidden="true">⌄</span>
           </button>
 
           <button class="feature-card" type="button" data-category="ai" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-ai"></use></svg></span>
             <h3>AI</h3>
-            <p>Bring AI-assisted workflows into your process.</p>
+            <p>Design with Terra in plain words.</p>
             <span class="feature-chevron" aria-hidden="true">⌄</span>
           </button>
         </div>
@@ -1530,24 +1539,29 @@
         { title: "Sunlight", icon: "icon-site", category: 1, search: "Sunlight" },
         { title: "Rainfall", icon: "icon-site", category: 1, search: "Rainfall" },
         { title: "Wind", icon: "icon-site", category: 1, search: "Wind" },
+        { title: "Thermal comfort", detail: "UTCI", icon: "icon-site", category: 1, search: "Thermal comfort" },
         { title: "Crowd flow", icon: "icon-site", category: 1, search: "Crowd flow" }
       ],
       revit: [
         { title: "Revit toposolid", icon: "icon-revit", category: 2, search: "Revit toposolid" },
         { title: "Revit floor", icon: "icon-revit", category: 2, search: "Revit floor" },
         { title: "Revit filled region", icon: "icon-revit", category: 2, search: "Revit filled region" },
-        { title: "Revit blocks to families", icon: "icon-revit", category: 2, search: "Revit blocks" }
+        { title: "Revit blocks to families", icon: "icon-revit", category: 2, search: "Revit blocks" },
+        { title: "Revit edit session", detail: "Edit a Revit view in Rhino, then sync", soon: true, icon: "icon-revit", category: 2, search: "Revit edit session" },
+        { title: "Revit trees and furniture", detail: "Turn Rhino blocks into Revit families", soon: true, icon: "icon-revit", category: 2, search: "Revit trees" }
       ],
       toolbox: [
         { title: "Add terrain", icon: "icon-toolbox", category: 3, search: "Add terrain" },
-        { title: "Asset library", icon: "icon-toolbox", category: 3, search: "Asset library" },
-        { title: "Scatter and array", icon: "icon-toolbox", category: 3, search: "Scatter" },
+        { title: "Asset library", detail: "Search 3D assets and 2D drawings", icon: "icon-toolbox", category: 3, search: "Asset library" },
+        { title: "Build a tree", detail: "1,086 species, shaped with sliders", soon: true, icon: "icon-toolbox", category: 3, search: "Build a tree" },
+        { title: "Scatter", icon: "icon-toolbox", category: 3, search: "Scatter" },
+        { title: "Array", detail: "Drag handles to size and space", icon: "icon-toolbox", category: 3, search: "Array" },
         { title: "Sculpt and shape terrain", icon: "icon-toolbox", category: 3, search: "Sculpt" },
         { title: "Merge topo surfaces", icon: "icon-toolbox", category: 3, search: "Merge topo" },
         { title: "Ramp and offsets", icon: "icon-toolbox", category: 3, search: "Ramp" }
       ],
       ai: [
-        { title: "Design with Claude", icon: "icon-ai", category: 4, search: "Design with Claude" }
+        { title: "Design with AI", detail: "Build, change and check a site by asking", soon: true, icon: "icon-ai", category: 4, search: "Design with AI" }
       ]
     };
 
@@ -1574,15 +1588,19 @@
       { c: 1, title: "Sunlight", length: "1:00", commands: "Terra", file: "" },
       { c: 1, title: "Rainfall", length: "1:00", commands: "Terra", file: "" },
       { c: 1, title: "Wind", length: "1:00", commands: "Terra", file: "" },
+      { c: 1, title: "Thermal comfort (UTCI)", length: "2:00", commands: "Terra", file: "" },
       { c: 1, title: "Crowd flow", length: "1:00", commands: "Terra", file: "" },
 
       { c: 2, title: "Revit toposolid", length: "1:00", commands: "Terra_ToRevitToposolid", file: "" },
       { c: 2, title: "Revit floor", length: "1:00", commands: "Terra_ToRevitFloor", file: "" },
       { c: 2, title: "Revit filled region", length: "1:00", commands: "Terra_ToRevitFilledRegion", file: "" },
       { c: 2, title: "Revit blocks to families", length: "1:00", commands: "Terra_Block2RevitFamily", file: "" },
+      { c: 2, title: "Revit edit session", length: "2:00", commands: "Terra_RevitEditSession", file: "" },
+      { c: 2, title: "Revit trees and furniture", length: "1:00", commands: "Terra_AddRevitTrees, Terra_AddRevitFurniture", file: "" },
 
       { c: 3, title: "Add terrain", length: "1:00", commands: "Terra_AddTerrain", file: "" },
       { c: 3, title: "Asset library", length: "1:00", commands: "Terra_AssetLibrary", file: "" },
+      { c: 3, title: "Build a tree", length: "2:00", commands: "Terra_BuildTree", file: "" },
       { c: 3, title: "Scatter", length: "1:00", commands: "Terra_Scatter", file: "" },
       { c: 3, title: "Array", length: "1:00", commands: "Terra_Array", file: "" },
       { c: 3, title: "Sculpt", length: "5:00", commands: "Terra_Sculpt", file: "" },
@@ -1592,7 +1610,7 @@
       { c: 3, title: "Offset", length: "1:00", commands: "Terra_Offset", file: "" },
       { c: 3, title: "Variable offset", length: "1:00", commands: "Terra_OffsetVariable", file: "" },
 
-      { c: 4, title: "Design with Claude", length: "2:00", commands: "Terra_ClaudeArray", file: "" }
+      { c: 4, title: "Design with AI", length: "2:00", commands: "Terra_DesignWithAI", file: "" }
     ];
 
     const header = document.getElementById("site-header");
@@ -1818,6 +1836,14 @@
           const detail = document.createElement("small");
           detail.textContent = topic.detail;
           tile.appendChild(detail);
+        }
+
+        /* Remove "soon: true" from a topic on the day it launches. */
+        if (topic.soon) {
+          const soon = document.createElement("span");
+          soon.className = "feature-tile-soon";
+          soon.textContent = "Coming soon";
+          tile.appendChild(soon);
         }
 
         tile.addEventListener("click", () => {
