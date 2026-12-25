@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Terra for Rhino: terrain modelling, site analysis and design tools.">
   <title>Terra for Rhino</title>
+  <meta name="theme-color" content="#DDEFFC">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,14 +14,18 @@
 
   <style>
     :root {
-      --paper: #e9e0d4;
-      --paper-light: #f5f1ea;
-      --ink: #292d31;
-      --muted: #696961;
-      --olive: #68715b;
-      --clay: #b96246;
-      --line: rgba(41, 45, 49, .15);
-      --white: #fffdf8;
+      /* The plug-in's own colours: sky and cream viewport, honey, orange, light greys */
+      --paper: #ddeffc;
+      --paper-light: #f5f7f9;
+      --ink: #2b2f36;
+      --muted: #5c6168;
+      --honey: #f5a93b;
+      --honey-ink: #3a2a10;
+      --orange: #f06a3b;
+      --sky: #cfe6f7;
+      --blue: #2f6296;
+      --line: rgba(30, 40, 55, .12);
+      --white: #ffffff;
       --radius: 24px;
       font-family: "Manrope", sans-serif;
       color: var(--ink);
@@ -43,7 +49,7 @@
     a { color: inherit; }
 
     :focus-visible {
-      outline: 3px solid var(--clay);
+      outline: 3px solid var(--blue);
       outline-offset: 4px;
     }
 
@@ -62,7 +68,7 @@
     }
 
     .site-header.scrolled {
-      background: rgba(245, 241, 234, .94);
+      background: rgba(255, 255, 255, .92);
       box-shadow: 0 1px 0 var(--line);
       backdrop-filter: blur(14px);
     }
@@ -104,15 +110,15 @@
       justify-self: center;
       display: inline-grid;
       place-items: center;
-      width: 46px;
-      height: 46px;
+      width: 54px;
+      height: 54px;
       text-decoration: none;
     }
 
     .brand-mark {
       display: block;
-      width: 40px;
-      height: 40px;
+      width: 54px;
+      height: 54px;
     }
 
     .nav-action {
@@ -142,6 +148,13 @@
       transform: translateY(-2px);
       background: #fff;
     }
+
+    .pill.honey {
+      background: var(--honey);
+      color: var(--honey-ink);
+    }
+
+    .pill.honey:hover { background: #ffb950; }
 
     a.pill:not([href]) {
       background: var(--white);
@@ -182,7 +195,7 @@
       transition: opacity .8s ease, visibility .8s ease;
       background:
         radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.34), transparent 38%),
-        linear-gradient(115deg, #d9cbbd, #eee6dc 62%, #d8cbbd);
+        linear-gradient(165deg, #ddeffc, #fff6e2 78%);
     }
 
     .hero-slide.is-active {
@@ -194,25 +207,25 @@
     .hero-slide:nth-child(2) {
       background:
         radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.35), transparent 38%),
-        linear-gradient(115deg, #c7c8b7, #e8e4d8 62%, #d3d4c7);
+        linear-gradient(165deg, #fff0cf, #ddeffc 72%);
     }
 
     .hero-slide:nth-child(3) {
       background:
         radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.34), transparent 38%),
-        linear-gradient(115deg, #d8c5b9, #eee5db 62%, #d8c4b8);
+        linear-gradient(165deg, #e4e8ed, #ddeffc 75%);
     }
 
     .hero-slide:nth-child(4) {
       background:
         radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.32), transparent 38%),
-        linear-gradient(115deg, #d1c7b6, #ece4d7 62%, #d7c8b7);
+        linear-gradient(165deg, #ffe3d3, #fff6e2 72%);
     }
 
     .hero-slide:nth-child(5) {
       background:
         radial-gradient(ellipse at 72% 42%, rgba(255,255,255,.34), transparent 38%),
-        linear-gradient(115deg, #c9c6c0, #e8e1d8 62%, #d0c7bf);
+        linear-gradient(165deg, #ddeffc, #eef1f4 60%, #ffeccb);
     }
 
     .hero-copy {
@@ -227,10 +240,10 @@
       display: grid;
       place-items: center;
       margin-bottom: 22px;
-      border: 1px solid rgba(41, 45, 49, .14);
+      border: 1px solid rgba(30, 40, 55, .14);
       border-radius: 28px;
-      background: rgba(255, 253, 248, .48);
-      color: var(--olive);
+      background: rgba(255, 255, 255, .72);
+      color: var(--ink);
     }
 
     .hero-title-icon svg {
@@ -240,7 +253,7 @@
 
     .hero-kicker {
       margin: 0 0 20px;
-      color: #5f6255;
+      color: var(--blue);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: .16em;
@@ -258,7 +271,7 @@
 
     .hero-description {
       max-width: 480px;
-      color: #55574f;
+      color: #4b515a;
       font-size: 16px;
     }
 
@@ -269,7 +282,7 @@
       z-index: 1;
       width: min(100%, 720px);
       justify-self: end;
-      filter: drop-shadow(0 28px 22px rgba(57,48,39,.17));
+      filter: drop-shadow(0 28px 22px rgba(40,55,75,.18));
       transform: rotate(-4deg);
     }
 
@@ -280,17 +293,24 @@
       overflow: visible;
     }
 
-    .terrain-top { fill: #7d866d; }
-    .terrain-side { fill: #59634f; }
+    .terrain-top { fill: #ffd66b; }
+    .terrain-side { fill: #eeb044; }
+    .hero-slide:nth-child(2) .terrain-top { fill: #9ccdf0; }
+    .hero-slide:nth-child(2) .terrain-side { fill: #5f9fd0; }
+    .hero-slide:nth-child(3) .terrain-top { fill: #f9fafb; }
+    .hero-slide:nth-child(3) .terrain-side { fill: #c3ccd6; }
+    .hero-slide:nth-child(3) .contour { stroke: #a9b4c0; }
+    .hero-slide:nth-child(4) .terrain-top { fill: #ffa77f; }
+    .hero-slide:nth-child(4) .terrain-side { fill: #e8764a; }
 
     .contour {
       fill: none;
-      stroke: #d8d7bf;
+      stroke: #ffffff;
       stroke-width: 2;
       opacity: .85;
     }
 
-    .terrain-dot { fill: #e9e3d3; opacity: .85; }
+    .terrain-dot { fill: #f06a3b; }
 
     .hero-controls {
       position: absolute;
@@ -308,9 +328,9 @@
     .hero-arrows button {
       width: 43px;
       height: 43px;
-      border: 1px solid rgba(41, 45, 49, .35);
+      border: 1px solid rgba(30, 40, 55, .35);
       border-radius: 50%;
-      background: rgba(255, 253, 248, .5);
+      background: rgba(255, 255, 255, .7);
       color: var(--ink);
       font-size: 22px;
       cursor: pointer;
@@ -328,7 +348,7 @@
       padding: 0;
       border: 0;
       border-radius: 99px;
-      background: rgba(41, 45, 49, .35);
+      background: rgba(30, 40, 55, .35);
       cursor: pointer;
       transition: width .2s, background .2s;
     }
@@ -348,7 +368,7 @@
 
     .kicker {
       margin: 0 0 12px;
-      color: var(--olive);
+      color: var(--blue);
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .16em;
@@ -394,7 +414,7 @@
       padding: 22px;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(255,253,248,.62);
+      background: rgba(255,255,255,.62);
       color: inherit;
       text-align: center;
       cursor: pointer;
@@ -404,7 +424,7 @@
     .feature-card:hover,
     .feature-card[aria-expanded="true"] {
       transform: translateY(-4px);
-      border-color: rgba(41,45,49,.3);
+      border-color: rgba(30,40,55,.28);
       background: var(--white);
     }
 
@@ -415,14 +435,29 @@
       place-items: center;
       margin: 0 auto 26px;
       border-radius: 28px;
-      background: #e9e5d8;
-      color: var(--olive);
+      background: var(--sky);
+      color: var(--blue);
     }
 
     .feature-icon svg {
       width: 68px;
       height: 68px;
     }
+
+    .feature-card[data-category="terraforming"] .feature-icon { background: #ffe3a6; }
+    .feature-card[data-category="site"] .feature-icon { background: var(--sky); }
+    .feature-card[data-category="revit"] .feature-icon { background: #e6eaee; }
+    .feature-card[data-category="toolbox"] .feature-icon { background: #ffd5c2; }
+    .feature-card[data-category="ai"] .feature-icon { background: #fff0c4; }
+
+    .feature-icon { color: var(--ink); }
+
+    .feature-icon.link-icon,
+    .hero-title-icon.link-icon { width: auto; max-width: 100%; }
+    .feature-icon.link-icon { width: 150px; }
+    .hero-title-icon.link-icon { width: 176px; }
+    .feature-icon.link-icon svg,
+    .hero-title-icon.link-icon svg { width: 88%; height: auto; }
 
     .feature-card h3 {
       margin: 0 0 7px;
@@ -438,7 +473,7 @@
     .feature-chevron {
       display: block;
       margin-top: 12px;
-      color: var(--olive);
+      color: var(--blue);
       font-size: 18px;
       line-height: 1;
       transition: transform .2s;
@@ -521,7 +556,7 @@
 
     button.feature-tile:hover {
       transform: translateY(-3px);
-      background: #f0ebdf;
+      background: #eef5fb;
     }
 
     .feature-tile-icon {
@@ -531,8 +566,8 @@
       place-items: center;
       margin-inline: auto;
       border-radius: 14px;
-      background: #e9e5d8;
-      color: var(--olive);
+      background: var(--sky);
+      color: var(--blue);
     }
 
     .feature-tile-icon svg {
@@ -554,14 +589,14 @@
     .feature-tile-soon {
       padding: 3px 10px;
       border-radius: 99px;
-      background: #e9e5d8;
-      color: #505845;
+      background: var(--sky);
+      color: var(--ink);
       font-size: 11px;
       font-weight: 700;
     }
 
     /* Tutorials */
-    .tutorial-section { background: #e7e0d5; }
+    .tutorial-section { background: #e9edf1; }
 
     .tutorial-section .wrap {
       width: 94vw;
@@ -606,7 +641,7 @@
       padding: 13px 16px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgba(255,253,248,.8);
+      background: rgba(255,255,255,.8);
       color: var(--ink);
     }
 
@@ -616,7 +651,7 @@
       place-items: center;
       overflow: hidden;
       border-radius: var(--radius);
-      background: #303633;
+      background: #2b2f36;
       color: #fff;
     }
 
@@ -628,7 +663,7 @@
 
     .player-message {
       padding: 30px;
-      color: #f6f2ea;
+      color: #ffffff;
       text-align: center;
     }
 
@@ -655,7 +690,7 @@
       padding: 10px 12px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: rgba(255,253,248,.6);
+      background: rgba(255,255,255,.6);
       color: var(--ink);
       font-size: 13px;
       font-weight: 800;
@@ -700,7 +735,7 @@
 
     .video-button:hover,
     .video-button[aria-current="true"] {
-      background: #f0ebdf;
+      background: #eef5fb;
     }
 
     .video-button:last-child { border-bottom: 0; }
@@ -712,7 +747,7 @@
       place-items: center;
       flex: none;
       border-radius: 50%;
-      background: #e9e5d8;
+      background: var(--sky);
       font-size: 12px;
     }
 
@@ -765,8 +800,8 @@
       place-items: center;
       margin: 0 auto 22px;
       border-radius: 19px;
-      background: #e9e5d8;
-      color: var(--olive);
+      background: var(--sky);
+      color: var(--blue);
     }
 
     .price-icon svg {
@@ -805,7 +840,7 @@
     }
 
     /* Download */
-    .download-section { background: #d6d9cb; }
+    .download-section { background: var(--paper); }
 
     .download-panel {
       display: flex;
@@ -814,15 +849,15 @@
       gap: 30px;
       padding: clamp(28px, 5vw, 58px);
       border-radius: 30px;
-      background: var(--olive);
-      color: #fff;
+      background: var(--honey);
+      color: var(--honey-ink);
     }
 
     .download-panel h2 { max-width: 680px; }
 
     .download-panel p {
       max-width: 600px;
-      color: rgba(255,255,255,.8);
+      color: var(--honey-ink);
     }
 
     /* Contact */
@@ -874,7 +909,7 @@
       margin: 10px 0;
       border: 1px solid var(--line);
       border-radius: 14px;
-      background: rgba(255,253,248,.7);
+      background: rgba(255,255,255,.7);
     }
 
     .policy summary {
@@ -913,6 +948,7 @@
     }
 
     .footer-links a { text-decoration: none; }
+    .trademarks { max-width: 760px; margin: 10px 0 0; font-size: 12px; }
 
     @media (max-width: 1100px) {
       .nav {
@@ -1136,66 +1172,47 @@
 </head>
 
 <body>
-  <!-- Placeholder SVG icons. Replace with final Terra artwork when ready. -->
+  <!-- Icons from the Terra plug-in (Shape/Resources). Sunlight, wind and thermal comfort are drawn to match. -->
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <symbol id="icon-terra" viewBox="0 0 48 48">
-      <path d="M5 29c7-1 8-12 17-12 7 0 8 8 13 8 4 0 5-4 8-5M5 36c8-1 10-7 17-7 6 0 8 4 13 4 4 0 7-2 9-4"
-        fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M7 22c5-2 9-11 17-11 5 0 8 4 11 7"
-        fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="35" cy="12" r="3" fill="currentColor"/>
+    <symbol id="icon-terraform" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 3.5L13.2 9.8"/><path d="M17.6 2.4l3 3"/><path d="M10.7 8.7l3.6 3.6-3.1 3.1-4.7 1.1 1.1-4.7z"/><path d="M2.5 20.5h19"/></g></symbol>
+    <symbol id="icon-site" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7l5-2 7 2 5-2v12l-5 2-7-2-5 2z"/><path d="M8.5 5v12M15.5 7v12"/></g></symbol>
+    <symbol id="icon-toolbox" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11.5" rx="2"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8"/><path d="M3 13h18"/><path d="M10.5 13v1.75h3V13"/></g></symbol>
+    <symbol id="icon-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5c.5 4.3 2.2 6 6.5 6.5-4.3.5-6 2.2-6.5 6.5-.5-4.3-2.2-6-6.5-6.5 4.3-.5 6-2.2 6.5-6.5z"/><path d="M18.5 15.5c.2 1.6.9 2.3 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.2 2.3-.9 2.5-2.5z"/></g></symbol>
+    <symbol id="icon-terrain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19l6.5-11 4 6.5 3-4 5.5 8.5z"/><path d="M7.4 10.7l1.6 1.3 1.5-1"/></g></symbol>
+    <symbol id="icon-adjust" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.5h19"/><path d="M2.5 16.8l9.5-3.6 9.5 1.9"/><path d="M12 13.2v7.3"/><path d="M3.8 8.6h7.1L8.4 6.1"/><path d="M15.4 7.4h4.6l-2.3 2.6z"/></g></symbol>
+    <symbol id="icon-path" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20h9a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h9"/><circle cx="5" cy="20" r="1.3"/><circle cx="19" cy="6" r="1.3"/></g></symbol>
+    <symbol id="icon-analysis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="M6 17V11M11 17V5M16 17v-8"/><path d="M19.5 7.5l-3-2-5 3-5-2"/></g></symbol>
+    <symbol id="icon-cutfill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17h19"/><path d="M7 8h10l-5 9z"/></g></symbol>
+    <symbol id="icon-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3.6 4.3 5.5 7.5 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.7 1.9-5.9 5.5-10.2z"/><path d="M9.3 14.2a2.8 2.8 0 0 0 2.4 2.6"/></g></symbol>
+    <symbol id="icon-crowd" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6.5M12 14.5l-3 6M12 14.5l3 6M8 11l4-2 4 2"/></g></symbol>
+    <symbol id="icon-toposolid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c3-2.5 6 1 9-.5s5.5-2 9 .5v8.5H3z"/><path d="M3 15h18"/></g></symbol>
+    <symbol id="icon-floor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12l5-4h14l-5 4z"/><path d="M2.5 12v3.5h14V12M16.5 15.5l5-4V8"/></g></symbol>
+    <symbol id="icon-region" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10.5L9.5 5M4 16.5L15.5 5M7.5 19L20 6.5M13.5 19l6.5-6.5"/></g></symbol>
+    <symbol id="icon-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></g></symbol>
+    <symbol id="icon-session" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8V6.5A1.5 1.5 0 0 0 18.5 5h-13A1.5 1.5 0 0 0 4 6.5v11A1.5 1.5 0 0 0 5.5 19H9"/><path d="M12.5 19.5l.7-3 5.5-5.5a1.6 1.6 0 0 1 2.3 2.3l-5.5 5.5z"/><path d="M7.5 9.5h6M7.5 13h3"/></g></symbol>
+    <symbol id="icon-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l6 8h-3.5l4.5 6H5l4.5-6H6z"/><path d="M12 17.5V21"/></g></symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+    <symbol id="icon-scatter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8.5" r="5"/><path d="M11 13.5V20M7.5 20h7"/><circle cx="19.5" cy="15" r="1.2"/><circle cx="4" cy="16.5" r="1.2"/><circle cx="19" cy="20" r="1"/></g></symbol>
+    <symbol id="icon-array" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c5-7 13-7 18 0"/><path d="M6 13.7V7.5M12 11.7V5.5M18 13.7V7.5"/></g></symbol>
+    <symbol id="icon-sculpt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-7.5 7.5-6-6z"/><path d="M7 11l-2.5 7.5L12 16"/><path d="M4.5 18.5L3 21"/></g></symbol>
+    <symbol id="icon-merge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18.5L7.5 7.5H21l-4.5 11z"/><path d="M5.6 12.2C9 9.8 12.5 15.8 18.8 12.6"/></g></symbol>
+    <symbol id="icon-ramp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18.5L15 10h6.5v8.5z"/><path d="M5.5 10.5l5-3.4M8 6.4l2.5.7-.8 2.4"/></g></symbol>
+    <symbol id="icon-free" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7.5-7.5"/></g></symbol>
+    <symbol id="icon-priority" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></g></symbol>
+    <symbol id="icon-sunlight" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></g></symbol>
+    <symbol id="icon-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h10.5a2.5 2.5 0 1 0-2.4-3.2M3 13h15a2.5 2.5 0 1 1-2.4 3.2M3 17h7.5a2 2 0 1 1-1.9 2.6"/></g></symbol>
+    <symbol id="icon-thermal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13.6V6a2.5 2.5 0 0 0-5 0v7.6a4.2 4.2 0 1 0 5 0z"/><path d="M11.5 9v7M17 6h3M17 10h2"/></g></symbol>
+    <!-- Rhino to Revit, in words: Autodesk's trademark rules don't allow its product icons here. -->
+    <symbol id="icon-revit" viewBox="0 0 132 48">
+      <rect x="1" y="7" width="52" height="34" rx="10" fill="#fff" stroke="currentColor" stroke-width="2"/>
+      <rect x="79" y="7" width="52" height="34" rx="10" fill="#fff" stroke="currentColor" stroke-width="2"/>
+      <path d="M59 24h14m-5-5 5 5-5 5" fill="none" stroke="#d4501f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="currentColor" font-family="Manrope, sans-serif" font-size="15" font-weight="800" text-anchor="middle"><text x="27" y="29.3">Rhino</text><text x="105" y="29.3">Revit</text></g>
     </symbol>
-
-    <symbol id="icon-terraform" viewBox="0 0 48 48">
-      <path d="M5 35c7-1 9-13 17-13 6 0 8 8 13 8 3 0 5-3 8-4M5 40c8-1 10-7 17-7 6 0 9 4 14 4 3 0 5-1 7-3M11 27c4-2 7-10 14-10 4 0 6 2 9 5"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M34 8v10m-5-5h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="icon-site" viewBox="0 0 48 48">
-      <path d="M7 39h34M10 34l9-10 6 6 8-13 7 17"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M31 10a6 6 0 1 1 12 0c0 5-6 11-6 11s-6-6-6-11Z"
-        fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <circle cx="37" cy="10" r="1.8" fill="currentColor"/>
-    </symbol>
-
-    <symbol id="icon-revit" viewBox="0 0 48 48">
-      <path d="m24 5 16 9v19l-16 9-16-9V14l16-9Z"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="m8 14 16 10 16-10M24 24v18M16 10l16 10v9"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-    </symbol>
-
-    <symbol id="icon-toolbox" viewBox="0 0 48 48">
-      <path d="M7 18h34v23H7zM17 18v-6h14v6M7 26h34M20 25v4h8v-4"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="m14 9 2-4m18 4-2-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="icon-ai" viewBox="0 0 48 48">
-      <path d="m24 5 4.2 12.8L41 22l-12.8 4.2L24 39l-4.2-12.8L7 22l12.8-4.2L24 5Z"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="m39 33 1.5 4.5L45 39l-4.5 1.5L39 45l-1.5-4.5L33 39l4.5-1.5L39 33Z"
-        fill="none" stroke="currentColor" stroke-width="2"/>
-    </symbol>
-
-    <symbol id="icon-free" viewBox="0 0 48 48">
-      <path d="M39 8C22 8 10 15 10 28c0 7 5 12 12 12C35 40 40 24 39 8Z"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M9 40c5-8 12-13 23-20M19 29l-1-9m7 4 8-1"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-
     <symbol id="icon-standard" viewBox="0 0 48 48">
       <circle cx="24" cy="25" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
       <path d="M24 15v11l7 4M18 5h12M24 5v3"
         fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-    </symbol>
-
-    <symbol id="icon-priority" viewBox="0 0 48 48">
-      <path d="m24 5 5.2 11.1L41 18l-8.5 8.3 2 11.7L24 32.5 13.5 38l2-11.7L7 18l11.8-1.9L24 5Z"
-        fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
     </symbol>
   </svg>
 
@@ -1209,10 +1226,10 @@
       </div>
 
       <a class="brand" href="#home" aria-label="Terra for Rhino home">
-        <svg class="brand-mark" aria-hidden="true"><use href="#icon-terra"></use></svg>
+        <img class="brand-mark" src="media/logo.svg" alt="" width="54" height="54">
       </a>
 
-      <a class="pill nav-action" href="#download">Download</a>
+      <a class="pill honey nav-action" href="#download">Download</a>
     </nav>
   </header>
 
@@ -1225,7 +1242,7 @@
             <p class="hero-kicker">Terra for Rhino · Terraforming</p>
             <h1>Shape the ground. Explore the site.</h1>
             <p class="hero-description">A landscape toolkit for shaping terrain and exploring the ground beneath your design.</p>
-            <a class="pill hero-cta" href="#features">Explore Terra</a>
+            <a class="pill honey hero-cta" href="#features">Explore Terra</a>
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 680 460">
@@ -1248,7 +1265,7 @@
             <p class="hero-kicker">Site Import and Analysis</p>
             <h1>Speedy analysis for free</h1>
             <p class="hero-description">Bring site context into Rhino and explore terrain, sunlight, rainfall, wind, thermal comfort and more.</p>
-            <a class="pill hero-cta" href="#tutorials">Explore site tools</a>
+            <a class="pill honey hero-cta" href="#tutorials">Explore site tools</a>
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 680 460">
@@ -1257,19 +1274,19 @@
               <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
               <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
               <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
-              <path d="M472 105a32 32 0 1 1 64 0c0 28-32 59-32 59s-32-31-32-59Z" fill="#b96246"/>
-              <circle cx="504" cy="105" r="9" fill="#f5eee2"/>
+              <path d="M472 105a32 32 0 1 1 64 0c0 28-32 59-32 59s-32-31-32-59Z" fill="#f06a3b"/>
+              <circle cx="504" cy="105" r="9" fill="#ffffff"/>
             </svg>
           </div>
         </article>
 
         <article class="hero-slide">
           <div class="hero-copy">
-            <span class="hero-title-icon" aria-hidden="true"><svg><use href="#icon-revit"></use></svg></span>
+            <span class="hero-title-icon link-icon" aria-hidden="true"><svg><use href="#icon-revit"></use></svg></span>
             <p class="hero-kicker">Revit Integration</p>
             <h1>Speedy topography import into Revit</h1>
             <p class="hero-description">Move terrain and site geometry into your Revit workflow with Terra's integration tools.</p>
-            <a class="pill hero-cta" href="#tutorials">Explore Revit tools</a>
+            <a class="pill honey hero-cta" href="#tutorials">Explore Revit tools</a>
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 680 460">
@@ -1278,8 +1295,8 @@
               <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
               <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
               <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
-              <path d="m484 113 55 31v67l-55 32-55-32v-67l55-31Z" fill="#64715b" stroke="#e5ddcc" stroke-width="4"/>
-              <path d="m429 144 55 34 55-34m-55 34v65" fill="none" stroke="#e5ddcc" stroke-width="4"/>
+              <path d="m484 113 55 31v67l-55 32-55-32v-67l55-31Z" fill="#7fb7e2" stroke="#ffffff" stroke-width="4"/>
+              <path d="m429 144 55 34 55-34m-55 34v65" fill="none" stroke="#ffffff" stroke-width="4"/>
             </svg>
           </div>
         </article>
@@ -1290,7 +1307,7 @@
             <p class="hero-kicker">Toolbox</p>
             <h1>Scattering, Sculpting and More..</h1>
             <p class="hero-description">A collection of practical tools for building, editing and populating your terrain model.</p>
-            <a class="pill hero-cta" href="#tutorials">Explore the toolbox</a>
+            <a class="pill honey hero-cta" href="#tutorials">Explore the toolbox</a>
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 680 460">
@@ -1299,10 +1316,10 @@
               <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
               <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
               <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
-              <circle cx="202" cy="161" r="15" fill="#b96246"/>
-              <circle cx="423" cy="153" r="12" fill="#e5d9b9"/>
-              <circle cx="354" cy="235" r="11" fill="#b96246"/>
-              <circle cx="490" cy="225" r="9" fill="#e5d9b9"/>
+              <circle cx="202" cy="161" r="15" fill="#f06a3b"/>
+              <circle cx="423" cy="153" r="12" fill="#ffd66b"/>
+              <circle cx="354" cy="235" r="11" fill="#f06a3b"/>
+              <circle cx="490" cy="225" r="9" fill="#ffd66b"/>
             </svg>
           </div>
         </article>
@@ -1313,7 +1330,7 @@
             <p class="hero-kicker">AI</p>
             <h1>Incorporating AI into your workflow</h1>
             <p class="hero-description">Tell Terra what you want, such as a staircase between two platforms, and it builds it. Coming soon.</p>
-            <a class="pill hero-cta" href="#tutorials">Explore AI tools</a>
+            <a class="pill honey hero-cta" href="#tutorials">Explore AI tools</a>
           </div>
           <div class="hero-art" aria-hidden="true">
             <svg viewBox="0 0 680 460">
@@ -1322,9 +1339,9 @@
               <path class="contour" d="M123 231c44-12 56-55 106-68 43-11 74 15 113 8 42-8 58-36 107-38"/>
               <path class="contour" d="M148 250c44-12 64-41 102-47 40-7 67 13 108 7 41-6 64-31 105-32"/>
               <path class="contour" d="M184 270c34-7 55-29 88-30 39-2 62 11 99 5 34-5 51-21 82-24"/>
-              <path d="m478 92 13 35 35 13-35 13-13 35-13-35-35-13 35-13 13-35Z" fill="#e4d9c5"/>
-              <circle cx="530" cy="196" r="8" fill="#b96246"/>
-              <circle cx="425" cy="101" r="6" fill="#b96246"/>
+              <path d="m478 92 13 35 35 13-35 13-13 35-13-35-35-13 35-13 13-35Z" fill="#ffffff"/>
+              <circle cx="530" cy="196" r="8" fill="#f06a3b"/>
+              <circle cx="425" cy="101" r="6" fill="#f06a3b"/>
             </svg>
           </div>
         </article>
@@ -1363,7 +1380,7 @@
           </button>
 
           <button class="feature-card" type="button" data-category="revit" aria-expanded="false">
-            <span class="feature-icon"><svg><use href="#icon-revit"></use></svg></span>
+            <span class="feature-icon link-icon"><svg><use href="#icon-revit"></use></svg></span>
             <h3>Revit Integration</h3>
             <p>Move terrain, trees and edits into Revit.</p>
             <span class="feature-chevron" aria-hidden="true">⌄</span>
@@ -1457,7 +1474,7 @@
       <div class="wrap reveal">
         <div class="download-panel">
           <div>
-            <p class="kicker" style="color:#e5e3d3">Get started</p>
+            <p class="kicker">Get started</p>
             <h2>Bring Terra into your Rhino workflow.</h2>
             <p>Terra is free, with no account or licence needed.</p>
           </div>
@@ -1510,6 +1527,7 @@
         <a href="mailto:hello@goterra.app">Contact</a>
       </div>
       <span>Terra for Rhino · Chi Wai Ng</span>
+      <p class="trademarks">Rhino is a registered trademark of Robert McNeel &amp; Associates. Autodesk and Revit are registered trademarks of Autodesk, Inc. Terra is an independent product, not affiliated with either company.</p>
     </div>
   </footer>
 
@@ -1530,44 +1548,44 @@
     const CATEGORIES = [
       { name: "Terraforming", icon: "icon-terraform", id: "terraforming" },
       { name: "Site Import and Analysis", icon: "icon-site", id: "site" },
-      { name: "Revit Integration", icon: "icon-revit", id: "revit" },
+      { name: "Revit Integration", icon: "icon-session", id: "revit" },
       { name: "Toolbox", icon: "icon-toolbox", id: "toolbox" },
       { name: "AI", icon: "icon-ai", id: "ai" }
     ];
 
     const FEATURE_TOPICS = {
       terraforming: [
-        { title: "Add terrain", icon: "icon-terraform", category: 0, search: "Add terrain" },
-        { title: "Terrain adjustment", icon: "icon-terraform", category: 0, search: "Terrain adjustment" },
-        { title: "Path, wall, platform and stairs", icon: "icon-toolbox", category: 0, search: "Terraforming" }
+        { title: "Add terrain", icon: "icon-terrain", category: 0, search: "Add terrain" },
+        { title: "Terrain adjustment", icon: "icon-adjust", category: 0, search: "Terrain adjustment" },
+        { title: "Path, wall, platform and stairs", icon: "icon-path", category: 0, search: "Terraforming" }
       ],
       site: [
         { title: "Import a site", icon: "icon-site", category: 1, search: "Import a site" },
-        { title: "Basic Analysis", detail: "Elevation + Slope", icon: "icon-site", category: 1, search: "" },
-        { title: "Cut and fill", icon: "icon-site", category: 1, search: "Cut and fill" },
-        { title: "Sunlight", icon: "icon-site", category: 1, search: "Sunlight" },
-        { title: "Rainfall", icon: "icon-site", category: 1, search: "Rainfall" },
-        { title: "Wind", icon: "icon-site", category: 1, search: "Wind" },
-        { title: "Thermal comfort", detail: "UTCI", icon: "icon-site", category: 1, search: "Thermal comfort" },
-        { title: "Crowd flow", icon: "icon-site", category: 1, search: "Crowd flow" }
+        { title: "Basic Analysis", detail: "Elevation + Slope", icon: "icon-analysis", category: 1, search: "" },
+        { title: "Cut and fill", icon: "icon-cutfill", category: 1, search: "Cut and fill" },
+        { title: "Sunlight", icon: "icon-sunlight", category: 1, search: "Sunlight" },
+        { title: "Rainfall", icon: "icon-rain", category: 1, search: "Rainfall" },
+        { title: "Wind", icon: "icon-wind", category: 1, search: "Wind" },
+        { title: "Thermal comfort", detail: "UTCI", icon: "icon-thermal", category: 1, search: "Thermal comfort" },
+        { title: "Crowd flow", icon: "icon-crowd", category: 1, search: "Crowd flow" }
       ],
       revit: [
-        { title: "Revit toposolid", icon: "icon-revit", category: 2, search: "Revit toposolid" },
-        { title: "Revit floor", icon: "icon-revit", category: 2, search: "Revit floor" },
-        { title: "Revit filled region", icon: "icon-revit", category: 2, search: "Revit filled region" },
-        { title: "Revit blocks to families", icon: "icon-revit", category: 2, search: "Revit blocks" },
-        { title: "Revit edit session", detail: "Edit a Revit view in Rhino, then sync", soon: true, icon: "icon-revit", category: 2, search: "Revit edit session" },
-        { title: "Revit trees and furniture", detail: "Turn Rhino blocks into Revit families", soon: true, icon: "icon-revit", category: 2, search: "Revit trees" }
+        { title: "Revit toposolid", icon: "icon-toposolid", category: 2, search: "Revit toposolid" },
+        { title: "Revit floor", icon: "icon-floor", category: 2, search: "Revit floor" },
+        { title: "Revit filled region", icon: "icon-region", category: 2, search: "Revit filled region" },
+        { title: "Revit blocks to families", icon: "icon-swap", category: 2, search: "Revit blocks" },
+        { title: "Revit edit session", detail: "Edit a Revit view in Rhino, then sync", soon: true, icon: "icon-session", category: 2, search: "Revit edit session" },
+        { title: "Revit trees and furniture", detail: "Turn Rhino blocks into Revit families", soon: true, icon: "icon-tree", category: 2, search: "Revit trees" }
       ],
       toolbox: [
-        { title: "Add terrain", icon: "icon-toolbox", category: 3, search: "Add terrain" },
-        { title: "Asset library", detail: "Search 3D assets and 2D drawings", icon: "icon-toolbox", category: 3, search: "Asset library" },
-        { title: "Build a tree", detail: "1,086 species, shaped with sliders", soon: true, icon: "icon-toolbox", category: 3, search: "Build a tree" },
-        { title: "Scatter", icon: "icon-toolbox", category: 3, search: "Scatter" },
-        { title: "Array", detail: "Drag handles to size and space", icon: "icon-toolbox", category: 3, search: "Array" },
-        { title: "Sculpt and shape terrain", icon: "icon-toolbox", category: 3, search: "Sculpt" },
-        { title: "Merge topo surfaces", icon: "icon-toolbox", category: 3, search: "Merge topo" },
-        { title: "Ramp and offsets", icon: "icon-toolbox", category: 3, search: "Ramp" }
+        { title: "Add terrain", icon: "icon-terrain", category: 3, search: "Add terrain" },
+        { title: "Asset library", detail: "Search 3D assets and 2D drawings", icon: "icon-library", category: 3, search: "Asset library" },
+        { title: "Build a tree", detail: "1,086 species, shaped with sliders", soon: true, icon: "icon-tree", category: 3, search: "Build a tree" },
+        { title: "Scatter", icon: "icon-scatter", category: 3, search: "Scatter" },
+        { title: "Array", detail: "Drag handles to size and space", icon: "icon-array", category: 3, search: "Array" },
+        { title: "Sculpt and shape terrain", icon: "icon-sculpt", category: 3, search: "Sculpt" },
+        { title: "Merge topo surfaces", icon: "icon-merge", category: 3, search: "Merge topo" },
+        { title: "Ramp and offsets", icon: "icon-ramp", category: 3, search: "Ramp" }
       ],
       ai: [
         { title: "Design with AI", detail: "Build, change and check a site by asking", soon: true, icon: "icon-ai", category: 4, search: "Design with AI" }
