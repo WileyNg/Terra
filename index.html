@@ -143,6 +143,12 @@
       background: #fff;
     }
 
+    a.pill:not([href]) {
+      background: var(--white);
+      cursor: default;
+      transform: none;
+    }
+
     .pill.dark {
       background: var(--ink);
       color: var(--white);
@@ -508,11 +514,12 @@
       background: var(--white);
       color: var(--ink);
       text-align: center;
-      cursor: pointer;
       transition: transform .2s, background .2s;
     }
 
-    .feature-tile:hover {
+    button.feature-tile { cursor: pointer; }
+
+    button.feature-tile:hover {
       transform: translateY(-3px);
       background: #f0ebdf;
     }
@@ -1196,7 +1203,7 @@
     <nav class="nav" aria-label="Main navigation">
       <div class="nav-links">
         <a href="#features">Explore</a>
-        <a href="#tutorials">Tutorials</a>
+        <a href="#tutorials" id="tutorials-link" hidden>Tutorials</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
       </div>
@@ -1379,7 +1386,7 @@
       </div>
     </section>
 
-    <section class="section tutorial-section" id="tutorials">
+    <section class="section tutorial-section" id="tutorials" hidden>
       <div class="wrap reveal">
         <div class="section-heading">
           <p class="kicker">Learn Terra</p>
@@ -1454,7 +1461,7 @@
             <h2>Bring Terra into your Rhino workflow.</h2>
             <p>Terra is free, with no account or licence needed.</p>
           </div>
-          <a class="pill" id="download-link" href="#">Download Terra</a>
+          <a class="pill" id="download-link">Available 6 January</a>
         </div>
       </div>
     </section>
@@ -1515,7 +1522,9 @@
   </dialog>
 
   <script>
-    const DOWNLOAD_URL = "#";
+    /* Launch day: set SHOW_TUTORIALS to true and put the download page's address in DOWNLOAD_URL. */
+    const SHOW_TUTORIALS = false;
+    const DOWNLOAD_URL = "";
     const CONTACT_EMAIL = "hello@goterra.app";
 
     const CATEGORIES = [
@@ -1818,8 +1827,8 @@
       featureTileGrid.replaceChildren();
 
       topics.forEach(topic => {
-        const tile = document.createElement("button");
-        tile.type = "button";
+        const tile = document.createElement(SHOW_TUTORIALS ? "button" : "div");
+        if (SHOW_TUTORIALS) tile.type = "button";
         tile.className = "feature-tile";
 
         const icon = document.createElement("span");
@@ -1846,7 +1855,7 @@
           tile.appendChild(soon);
         }
 
-        tile.addEventListener("click", () => {
+        if (SHOW_TUTORIALS) tile.addEventListener("click", () => {
           activeCategory = topic.category;
           searchInput.value = topic.search || "";
           renderCategories();
@@ -1875,8 +1884,18 @@
       featureCards.forEach(card => card.setAttribute("aria-expanded", "false"));
     });
 
-    /* Download and contact placeholders */
-    document.getElementById("download-link").href = DOWNLOAD_URL;
+    if (SHOW_TUTORIALS) {
+      document.getElementById("tutorials").hidden = false;
+      document.getElementById("tutorials-link").hidden = false;
+    } else {
+      document.querySelectorAll('.hero a[href="#tutorials"]').forEach(link => { link.href = "#features"; });
+    }
+
+    if (DOWNLOAD_URL) {
+      const downloadLink = document.getElementById("download-link");
+      downloadLink.href = DOWNLOAD_URL;
+      downloadLink.textContent = "Download Terra";
+    }
 
     document.getElementById("contact-form").addEventListener("submit", event => {
       event.preventDefault();
