@@ -1179,6 +1179,10 @@
       .contact-form .message-field { grid-column: auto; }
     }
 
+    @media (max-width: 380px) {
+      .feature-tile-grid { grid-template-columns: 1fr; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
