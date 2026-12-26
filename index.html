@@ -907,13 +907,12 @@
 
     .rhino-logo {
       display: block;
-      width: 240px;
+      width: 284px;
       max-width: 100%;
       height: auto;
-      margin: 0 auto 20px;
+      margin: 0 0 20px;
     }
 
-    .rhino-logo[hidden],
     .install-clip[hidden] { display: none; }
 
     .rhino-versions ul {
@@ -1581,8 +1580,8 @@
             <p>You need one of these versions of Rhino on your computer.</p>
           </div>
           <div class="rhino-versions">
-            <!-- McNeel's own Rhino logo file goes here, unchanged: RHINO_LOGO in the script below. -->
-            <img class="rhino-logo" id="rhino-logo" alt="Rhinoceros logo" hidden>
+            <!-- McNeel's own file, unchanged, from rhino3d.com/reseller/graphics. Keep it as it is. -->
+            <img class="rhino-logo" src="media/rhino-logo.png" width="1200" height="400" alt="Rhinoceros logo">
             <ul aria-label="Supported Rhino versions">
               <li><small>Rhino</small>7</li>
               <li><small>Rhino</small>8</li>
@@ -1683,9 +1682,6 @@
 
     /* Install card: "media/install.mp4" once the recording is there (convert a GIF as in README.md). */
     const INSTALL_CLIP = "";
-
-    /* Rhino card: "media/rhino-logo.svg", the file from rhino3d.com/mcneel/trademarks, unchanged. */
-    const RHINO_LOGO = "";
 
     const CONTACT_EMAIL = "hello@goterra.app";
 
@@ -2218,12 +2214,11 @@
     releaseNote.textContent = RELEASE_NOTE;
     releaseNote.hidden = !RELEASE_NOTE;
 
-    [["install-clip", INSTALL_CLIP], ["rhino-logo", RHINO_LOGO]].forEach(([id, file]) => {
-      if (!file) return;
-      const media = document.getElementById(id);
-      media.src = file;
-      media.hidden = false;
-    });
+    if (INSTALL_CLIP) {
+      const installClip = document.getElementById("install-clip");
+      installClip.src = INSTALL_CLIP;
+      installClip.hidden = false;
+    }
 
     document.getElementById("contact-form").addEventListener("submit", event => {
       event.preventDefault();
