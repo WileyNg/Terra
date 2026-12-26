@@ -485,9 +485,9 @@
 
     /* Popup over the page */
     .feature-dialog {
-      width: min(880px, calc(100vw - 32px));
+      width: min(1040px, calc(100vw - 32px));
       max-width: none;
-      max-height: min(82vh, 760px);
+      max-height: min(86vh, 860px);
       margin: auto;
       padding: clamp(20px, 4vw, 36px);
       overflow: auto;
@@ -532,24 +532,27 @@
 
     .feature-tile-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
     }
 
     .feature-tile {
-      min-height: 145px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      padding: 18px;
+      padding: 0;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 20px;
       background: var(--white);
       color: var(--ink);
-      text-align: center;
+      font: inherit;
+      text-align: left;
       transition: transform .2s, background .2s;
+    }
+
+    .feature-tile:only-child {
+      width: min(100%, 560px);
+      margin-inline: auto;
     }
 
     button.feature-tile { cursor: pointer; }
@@ -559,31 +562,55 @@
       background: #eef5fb;
     }
 
-    .feature-tile-icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      margin-inline: auto;
-      border-radius: 14px;
+    .feature-tile-picture {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
       background: var(--sky);
-      color: var(--blue);
     }
 
-    .feature-tile-icon svg {
-      width: 27px;
-      height: 27px;
+    .feature-tile-picture img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feature-tile-picture.is-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #eef2f6;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .is-placeholder svg {
+      width: 48px;
+      height: 48px;
+      color: var(--ink);
+      opacity: .55;
+    }
+
+    .feature-tile-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 14px 16px 18px;
     }
 
     .feature-tile strong {
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.3;
     }
 
     .feature-tile small {
       color: var(--muted);
-      font-size: 11px;
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.45;
     }
 
     .feature-tile-soon {
@@ -1121,13 +1148,6 @@
         height: 52px;
       }
 
-      .feature-tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-      .feature-tile {
-        min-height: 128px;
-        padding: 14px;
-      }
-
       .tutorial-section .wrap { width: 91vw; }
       .tutorial-section .section-heading { width: 100%; }
 
@@ -1527,7 +1547,7 @@
         <a href="mailto:hello@goterra.app">Contact</a>
       </div>
       <span>Terra for Rhino · Chi Wai Ng</span>
-      <p class="trademarks">Rhino is a registered trademark of Robert McNeel &amp; Associates. Autodesk and Revit are registered trademarks of Autodesk, Inc. Terra is an independent product, not affiliated with either company.</p>
+      <p class="trademarks">Rhino is a registered trademark of Robert McNeel &amp; Associates. Autodesk and Revit are registered trademarks of Autodesk, Inc. Terra is an independent product, not affiliated with either company. Site pictures use map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
     </div>
   </footer>
 
@@ -1553,42 +1573,148 @@
       { name: "AI", icon: "icon-ai", id: "ai" }
     ];
 
+    /* Each topic shows a picture from media/features/ (16:10 WebP, 960 x 600).
+       image: "" shows a placeholder with the topic's icon. Give every picture an alt text. */
     const FEATURE_TOPICS = {
       terraforming: [
-        { title: "Add terrain", icon: "icon-terrain", category: 0, search: "Add terrain" },
-        { title: "Terrain adjustment", icon: "icon-adjust", category: 0, search: "Terrain adjustment" },
-        { title: "Path, wall, platform and stairs", icon: "icon-path", category: 0, search: "Terraforming" }
+        {
+          title: "Add terrain", detail: "Pick a surface or mesh and start shaping it.",
+          icon: "icon-terrain", category: 0, search: "Add terrain",
+          image: "add-terrain.webp", alt: "A green terrain in Terra with two platforms graded into its hills"
+        },
+        {
+          title: "Terrain adjustment", detail: "Set slopes and elevations, and the ground follows.",
+          icon: "icon-adjust", category: 0, search: "Terrain adjustment",
+          image: "terrain-adjustment.webp", alt: "A terrain in Terra with elevation labels at its corners and a 2% slope arrow"
+        },
+        {
+          title: "Path, wall, platform and stairs", detail: "Draw them on the terrain and the ground grades to meet them.",
+          icon: "icon-path", category: 0, search: "Terraforming",
+          image: "path-platform.webp", alt: "A path winding down a terrain from a house on a platform"
+        }
       ],
       site: [
-        { title: "Import a site", icon: "icon-site", category: 1, search: "Import a site" },
-        { title: "Basic Analysis", detail: "Elevation + Slope", icon: "icon-analysis", category: 1, search: "" },
-        { title: "Cut and fill", icon: "icon-cutfill", category: 1, search: "Cut and fill" },
-        { title: "Sunlight", icon: "icon-sunlight", category: 1, search: "Sunlight" },
-        { title: "Rainfall", icon: "icon-rain", category: 1, search: "Rainfall" },
-        { title: "Wind", icon: "icon-wind", category: 1, search: "Wind" },
-        { title: "Thermal comfort", detail: "UTCI", icon: "icon-thermal", category: 1, search: "Thermal comfort" },
-        { title: "Crowd flow", icon: "icon-crowd", category: 1, search: "Crowd flow" }
+        {
+          title: "Import a site", detail: "Pick a place on the map and get its ground, buildings, roads and trees.",
+          icon: "icon-site", category: 1, search: "Import a site",
+          image: "import-site.webp", alt: "Helsinki city centre as an imported 3D site, with buildings, roads and parks"
+        },
+        {
+          title: "Basic analysis", detail: "Colour the ground by elevation or slope.",
+          icon: "icon-analysis", category: 1, search: "",
+          image: ""
+        },
+        {
+          title: "Cut and fill", detail: "See how much earth your design moves.",
+          icon: "icon-cutfill", category: 1, search: "Cut and fill",
+          image: ""
+        },
+        {
+          title: "Sunlight", detail: "See how much sun each part of the site gets.",
+          icon: "icon-sunlight", category: 1, search: "Sunlight",
+          image: ""
+        },
+        {
+          title: "Rainfall", detail: "Follow each drop downhill and see where water collects.",
+          icon: "icon-rain", category: 1, search: "Rainfall",
+          image: "rainfall.webp", alt: "Rainfall result: blue lines trace the drops into three dark blue basins"
+        },
+        {
+          title: "Wind", detail: "See where buildings speed the wind up or give shelter.",
+          icon: "icon-wind", category: 1, search: "Wind",
+          image: "wind.webp", alt: "Wind result for a London site, streets coloured from blue for sheltered to red for fast"
+        },
+        {
+          title: "Thermal comfort", detail: "See how hot or cold it feels outdoors (UTCI).",
+          icon: "icon-thermal", category: 1, search: "Thermal comfort",
+          image: ""
+        },
+        {
+          title: "Crowd flow", detail: "Walk people through the site and find where they bunch up.",
+          icon: "icon-crowd", category: 1, search: "Crowd flow",
+          image: "crowd-flow.webp", alt: "Crowd flow result: a floor plan coloured yellow to red where people crowd together"
+        }
       ],
       revit: [
-        { title: "Revit toposolid", icon: "icon-toposolid", category: 2, search: "Revit toposolid" },
-        { title: "Revit floor", icon: "icon-floor", category: 2, search: "Revit floor" },
-        { title: "Revit filled region", icon: "icon-region", category: 2, search: "Revit filled region" },
-        { title: "Revit blocks to families", icon: "icon-swap", category: 2, search: "Revit blocks" },
-        { title: "Revit edit session", detail: "Edit a Revit view in Rhino, then sync", soon: true, icon: "icon-session", category: 2, search: "Revit edit session" },
-        { title: "Revit trees and furniture", detail: "Turn Rhino blocks into Revit families", soon: true, icon: "icon-tree", category: 2, search: "Revit trees" }
+        {
+          title: "Revit toposolid", detail: "Send terrain to Revit as a toposolid.",
+          icon: "icon-toposolid", category: 2, search: "Revit toposolid",
+          image: ""
+        },
+        {
+          title: "Revit floor", detail: "Turn flat surfaces into Revit floors.",
+          icon: "icon-floor", category: 2, search: "Revit floor",
+          image: ""
+        },
+        {
+          title: "Revit filled region", detail: "Turn closed curves and hatches into filled regions.",
+          icon: "icon-region", category: 2, search: "Revit filled region",
+          image: ""
+        },
+        {
+          title: "Revit blocks to families", detail: "Swap Rhino blocks for families in your Revit project.",
+          icon: "icon-swap", category: 2, search: "Revit blocks",
+          image: ""
+        },
+        {
+          title: "Revit edit session", detail: "Edit a Revit view in Rhino, then sync.", soon: true,
+          icon: "icon-session", category: 2, search: "Revit edit session",
+          image: ""
+        },
+        {
+          title: "Revit trees and furniture", detail: "Turn Rhino blocks into Revit families.", soon: true,
+          icon: "icon-tree", category: 2, search: "Revit trees",
+          image: ""
+        }
       ],
       toolbox: [
-        { title: "Add terrain", icon: "icon-terrain", category: 3, search: "Add terrain" },
-        { title: "Asset library", detail: "Search 3D assets and 2D drawings", icon: "icon-library", category: 3, search: "Asset library" },
-        { title: "Build a tree", detail: "1,086 species, shaped with sliders", soon: true, icon: "icon-tree", category: 3, search: "Build a tree" },
-        { title: "Scatter", icon: "icon-scatter", category: 3, search: "Scatter" },
-        { title: "Array", detail: "Drag handles to size and space", icon: "icon-array", category: 3, search: "Array" },
-        { title: "Sculpt and shape terrain", icon: "icon-sculpt", category: 3, search: "Sculpt" },
-        { title: "Merge topo surfaces", icon: "icon-merge", category: 3, search: "Merge topo" },
-        { title: "Ramp and offsets", icon: "icon-ramp", category: 3, search: "Ramp" }
+        {
+          title: "Add terrain", detail: "Pick a surface or mesh and start shaping it.",
+          icon: "icon-terrain", category: 3, search: "Add terrain",
+          image: "add-terrain.webp", alt: "A green terrain in Terra with two platforms graded into its hills"
+        },
+        {
+          title: "Asset library", detail: "Search 3D assets and 2D drawings.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "asset-library.webp", alt: "Terra's asset search listing 2D trees, with a preview of a ficus"
+        },
+        {
+          title: "Build a tree", detail: "1,086 species, shaped with sliders.", soon: true,
+          icon: "icon-tree", category: 3, search: "Build a tree",
+          image: "build-a-tree.webp", alt: "An English oak beside sliders for its height, crown and trunk"
+        },
+        {
+          title: "Scatter", detail: "Paint trees and objects across the ground.",
+          icon: "icon-scatter", category: 3, search: "Scatter",
+          image: ""
+        },
+        {
+          title: "Array", detail: "Run a fence or railing along a curve. Drag handles to size and space it.",
+          icon: "icon-array", category: 3, search: "Array",
+          image: "array.webp", alt: "A fence with timber posts following a curve, with drag handles on one post"
+        },
+        {
+          title: "Sculpt and shape terrain", detail: "Push and pull the ground with a brush.",
+          icon: "icon-sculpt", category: 3, search: "Sculpt",
+          image: "sculpt.webp", alt: "A terrain being sculpted in Rhino, coloured by height with contour lines"
+        },
+        {
+          title: "Merge topo surfaces", detail: "Turn many topography faces into one clean surface.",
+          icon: "icon-merge", category: 3, search: "Merge topo",
+          image: ""
+        },
+        {
+          title: "Ramp and offsets", detail: "Build a ramp from a curve, and offset curves.",
+          icon: "icon-ramp", category: 3, search: "Ramp",
+          image: ""
+        }
       ],
       ai: [
-        { title: "Design with AI", detail: "Build, change and check a site by asking", soon: true, icon: "icon-ai", category: 4, search: "Design with AI" }
+        {
+          title: "Design with AI", detail: "Build, change and check a site by asking.", soon: true,
+          icon: "icon-ai", category: 4, search: "Design with AI",
+          image: "design-with-ai.webp", alt: "The Design with AI chat, asked to connect two platforms with a staircase"
+        }
       ]
     };
 
@@ -1849,20 +1975,35 @@
         if (SHOW_TUTORIALS) tile.type = "button";
         tile.className = "feature-tile";
 
-        const icon = document.createElement("span");
-        icon.className = "feature-tile-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.innerHTML = `<svg><use href="#${topic.icon}"></use></svg>`;
+        const picture = document.createElement("span");
+        picture.className = "feature-tile-picture";
+
+        if (topic.image) {
+          const image = document.createElement("img");
+          image.width = 960;
+          image.height = 600;
+          image.decoding = "async";
+          image.alt = topic.alt || "";
+          image.src = `media/features/${topic.image}`;
+          picture.appendChild(image);
+        } else {
+          picture.classList.add("is-placeholder");
+          picture.innerHTML =
+            `<svg aria-hidden="true"><use href="#${topic.icon}"></use></svg><span>Picture to follow</span>`;
+        }
 
         const title = document.createElement("strong");
         title.textContent = topic.title;
 
-        tile.append(icon, title);
+        const text = document.createElement("span");
+        text.className = "feature-tile-text";
+        text.appendChild(title);
+        tile.append(picture, text);
 
         if (topic.detail) {
           const detail = document.createElement("small");
           detail.textContent = topic.detail;
-          tile.appendChild(detail);
+          text.appendChild(detail);
         }
 
         /* Remove "soon: true" from a topic on the day it launches. */
@@ -1870,7 +2011,7 @@
           const soon = document.createElement("span");
           soon.className = "feature-tile-soon";
           soon.textContent = "Coming soon";
-          tile.appendChild(soon);
+          text.appendChild(soon);
         }
 
         if (SHOW_TUTORIALS) tile.addEventListener("click", () => {
