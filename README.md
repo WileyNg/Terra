@@ -23,9 +23,11 @@ Every `git push` to `main` republishes. That is the entire deployment pipeline.
 
 ## Home page
 
-The home page is just the tutorial videos and a **Download Terra** button.
+The home page has the slides, features, tutorials, pricing, and the Rhino version and install cards.
 
-- Download link: in `index.html`, find `const DOWNLOAD =` near the bottom and put the Terra Food4Rhino page there.
+- Install card: put the recording in `media/install.mp4` and set `INSTALL_CLIP` in `index.html`.
+- Rhino card: put McNeel's logo file, unchanged, in `media/rhino-logo.svg` and set `RHINO_LOGO`.
+- Launch day: set `SHOW_TUTORIALS` to true and `RELEASE_NOTE` to "".
 
 ## Media rules (this is where the money and the load time go)
 

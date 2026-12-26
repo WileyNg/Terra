@@ -862,6 +862,13 @@
       font-size: 14px;
     }
 
+    .price-card .price-engine {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
     .pricing-footnote {
       margin-top: 20px;
       color: var(--muted);
@@ -883,6 +890,85 @@
     }
 
     .download-panel h2 { max-width: 680px; }
+
+    .rhino-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 14px;
+      padding: clamp(28px, 5vw, 58px);
+      border-radius: 30px;
+      background: var(--white);
+    }
+
+    .rhino-panel p { color: var(--muted); }
+    .rhino-versions { flex: none; }
+
+    .rhino-logo {
+      display: block;
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 20px;
+    }
+
+    .rhino-logo[hidden],
+    .install-clip[hidden] { display: none; }
+
+    .rhino-versions ul {
+      display: flex;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rhino-versions li {
+      display: grid;
+      width: 88px;
+      padding: 14px 0;
+      border-radius: 19px;
+      background: var(--sky);
+      color: var(--blue);
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .rhino-versions small { font-size: 12px; }
+
+    .download-copy h3 {
+      margin: 26px 0 10px;
+      font-size: 16px;
+    }
+
+    .install-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+      font-weight: 800;
+    }
+
+    .install-steps li:not(:last-child)::after { content: " →" / ""; }
+
+    .download-panel .install-hint { font-size: 14px; }
+
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 14px;
+    }
+
+    .install-clip {
+      width: min(48%, 560px);
+      border-radius: 19px;
+    }
 
     .download-panel p {
       max-width: 600px;
@@ -1146,10 +1232,13 @@
 
       .tutorial-sidebar .category-chip span { font-size: 9px; }
 
+      .rhino-panel,
       .download-panel {
         align-items: flex-start;
         flex-direction: column;
       }
+
+      .install-clip { width: 100%; }
 
       .contact-form { grid-template-columns: 1fr; }
       .contact-form .message-field { grid-column: auto; }
@@ -1465,13 +1554,15 @@
             <h3>Standard wind processing</h3>
             <div class="price">Always Free</div>
             <p>For simulations estimated to require 75 minutes or less, processed through the standard queue.</p>
+            <p class="price-engine">Runs on OpenFOAM®, the CFD tool widely used by professional wind and comfort consultants.</p>
           </article>
 
           <article class="price-card">
             <span class="price-icon" aria-hidden="true"><svg><use href="#icon-priority"></use></svg></span>
             <h3>Priority Wind Analysis</h3>
             <div class="price">$12 <small>plus tax, per simulation</small></div>
-            <p>A one-time fee of US$12 plus VAT or sales tax applies to each simulation estimated to require more than 75 minutes of computing time. You pay in your own currency where Paddle supports it. No recurring charges.</p>
+            <p>A one-time fee of US$12 applies to each simulation estimated to require more than 75 minutes of computing time. Guaranteed refund if failed or unsatisfactory result.</p>
+            <p class="price-engine">Runs on OpenFOAM®, the CFD tool widely used by professional wind and comfort consultants.</p>
           </article>
         </div>
 
@@ -1483,13 +1574,47 @@
 
     <section class="section download-section" id="download">
       <div class="wrap reveal">
-        <div class="download-panel">
+        <div class="rhino-panel">
           <div>
+            <p class="kicker">Before you install</p>
+            <h2>Terra only works in Rhino&nbsp;7,&nbsp;8&nbsp;and&nbsp;9.</h2>
+            <p>You need one of these versions of Rhino on your computer.</p>
+          </div>
+          <div class="rhino-versions">
+            <!-- McNeel's own Rhino logo file goes here, unchanged: RHINO_LOGO in the script below. -->
+            <img class="rhino-logo" id="rhino-logo" alt="Rhinoceros logo" hidden>
+            <ul aria-label="Supported Rhino versions">
+              <li><small>Rhino</small>7</li>
+              <li><small>Rhino</small>8</li>
+              <li><small>Rhino</small>9</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="download-panel">
+          <div class="download-copy">
             <p class="kicker">Get started</p>
             <h2>Bring Terra into your Rhino workflow.</h2>
             <p>Terra is free, with no account or licence needed.</p>
+
+            <h3>Easy installation</h3>
+            <ol class="install-steps">
+              <li>Open Package Manager</li>
+              <li>Search Terra</li>
+              <li>Install</li>
+            </ol>
+            <p class="install-hint">In Rhino, type <b>PackageManager</b> to open it.</p>
+
+            <div class="download-actions">
+              <a class="pill dark" href="https://www.food4rhino.com/en/app/terra" target="_blank" rel="noopener">Food4Rhino</a>
+              <a class="pill" href="https://www.youtube.com/@WileyTheFox" target="_blank" rel="noopener">Tutorial</a>
+            </div>
+            <p class="install-hint" id="release-note">Terra 1.5 arrives on 6 January.</p>
           </div>
-          <a class="pill" id="download-link">Available 6 January</a>
+
+          <!-- Shows once INSTALL_CLIP in the script below names a file. -->
+          <video class="install-clip" id="install-clip" autoplay muted loop playsinline hidden
+                 aria-label="Installing Terra from Rhino's Package Manager"></video>
         </div>
       </div>
     </section>
@@ -1538,7 +1663,7 @@
         <a href="mailto:hello@goterra.app">Contact</a>
       </div>
       <span>Terra for Rhino · Chi Wai Ng</span>
-      <p class="trademarks">Rhino is a registered trademark of Robert McNeel &amp; Associates. Autodesk and Revit are registered trademarks of Autodesk, Inc. Terra is an independent product, not affiliated with either company. Site pictures use map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+      <p class="trademarks">Rhino is a registered trademark of Robert McNeel &amp; Associates. Autodesk and Revit are registered trademarks of Autodesk, Inc. OPENFOAM® is a registered trade mark of OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com. Terra is an independent product, not affiliated with, approved or endorsed by any of these companies. Site pictures use map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
     </div>
   </footer>
 
@@ -1552,9 +1677,16 @@
   </dialog>
 
   <script>
-    /* Launch day: set SHOW_TUTORIALS to true and put the download page's address in DOWNLOAD_URL. */
+    /* Launch day: set SHOW_TUTORIALS to true and RELEASE_NOTE to "". */
     const SHOW_TUTORIALS = false;
-    const DOWNLOAD_URL = "";
+    const RELEASE_NOTE = "Terra 1.5 arrives on 6 January.";
+
+    /* Install card: "media/install.mp4" once the recording is there (convert a GIF as in README.md). */
+    const INSTALL_CLIP = "";
+
+    /* Rhino card: "media/rhino-logo.svg", the file from rhino3d.com/mcneel/trademarks, unchanged. */
+    const RHINO_LOGO = "";
+
     const CONTACT_EMAIL = "hello@goterra.app";
 
     const CATEGORIES = [
@@ -2082,11 +2214,16 @@
       document.querySelectorAll('.hero a[href="#tutorials"]').forEach(link => { link.href = "#features"; });
     }
 
-    if (DOWNLOAD_URL) {
-      const downloadLink = document.getElementById("download-link");
-      downloadLink.href = DOWNLOAD_URL;
-      downloadLink.textContent = "Download Terra";
-    }
+    const releaseNote = document.getElementById("release-note");
+    releaseNote.textContent = RELEASE_NOTE;
+    releaseNote.hidden = !RELEASE_NOTE;
+
+    [["install-clip", INSTALL_CLIP], ["rhino-logo", RHINO_LOGO]].forEach(([id, file]) => {
+      if (!file) return;
+      const media = document.getElementById(id);
+      media.src = file;
+      media.hidden = false;
+    });
 
     document.getElementById("contact-form").addEventListener("submit", event => {
       event.preventDefault();
