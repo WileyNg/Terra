@@ -395,11 +395,14 @@
 
     .feature-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
     }
 
     .feature-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       min-height: 245px;
       padding: 22px;
       border: 1px solid var(--line);
@@ -438,6 +441,7 @@
     .feature-card[data-category="site"] .feature-icon { background: var(--sky); }
     .feature-card[data-category="revit"] .feature-icon { background: #e6eaee; }
     .feature-card[data-category="toolbox"] .feature-icon { background: #ffd5c2; }
+    .feature-card[data-category="library"] .feature-icon { background: #d9ecd2; }
     .feature-card[data-category="ai"] .feature-icon { background: #fff0c4; }
 
     .feature-icon { color: var(--ink); }
@@ -462,7 +466,8 @@
 
     .feature-chevron {
       display: block;
-      margin-top: 12px;
+      margin-top: auto;
+      padding-top: 12px;
       color: var(--blue);
       font-size: 18px;
       line-height: 1;
@@ -506,6 +511,13 @@
       flex: 1;
       margin: 0;
       font-size: clamp(20px, 3vw, 28px);
+    }
+
+    .feature-dialog-lead {
+      max-width: 620px;
+      margin: -8px auto 22px;
+      color: var(--muted);
+      text-align: center;
     }
 
     .feature-details-close {
@@ -967,6 +979,10 @@
     .footer-links a { text-decoration: none; }
     .trademarks { max-width: 760px; margin: 10px 0 0; font-size: 12px; }
 
+    @media (max-width: 1300px) {
+      .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 1100px) {
       .nav {
         margin-inline: 32px;
@@ -1090,7 +1106,6 @@
       .section { padding: 76px 0; }
 
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .feature-card:last-child { grid-column: 1 / -1; }
 
       .feature-card {
         min-height: 220px;
@@ -1382,6 +1397,13 @@
             <span class="feature-chevron" aria-hidden="true">⌄</span>
           </button>
 
+          <button class="feature-card" type="button" data-category="library" aria-expanded="false">
+            <span class="feature-icon"><svg><use href="#icon-library"></use></svg></span>
+            <h3>Asset Library</h3>
+            <p>More than 2,100 assets for architects, landscape architects and urban designers.</p>
+            <span class="feature-chevron" aria-hidden="true">⌄</span>
+          </button>
+
           <button class="feature-card" type="button" data-category="ai" aria-expanded="false">
             <span class="feature-icon"><svg><use href="#icon-ai"></use></svg></span>
             <h3>AI</h3>
@@ -1525,6 +1547,7 @@
       <h3 id="feature-dialog-title"></h3>
       <button class="feature-details-close" type="button" id="feature-dialog-close" aria-label="Close topics">×</button>
     </div>
+    <p class="feature-dialog-lead" id="feature-dialog-lead" hidden></p>
     <div class="feature-tile-grid" id="feature-tile-grid"></div>
   </dialog>
 
@@ -1544,6 +1567,12 @@
 
     /* Each topic shows a picture from media/features/ (16:10 WebP, 960 x 600).
        image: "" shows a placeholder with the topic's icon. Give every picture an alt text. */
+    /* Optional line under a popup's title. The asset numbers were counted in the live library
+       on 26 December 2026 (2,168, without duplicates and test uploads), rounded down. */
+    const FEATURE_LEADS = {
+      library: "More than 2,100 assets for architects, landscape architects and urban designers, in 3D and 2D. Search, click and place."
+    };
+
     const FEATURE_TOPICS = {
       terraforming: [
         {
@@ -1676,6 +1705,38 @@
           title: "Ramp and offsets", detail: "Build a ramp from a curve, and offset curves.",
           icon: "icon-ramp", category: 3, search: "Ramp",
           image: ""
+        }
+      ],
+      library: [
+        {
+          title: "Railings, fences and walls", detail: "More than 380, some from famous bridges and parks. Each follows a curve you draw.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "library-railings.webp", alt: "Six railings modelled on built bridges and parks"
+        },
+        {
+          title: "Street furniture", detail: "500 benches, tables, lights, signs, bins, planters and cycle stands.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "library-furniture.webp", alt: "Two benches, a lamp post, a covered picnic table, a cycle hangar and a bin"
+        },
+        {
+          title: "Planting", detail: "Avenues, hedgerows, borders and flower fields.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "library-planting.webp", alt: "A plane tree avenue, bamboo, a laburnum arch, a border, pines and tulips"
+        },
+        {
+          title: "People, animals and vehicles", detail: "More than 230 to give a scheme life and scale.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "library-life.webp", alt: "People, a bicycle, deer, a bus and a van"
+        },
+        {
+          title: "Sculpture and art", detail: "Statues, fountains, memorials and landmarks.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "library-sculpture.webp", alt: "A statue on horseback, an ammonite, a fountain, a stone circle, an arch and stone lions"
+        },
+        {
+          title: "2D drawings", detail: "700 trees, people, plants and vehicles for plans, sections and elevations.",
+          icon: "icon-library", category: 3, search: "Asset library",
+          image: "library-2d.webp", alt: "Line drawings of trees, people, a bus and a deer"
         }
       ],
       ai: [
@@ -1920,6 +1981,7 @@
     const featureDialog = document.getElementById("feature-dialog");
     const featureDialogTitle = document.getElementById("feature-dialog-title");
     const featureDialogClose = document.getElementById("feature-dialog-close");
+    const featureDialogLead = document.getElementById("feature-dialog-lead");
     const featureTileGrid = document.getElementById("feature-tile-grid");
 
     function closeFeatureDialog() {
@@ -1929,14 +1991,15 @@
 
     function openFeatureDialog(card) {
       const categoryId = card.dataset.category;
-      const category = CATEGORIES.find(item => item.id === categoryId);
       const topics = FEATURE_TOPICS[categoryId] || [];
 
       featureCards.forEach(item => {
         item.setAttribute("aria-expanded", String(item === card));
       });
 
-      featureDialogTitle.textContent = category ? category.name : "Explore Terra";
+      featureDialogTitle.textContent = card.querySelector("h3").textContent;
+      featureDialogLead.textContent = FEATURE_LEADS[categoryId] || "";
+      featureDialogLead.hidden = !FEATURE_LEADS[categoryId];
       featureTileGrid.replaceChildren();
 
       topics.forEach(topic => {
