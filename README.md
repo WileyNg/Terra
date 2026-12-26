@@ -61,6 +61,16 @@ Optimise **before** the first commit. Git keeps every version of every binary fo
 
 Hosting: £0. GitHub Pages is free for public repos, with soft limits of 1 GB site size and 100 GB bandwidth per month — far beyond what this needs if the media rules above are followed.
 
+## Feature pictures
+
+Clicking a card under "What Terra can do" shows a picture and one line for each topic, from `FEATURE_TOPICS` in `index.html`.
+
+To replace a placeholder, put a 960 x 600 WebP in `media/features/` and fill in that topic's `image` and `alt`:
+
+```bash
+ffmpeg -i in.png -vf "scale=960:600:force_original_aspect_ratio=increase,crop=960:600" -q:v 82 media/features/sunlight.webp
+```
+
 ## Videos
 
 `index.html` lists every tutorial video: search, five categories, one big player.
