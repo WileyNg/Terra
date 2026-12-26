@@ -903,40 +903,16 @@
     }
 
     .rhino-panel p { color: var(--muted); }
-    .rhino-versions { flex: none; }
 
     .rhino-logo {
       display: block;
-      width: 284px;
+      flex: none;
+      width: 400px;
       max-width: 100%;
       height: auto;
-      margin: 0 0 20px;
     }
 
     .install-clip[hidden] { display: none; }
-
-    .rhino-versions ul {
-      display: flex;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .rhino-versions li {
-      display: grid;
-      width: 88px;
-      padding: 14px 0;
-      border-radius: 19px;
-      background: var(--sky);
-      color: var(--blue);
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 1.1;
-      text-align: center;
-    }
-
-    .rhino-versions small { font-size: 12px; }
 
     .download-copy h3 {
       margin: 26px 0 10px;
@@ -1579,15 +1555,8 @@
             <h2>Terra only works in Rhino&nbsp;7,&nbsp;8&nbsp;and&nbsp;9.</h2>
             <p>You need one of these versions of Rhino on your computer.</p>
           </div>
-          <div class="rhino-versions">
-            <!-- McNeel's own file, unchanged, from rhino3d.com/reseller/graphics. Keep it as it is. -->
-            <img class="rhino-logo" src="media/rhino-logo.png" width="1200" height="400" alt="Rhinoceros logo">
-            <ul aria-label="Supported Rhino versions">
-              <li><small>Rhino</small>7</li>
-              <li><small>Rhino</small>8</li>
-              <li><small>Rhino</small>9</li>
-            </ul>
-          </div>
+          <!-- McNeel's own file, unchanged, from rhino3d.com/reseller/graphics. Keep it as it is. -->
+          <img class="rhino-logo" src="media/rhino-logo.png" width="1200" height="400" alt="Rhinoceros logo">
         </div>
 
         <div class="download-panel">
