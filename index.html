@@ -915,22 +915,8 @@
     .install-clip[hidden],
     .install-placeholder[hidden] { display: none; }
 
-    .download-copy h3 {
-      margin: 26px 0 10px;
-      font-size: 16px;
-    }
-
-    .install-steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 12px;
-      padding: 0;
-      list-style: none;
-      font-weight: 800;
-    }
-
-    .install-steps li:not(:last-child)::after { content: " →" / ""; }
+    .download-panel .install-steps { font-size: 18px; }
+    .install-steps b { color: var(--ink); }
 
     .download-panel .install-hint { font-size: 14px; }
 
@@ -1583,19 +1569,11 @@
         <div class="download-panel">
           <div class="download-copy">
             <p class="kicker">Get started</p>
-            <h2>Bring Terra into your Rhino workflow.</h2>
-            <p>Terra is free, with no account or licence needed.</p>
-
-            <h3>Easy installation</h3>
-            <ol class="install-steps">
-              <li>Open Package Manager</li>
-              <li>Search Terra</li>
-              <li>Install</li>
-            </ol>
-            <p class="install-hint">In Rhino, type <b>PackageManager</b> to open it.</p>
+            <h2>Easy installation</h2>
+            <p class="install-steps">In Rhino, type <b>PackageManager</b>, search for <b>Terra</b> and click <b>Install</b>.</p>
 
             <div class="download-actions">
-              <a class="pill honey" href="https://www.food4rhino.com/en/app/terra" target="_blank" rel="noopener">Food4Rhino</a>
+              <a class="pill outline" href="https://www.food4rhino.com/en/app/terra" target="_blank" rel="noopener">Food4Rhino</a>
               <a class="pill outline" href="https://www.youtube.com/@WileyTheFox" target="_blank" rel="noopener">Tutorial</a>
             </div>
             <p class="install-hint" id="release-note">Terra 1.5 arrives on 6 January.</p>
