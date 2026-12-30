@@ -29,6 +29,10 @@ The home page has the slides, features, tutorials, pricing, and the Rhino versio
 - Rhino card: `media/rhino-logo.png` is McNeel's own file from rhino3d.com/reseller/graphics. Don't recolour or crop it.
 - Launch day: set `SHOW_TUTORIALS` to true and `RELEASE_NOTE` to "".
 
+## Checkout page
+
+`pay.html` opens Paddle's checkout for priority wind runs. It is Paddle's default payment link, and the wind server sends buyers to it, so don't rename it. The token in it is Paddle's public client-side token. Never put an API key or a webhook secret in this repo.
+
 ## Media rules (this is where the money and the load time go)
 
 **Never ship a GIF.** A 10-second screen recording is ~25 MB as a GIF and ~1.5 MB as an MP4, and it looks better. Convert everything:
